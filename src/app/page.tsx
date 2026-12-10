@@ -170,21 +170,6 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="my-8 rounded-2xl border border-dashed border-neutral-800 p-6">
-        <h2 className="text-lg font-semibold">Looking for the old site?</h2>
-        <p className="mt-2 text-sm leading-relaxed text-neutral-400">
-          The original Angular portfolio (v1) is preserved on GitHub Pages:{" "}
-          <a
-            href="https://iamsainikhil.github.io/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-neutral-100 underline underline-offset-4"
-          >
-            iamsainikhil.github.io
-          </a>
-          .
-        </p>
-      </section>
     </>
   );
 }

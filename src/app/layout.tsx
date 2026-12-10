@@ -6,7 +6,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Sai Nikhil Bheemanathini — Portfolio",
   description:
-    "Portfolio of Sai Nikhil Bheemanathini: projects and achievements from Firebase, articles from Prismic, and the archived Angular v1 site.",
+    "Portfolio of Sai Nikhil Bheemanathini: projects and achievements from Firebase, articles from Prismic, and the archived Angular site.",
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL || "https://iamsainikhil.com",
   ),
@@ -32,7 +32,7 @@ export default function RootLayout({
               <a href="/blog" className="transition-colors hover:text-neutral-100">
                 Blog
               </a>
-              <a href="#contact" className="transition-colors hover:text-neutral-100">
+              <a href="/#contact" className="transition-colors hover:text-neutral-100">
                 Contact
               </a>
               <a
@@ -41,7 +41,7 @@ export default function RootLayout({
                 rel="noopener noreferrer"
                 className="transition-colors hover:text-neutral-100"
               >
-                Archive (v1)
+                Archive
               </a>
             </nav>
           </header>

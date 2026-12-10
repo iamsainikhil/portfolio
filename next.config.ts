@@ -23,6 +23,9 @@ const nextConfig: NextConfig = {
       // Firebase Storage-hosted project/achievement images
       { protocol: "https", hostname: "firebasestorage.googleapis.com" },
       { protocol: "https", hostname: "storage.googleapis.com" },
+      // Project `imageUrl`s in Firestore are all GitHub raw-content URLs
+      // (verified: every current project uses this host)
+      { protocol: "https", hostname: "raw.githubusercontent.com" },
     ],
   },
   async rewrites() {
