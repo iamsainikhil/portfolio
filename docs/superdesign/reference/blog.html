@@ -1,0 +1,435 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Notes and blog by Sai Nikhil — essays on AI, creative coding, design systems, and human-centered technology.">
+  <title>Notes &amp; Blog — Sai Nikhil</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: "#F5EFE5",
+            paper: "#FBF8F1",
+            terracotta: "#C96F52",
+            clay: "#A84F3B",
+            sage: "#91A889",
+            moss: "#526B53",
+            gold: "#C39A4A",
+            ink: "#28342D",
+            muted: "#768076"
+          },
+          fontFamily: {
+            display: ["Cabinet Grotesk", "sans-serif"],
+            body: ["Satoshi", "sans-serif"],
+            script: ["Brittney", "cursive"],
+            mono: ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700&f[]=cabinet-grotesk@500,700,800&f[]=brittney@400&f[]=jetbrains-mono@400,500&display=swap');
+
+    html {
+      scroll-behavior: smooth;
+      background: #F5EFE5;
+    }
+
+    body {
+      margin: 0;
+    }
+
+    .grain {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.16'/%3E%3C/svg%3E");
+      opacity: .18;
+      pointer-events: none;
+      mix-blend-mode: multiply;
+    }
+
+    .organic-blob {
+      border-radius: 62% 38% 55% 45% / 42% 58% 42% 58%;
+      animation: morph 14s ease-in-out infinite;
+    }
+
+    .float {
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .float-delay {
+      animation: float 9s ease-in-out -3s infinite;
+    }
+
+    .grow {
+      animation: grow 1.1s cubic-bezier(.22,1,.36,1) both;
+    }
+
+    .grow-delay-1 { animation-delay: .12s; }
+    .grow-delay-2 { animation-delay: .24s; }
+    .grow-delay-3 { animation-delay: .36s; }
+    .grow-delay-4 { animation-delay: .48s; }
+
+    .article-card:hover .article-art {
+      transform: scale(1.05) rotate(2deg);
+    }
+
+    .article-card:hover .read-link {
+      transform: translateX(5px);
+    }
+
+    @keyframes morph {
+      0%, 100% {
+        border-radius: 62% 38% 55% 45% / 42% 58% 42% 58%;
+        transform: rotate(0deg) scale(1);
+      }
+      33% {
+        border-radius: 40% 60% 65% 35% / 56% 42% 58% 44%;
+        transform: rotate(8deg) scale(1.04);
+      }
+      66% {
+        border-radius: 70% 30% 42% 58% / 35% 64% 36% 65%;
+        transform: rotate(-5deg) scale(.97);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-15px) rotate(2deg);
+      }
+    }
+
+    @keyframes grow {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="min-h-screen overflow-hidden bg-cream font-body text-ink" data-sd-id="1">
+    <div class="grain fixed inset-0 z-50" data-sd-id="2"></div>
+
+    <header class="relative z-20 border-b border-ink/10 bg-cream/95" data-sd-id="3">
+      <div class="mx-auto flex h-24 max-w-7xl items-center justify-between px-6 lg:px-10" data-sd-id="4">
+        <a id="nav-logo-link" href="https://draft-69d525e5-c4a6-4cc0-ab54-8c71d3650495.preview.superdesign.dev" class="flex items-center gap-3" data-sd-id="5">
+          <span class="flex h-11 w-11 items-center justify-center rounded-full bg-terracotta font-script text-2xl text-paper" data-sd-id="6">s</span>
+          <span class="font-display text-lg font-bold tracking-tight" data-sd-id="7">
+            Sai Nikhil<span class="text-terracotta" data-sd-id="8">.</span>
+          </span>
+        </a>
+
+        <nav class="hidden items-center gap-9 text-sm text-muted md:flex" data-sd-id="9">
+          <a id="nav-home-link" href="https://draft-69d525e5-c4a6-4cc0-ab54-8c71d3650495.preview.superdesign.dev" class="transition hover:text-terracotta" data-sd-id="10">Home</a>
+          <a id="nav-about-link" href="https://draft-c249ac20-fb7c-4afc-ba00-2897b70aa7c6.preview.superdesign.dev" class="transition hover:text-terracotta" data-sd-id="11">About</a>
+          <a id="nav-notes-link" href="https://draft-7a8fcdd5-54c0-4861-9f44-d5bb681f618a.preview.superdesign.dev" class="font-semibold text-terracotta" data-sd-id="12">Notes</a>
+          <a id="nav-resume-link" href="https://draft-6787fce8-a136-4a01-b4de-e85b4f8ba4b4.preview.superdesign.dev" class="transition hover:text-terracotta" data-sd-id="13">Resume</a>
+        </nav>
+
+        <a id="nav-contact-link" href="mailto:hello@iamsainikhil.com" class="inline-flex min-h-11 items-center gap-2 rounded-full border border-ink/20 px-5 text-sm transition hover:border-terracotta hover:bg-terracotta hover:text-paper" data-sd-id="14">
+          Let's connect
+          <iconify-icon icon="lucide:arrow-up-right" class="text-base"></iconify-icon>
+        </a>
+      </div>
+    </header>
+
+    <main data-sd-id="15">
+      <section class="relative mx-auto max-w-7xl px-6 pb-20 pt-24 lg:px-10 lg:pb-28 lg:pt-32" data-sd-id="16">
+        <div class="grid items-center gap-14 lg:grid-cols-[1fr_.8fr]" data-sd-id="17">
+          <div class="grow" data-sd-id="18">
+            <div class="mb-7 flex items-center gap-3 font-mono text-xs uppercase tracking-[.18em] text-terracotta" data-sd-id="19">
+              <span class="h-2 w-2 rounded-full bg-terracotta" data-sd-id="20"></span>
+              01 · Notes &amp; Blog
+            </div>
+
+            <h1 class="max-w-4xl font-display text-6xl font-bold leading-[.9] tracking-[-.065em] sm:text-7xl lg:text-[7.2rem]" data-sd-id="21">
+              Ideas in
+              <span class="font-script font-normal tracking-normal text-moss" data-sd-id="22">motion.</span>
+            </h1>
+
+            <p class="mt-9 max-w-xl text-lg leading-8 text-muted" data-sd-id="23">
+              Essays, experiments, and technical field notes about AI, creative coding, design systems, and building technology that feels more human.
+            </p>
+
+            <div class="mt-10 flex flex-wrap gap-3" data-sd-id="24">
+              <a id="hero-all-notes-link" href="#all-notes" class="inline-flex min-h-12 items-center gap-4 rounded-full bg-terracotta px-6 text-sm font-semibold text-paper transition hover:bg-clay" data-sd-id="25">
+                Browse all notes
+                <iconify-icon icon="lucide:arrow-down"></iconify-icon>
+              </a>
+              <a id="hero-home-link" href="https://draft-69d525e5-c4a6-4cc0-ab54-8c71d3650495.preview.superdesign.dev" class="inline-flex min-h-12 items-center gap-3 rounded-full border border-ink/20 px-6 text-sm transition hover:border-moss hover:text-moss" data-sd-id="26">
+                Back to portfolio
+              </a>
+            </div>
+          </div>
+
+          <div class="relative flex min-h-[330px] items-center justify-center" data-sd-id="27">
+            <div class="absolute right-4 top-2 h-64 w-64 rounded-full bg-gold/20 blur-3xl" data-sd-id="28"></div>
+            <div class="absolute bottom-0 left-5 h-52 w-52 rounded-full bg-sage/25 blur-3xl" data-sd-id="29"></div>
+
+            <div class="organic-blob relative flex h-64 w-72 items-center justify-center bg-sage/70 shadow-[20px_30px_0_rgba(82,107,83,.12)] sm:h-72 sm:w-80" data-sd-id="30">
+              <div class="absolute inset-8 rounded-[45%_55%_60%_40%] border border-paper/60" data-sd-id="31"></div>
+              <div class="float relative flex h-32 w-32 items-center justify-center rounded-full bg-terracotta text-center text-paper shadow-xl" data-sd-id="32">
+                <div data-sd-id="33">
+                  <div class="font-mono text-[9px] uppercase tracking-[.25em] text-paper/70" data-sd-id="34">keep</div>
+                  <div class="font-script text-4xl" data-sd-id="35">wondering</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="float-delay absolute bottom-4 right-0 rounded-[25px_25px_25px_5px] bg-paper p-4 text-sm leading-5 text-muted shadow-xl" data-sd-id="36">
+              <span class="font-script text-2xl text-terracotta" data-sd-id="37">read</span><br>
+              slowly, think deeply.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="border-y border-ink/10 bg-paper" data-sd-id="38">
+        <div class="mx-auto flex max-w-7xl flex-col gap-6 px-6 py-6 lg:flex-row lg:items-center lg:justify-between lg:px-10" data-sd-id="39">
+          <div class="flex items-center gap-3" data-sd-id="40">
+            <iconify-icon icon="lucide:search" class="text-muted"></iconify-icon>
+            <label for="notes-search" class="sr-only" data-sd-id="41">Search notes</label>
+            <input id="notes-search" type="search" placeholder="Search notes, ideas, experiments..." class="w-full bg-transparent text-sm text-ink outline-none placeholder:text-muted lg:w-80" data-sd-id="42">
+          </div>
+
+          <div class="flex flex-wrap gap-2" data-sd-id="43">
+            <button id="filter-all-btn" type="button" class="rounded-full bg-ink px-4 py-2 text-xs font-semibold text-paper transition hover:bg-moss" data-sd-id="44">All notes</button>
+            <button id="filter-ai-btn" type="button" class="rounded-full border border-ink/15 px-4 py-2 text-xs text-muted transition hover:border-terracotta hover:text-terracotta" data-sd-id="45">AI &amp; systems</button>
+            <button id="filter-design-btn" type="button" class="rounded-full border border-ink/15 px-4 py-2 text-xs text-muted transition hover:border-terracotta hover:text-terracotta" data-sd-id="46">Design</button>
+            <button id="filter-code-btn" type="button" class="rounded-full border border-ink/15 px-4 py-2 text-xs text-muted transition hover:border-terracotta hover:text-terracotta" data-sd-id="47">Creative coding</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="featured-note" class="mx-auto max-w-7xl px-6 py-24 lg:px-10" data-sd-id="48">
+        <div class="mb-10 flex items-center justify-between" data-sd-id="49">
+          <div data-sd-id="50">
+            <div class="mb-4 font-mono text-xs uppercase tracking-[.18em] text-terracotta" data-sd-id="51">Featured note</div>
+            <h2 class="font-display text-4xl font-bold tracking-[-.05em] sm:text-5xl" data-sd-id="52">Start here.</h2>
+          </div>
+          <span class="hidden font-mono text-xs text-muted sm:block" data-sd-id="53">01 / 06</span>
+        </div>
+
+        <article class="group relative overflow-hidden rounded-[2rem] bg-moss text-paper" data-sd-id="54">
+          <div class="grid items-center lg:grid-cols-[1.05fr_.95fr]" data-sd-id="55">
+            <div class="p-8 sm:p-12 lg:p-16" data-sd-id="56">
+              <div class="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-widest text-gold" data-sd-id="57">
+                <span data-sd-id="58">AI &amp; systems</span>
+                <span class="text-paper/40" data-sd-id="59">·</span>
+                <span data-sd-id="60">8 min read</span>
+                <span class="text-paper/40" data-sd-id="61">·</span>
+                <span data-sd-id="62">June 18, 2024</span>
+              </div>
+
+              <h3 class="mt-8 max-w-2xl font-display text-5xl font-bold leading-[.94] tracking-[-.055em] sm:text-6xl" data-sd-id="63">
+                Designing interfaces that think out loud
+              </h3>
+
+              <p class="mt-7 max-w-xl text-base leading-7 text-paper/70" data-sd-id="64">
+                What happens when system feedback becomes part of the personality? Exploring transparent AI, expressive states, and interfaces that help people understand what is happening beneath the surface.
+              </p>
+
+              <a id="featured-note-link" href="#article-designing-interfaces" class="mt-9 inline-flex items-center gap-3 border-b border-gold pb-2 text-sm font-semibold text-gold transition hover:text-paper" data-sd-id="65">
+                Read the full note
+                <iconify-icon icon="lucide:arrow-up-right"></iconify-icon>
+              </a>
+            </div>
+
+            <div class="relative flex min-h-[360px] items-center justify-center overflow-hidden bg-paper/10" data-sd-id="66">
+              <div class="absolute right-[-15%] top-[-20%] h-80 w-80 rounded-full bg-sage/30 blur-3xl" data-sd-id="67"></div>
+              <div class="absolute bottom-[-20%] left-[-10%] h-72 w-72 rounded-full bg-gold/20 blur-3xl" data-sd-id="68"></div>
+
+              <div class="article-art relative h-64 w-64 transition duration-700" data-sd-id="69">
+                <div class="absolute left-1/2 top-1/2 h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold/60" data-sd-id="70"></div>
+                <div class="absolute left-1/2 top-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full border border-paper/50" data-sd-id="71"></div>
+                <div class="absolute left-1/2 top-1/2 h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-[45%_55%_60%_40%] bg-terracotta shadow-[0_0_45px_rgba(201,111,82,.45)]" data-sd-id="72"></div>
+                <div class="absolute left-4 top-10 h-3 w-3 rounded-full bg-paper" data-sd-id="73"></div>
+                <div class="absolute bottom-12 right-2 h-4 w-4 rounded-full bg-gold" data-sd-id="74"></div>
+                <div class="absolute bottom-2 left-20 h-2 w-2 rounded-full bg-sage" data-sd-id="75"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section id="all-notes" class="border-y border-ink/10 bg-gold/10" data-sd-id="76">
+        <div class="mx-auto max-w-7xl px-6 py-24 lg:px-10" data-sd-id="77">
+          <div class="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end" data-sd-id="78">
+            <div data-sd-id="79">
+              <div class="mb-4 font-mono text-xs uppercase tracking-[.18em] text-terracotta" data-sd-id="80">The archive</div>
+              <h2 class="font-display text-5xl font-bold leading-none tracking-[-.055em] sm:text-6xl" data-sd-id="81">
+                Thoughts in<br>
+                <span class="font-script font-normal tracking-normal text-moss" data-sd-id="82">progress.</span>
+              </h2>
+            </div>
+            <p class="max-w-sm text-sm leading-6 text-muted" data-sd-id="83">
+              A growing collection of ideas from the machine room, the design desk, and everywhere in between.
+            </p>
+          </div>
+
+          <div class="grid gap-6 md:grid-cols-2" data-sd-id="84">
+            <article id="article-designing-interfaces" class="article-card grow grow-delay-1 group overflow-hidden rounded-[2rem] bg-paper p-7 transition duration-500 hover:-translate-y-1 hover:shadow-xl" data-sd-id="85">
+              <div class="flex items-center justify-between" data-sd-id="86">
+                <span class="rounded-full bg-terracotta/10 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-terracotta" data-sd-id="87">AI &amp; systems</span>
+                <span class="font-mono text-[10px] text-muted" data-sd-id="88">06.18.24</span>
+              </div>
+              <div class="my-8 flex h-44 items-center justify-center overflow-hidden rounded-[1.5rem] bg-sage/20" data-sd-id="89">
+                <div class="article-art relative h-32 w-48 transition duration-700" data-sd-id="90">
+                  <div class="absolute left-1/2 top-1/2 h-28 w-44 -translate-x-1/2 -translate-y-1/2 rounded-[50%] border-2 border-moss/60" data-sd-id="91"></div>
+                  <div class="absolute left-1/2 top-1/2 h-20 w-28 -translate-x-1/2 -translate-y-1/2 rounded-[50%] border-2 border-terracotta/60" data-sd-id="92"></div>
+                  <div class="absolute left-1/2 top-1/2 h-10 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold" data-sd-id="93"></div>
+                </div>
+              </div>
+              <div class="font-mono text-[10px] uppercase tracking-widest text-muted" data-sd-id="94">Essay · 8 min read</div>
+              <h3 class="mt-4 font-display text-3xl font-bold leading-tight tracking-tight transition group-hover:text-terracotta" data-sd-id="95">Designing interfaces that think out loud</h3>
+              <p class="mt-4 text-sm leading-6 text-muted" data-sd-id="96">How expressive system feedback can make intelligent products more transparent and human.</p>
+              <a id="article-designing-link" href="#article-designing-interfaces" class="read-link mt-7 inline-flex items-center gap-2 text-sm font-semibold text-moss transition" data-sd-id="97">
+                Read note
+                <iconify-icon icon="lucide:arrow-up-right"></iconify-icon>
+              </a>
+            </article>
+
+            <article id="article-generous-ai" class="article-card grow grow-delay-2 group overflow-hidden rounded-[2rem] bg-moss p-7 text-paper transition duration-500 hover:-translate-y-1 hover:shadow-xl" data-sd-id="98">
+              <div class="flex items-center justify-between" data-sd-id="99">
+                <span class="rounded-full border border-paper/30 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-gold" data-sd-id="100">AI &amp; systems</span>
+                <span class="font-mono text-[10px] text-paper/60" data-sd-id="101">05.02.24</span>
+              </div>
+              <div class="my-8 flex h-44 items-center justify-center overflow-hidden rounded-[1.5rem] bg-paper/10" data-sd-id="102">
+                <div class="article-art relative h-32 w-48 transition duration-700" data-sd-id="103">
+                  <div class="absolute left-1/2 top-1/2 h-28 w-28 -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold/70" data-sd-id="104"></div>
+                  <div class="absolute left-1/2 top-1/2 h-16 w-16 -translate-x-1/2 -translate-y-1/2 rounded-full bg-terracotta" data-sd-id="105"></div>
+                  <div class="absolute left-5 top-5 h-3 w-3 rounded-full bg-paper" data-sd-id="106"></div>
+                  <div class="absolute bottom-4 right-4 h-4 w-4 rounded-full bg-gold" data-sd-id="107"></div>
+                </div>
+              </div>
+              <div class="font-mono text-[10px] uppercase tracking-widest text-paper/60" data-sd-id="108">Field note · 5 min read</div>
+              <h3 class="mt-4 font-display text-3xl font-bold leading-tight tracking-tight" data-sd-id="109">Building a more generous AI</h3>
+              <p class="mt-4 text-sm leading-6 text-paper/70" data-sd-id="110">Small principles for creating intelligence that supports instead of overwhelms.</p>
+              <a id="article-generous-ai-link" href="#article-generous-ai" class="read-link mt-7 inline-flex items-center gap-2 text-sm font-semibold text-gold transition" data-sd-id="111">
+                Read note
+                <iconify-icon icon="lucide:arrow-up-right"></iconify-icon>
+              </a>
+            </article>
+
+            <article id="article-beautiful-errors" class="article-card grow grow-delay-3 group overflow-hidden rounded-[2rem] border border-ink/10 bg-cream p-7 transition duration-500 hover:-translate-y-1 hover:shadow-xl" data-sd-id="112">
+              <div class="flex items-center justify-between" data-sd-id="113">
+                <span class="rounded-full bg-sage/20 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-moss" data-sd-id="114">Design</span>
+                <span class="font-mono text-[10px] text-muted" data-sd-id="115">03.11.24</span>
+              </div>
+              <div class="my-8 flex h-44 items-center justify-center overflow-hidden rounded-[1.5rem] bg-terracotta/10" data-sd-id="116">
+                <div class="article-art relative h-32 w-48 transition duration-700" data-sd-id="117">
+                  <div class="absolute left-1/2 top-1/2 h-24 w-40 -translate-x-1/2 -translate-y-1/2 rotate-[-10deg] rounded-[60%_40%_55%_45%] border-2 border-terracotta" data-sd-id="118"></div>
+                  <div class="absolute left-1/2 top-1/2 h-16 w-24 -translate-x-1/2 -translate-y-1/2 rotate-[8deg] rounded-[50%] border-2 border-gold" data-sd-id="119"></div>
+                  <div class="absolute left-1/2 top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-moss" data-sd-id="120"></div>
+                </div>
+              </div>
+              <div class="font-mono text-[10px] uppercase tracking-widest text-muted" data-sd-id="121">Process · 6 min read</div>
+              <h3 class="mt-4 font-display text-3xl font-bold leading-tight tracking-tight transition group-hover:text-terracotta" data-sd-id="122">The case for beautiful errors</h3>
+              <p class="mt-4 text-sm leading-6 text-muted" data-sd-id="123">Why failure states deserve more imagination than success states.</p>
+              <a id="article-beautiful-errors-link" href="#article-beautiful-errors" class="read-link mt-7 inline-flex items-center gap-2 text-sm font-semibold text-moss transition" data-sd-id="124">
+                Read note
+                <iconify-icon icon="lucide:arrow-up-right"></iconify-icon>
+              </a>
+            </article>
+
+            <article id="article-webgl" class="article-card grow grow-delay-4 group overflow-hidden rounded-[2rem] bg-terracotta p-7 text-paper transition duration-500 hover:-translate-y-1 hover:shadow-xl" data-sd-id="125">
+              <div class="flex items-center justify-between" data-sd-id="126">
+                <span class="rounded-full border border-paper/30 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-paper/80" data-sd-id="127">Creative coding</span>
+                <span class="font-mono text-[10px] text-paper/60" data-sd-id="128">01.27.24</span>
+              </div>
+              <div class="my-8 flex h-44 items-center justify-center overflow-hidden rounded-[1.5rem] bg-paper/10" data-sd-id="129">
+                <div class="article-art relative h-32 w-48 transition duration-700" data-sd-id="130">
+                  <div class="absolute left-1/2 top-1/2 h-28 w-28 -translate-x-1/2 -translate-y-1/2 rotate-45 border-2 border-gold" data-sd-id="131"></div>
+                  <div class="absolute left-1/2 top-1/2 h-20 w-20 -translate-x-1/2 -translate-y-1/2 rotate-[22deg] border-2 border-paper/70" data-sd-id="132"></div>
+                  <div class="absolute left-1/2 top-1/2 h-8 w-8 -translate-x-1/2 -translate-y-1/2 rounded-full bg-moss" data-sd-id="133"></div>
+                </div>
+              </div>
+              <div class="font-mono text-[10px] uppercase tracking-widest text-paper/70" data-sd-id="134">Tutorial · 10 min read</div>
+              <h3 class="mt-4 font-display text-3xl font-bold leading-tight tracking-tight" data-sd-id="135">A tiny guide to joyful WebGL</h3>
+              <p class="mt-4 text-sm leading-6 text-paper/75" data-sd-id="136">A practical collection of tricks for making pixels feel alive without melting the GPU.</p>
+              <a id="article-webgl-link" href="#article-webgl" class="read-link mt-7 inline-flex items-center gap-2 text-sm font-semibold text-gold transition" data-sd-id="137">
+                Read note
+                <iconify-icon icon="lucide:arrow-up-right"></iconify-icon>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-7xl px-6 py-24 lg:px-10" data-sd-id="138">
+        <div class="relative overflow-hidden rounded-[2rem] bg-paper p-8 sm:p-12" data-sd-id="139">
+          <div class="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-gold/20 blur-3xl" data-sd-id="140"></div>
+          <div class="relative z-10 grid items-center gap-10 md:grid-cols-[1fr_auto]" data-sd-id="141">
+            <div data-sd-id="142">
+              <div class="mb-4 font-mono text-xs uppercase tracking-[.18em] text-terracotta" data-sd-id="143">Stay curious</div>
+              <h2 class="font-display text-4xl font-bold tracking-[-.05em] sm:text-5xl" data-sd-id="144">
+                New notes, occasionally.
+              </h2>
+              <p class="mt-4 max-w-xl text-sm leading-6 text-muted" data-sd-id="145">
+                No noise, no growth hacks — just thoughtful ideas about technology, design, and the spaces between them.
+              </p>
+            </div>
+
+            <form class="flex w-full max-w-md flex-col gap-3 sm:flex-row" data-sd-id="146">
+              <label for="newsletter-email" class="sr-only" data-sd-id="147">Email address</label>
+              <input id="newsletter-email" type="email" placeholder="your@email.com" class="min-h-12 flex-1 rounded-full border border-ink/15 bg-cream px-5 text-sm text-ink outline-none placeholder:text-muted focus:border-terracotta" data-sd-id="148">
+              <button id="newsletter-submit-btn" type="submit" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-terracotta px-6 text-sm font-semibold text-paper transition hover:bg-clay" data-sd-id="149">
+                Subscribe
+                <iconify-icon icon="lucide:arrow-right"></iconify-icon>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="relative overflow-hidden bg-terracotta text-paper" data-sd-id="150">
+        <div class="absolute -right-20 -top-32 h-96 w-96 rounded-full border border-paper/20" data-sd-id="151"></div>
+        <div class="mx-auto max-w-7xl px-6 py-28 lg:px-10" data-sd-id="152">
+          <div class="relative z-10 max-w-3xl" data-sd-id="153">
+            <div class="mb-5 font-mono text-xs uppercase tracking-[.18em] text-paper/70" data-sd-id="154">Next stop</div>
+            <h2 class="font-display text-6xl font-bold leading-[.9] tracking-[-.065em] sm:text-8xl" data-sd-id="155">
+              Want to know<br>
+              <span class="font-script font-normal tracking-normal text-gold" data-sd-id="156">the person</span>
+              behind<br>
+              the notes?
+            </h2>
+            <a id="about-cta-link" href="https://draft-c249ac20-fb7c-4afc-ba00-2897b70aa7c6.preview.superdesign.dev" class="mt-10 inline-flex items-center gap-4 border-b-2 border-gold pb-3 text-lg text-gold transition hover:text-paper" data-sd-id="157">
+              Meet Sai Nikhil
+              <iconify-icon icon="lucide:arrow-up-right"></iconify-icon>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-ink text-paper" data-sd-id="158">
+      <div class="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-6 py-8 text-sm sm:flex-row sm:items-center lg:px-10" data-sd-id="159">
+        <div class="flex items-center gap-3" data-sd-id="160">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-terracotta font-script text-lg" data-sd-id="161">s</span>
+          <span class="text-paper/60" data-sd-id="162">© 2024 Sai Nikhil</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6 text-paper/60" data-sd-id="163">
+          <a id="footer-twitter-link" href="https://twitter.com/iamsainikhil" class="transition hover:text-gold" data-sd-id="164">Twitter</a>
+          <a id="footer-linkedin-link" href="https://linkedin.com/in/iamsainikhil" class="transition hover:text-gold" data-sd-id="165">LinkedIn</a>
+          <a id="footer-github-link" href="https://github.com/iamsainikhil" class="transition hover:text-gold" data-sd-id="166">GitHub</a>
+          <a id="footer-home-link" href="https://draft-69d525e5-c4a6-4cc0-ab54-8c71d3650495.preview.superdesign.dev" class="transition hover:text-gold" data-sd-id="167">Back to home ↑</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+</body></html>

@@ -1,0 +1,538 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="About Sai Nikhil — software engineer and designer blending creative thinking with clean code.">
+  <title>About — Sai Nikhil</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: "#F5EFE5",
+            paper: "#FBF8F1",
+            terracotta: "#C96F52",
+            clay: "#A84F3B",
+            sage: "#91A889",
+            moss: "#526B53",
+            gold: "#C39A4A",
+            ink: "#28342D",
+            muted: "#768076"
+          },
+          fontFamily: {
+            display: ["Cabinet Grotesk", "sans-serif"],
+            body: ["Satoshi", "sans-serif"],
+            script: ["Brittney", "cursive"],
+            mono: ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700&f[]=cabinet-grotesk@500,700,800&f[]=brittney@400&f[]=jetbrains-mono@400,500&display=swap');
+
+    html {
+      scroll-behavior: smooth;
+      background: #F5EFE5;
+    }
+
+    body {
+      margin: 0;
+    }
+
+    .grain {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.16'/%3E%3C/svg%3E");
+      opacity: .18;
+      pointer-events: none;
+      mix-blend-mode: multiply;
+    }
+
+    .organic-blob {
+      border-radius: 62% 38% 55% 45% / 42% 58% 42% 58%;
+      animation: morph 14s ease-in-out infinite;
+    }
+
+    .organic-blob-reverse {
+      border-radius: 44% 56% 35% 65% / 59% 39% 61% 41%;
+      animation: morph-reverse 16s ease-in-out infinite;
+    }
+
+    .float {
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .float-delay {
+      animation: float 9s ease-in-out -3s infinite;
+    }
+
+    .breathe {
+      animation: breathe 5s ease-in-out infinite;
+    }
+
+    .grow {
+      animation: grow 1.2s cubic-bezier(.22,1,.36,1) both;
+    }
+
+    .grow-delay-1 { animation-delay: .15s; }
+    .grow-delay-2 { animation-delay: .3s; }
+    .grow-delay-3 { animation-delay: .45s; }
+    .grow-delay-4 { animation-delay: .6s; }
+
+    .skill-fill {
+      transform-origin: left;
+      animation: fill 1.4s cubic-bezier(.22,1,.36,1) both;
+    }
+
+    @keyframes morph {
+      0%, 100% {
+        border-radius: 62% 38% 55% 45% / 42% 58% 42% 58%;
+        transform: rotate(0deg) scale(1);
+      }
+      33% {
+        border-radius: 40% 60% 65% 35% / 56% 42% 58% 44%;
+        transform: rotate(8deg) scale(1.04);
+      }
+      66% {
+        border-radius: 70% 30% 42% 58% / 35% 64% 36% 65%;
+        transform: rotate(-5deg) scale(.97);
+      }
+    }
+
+    @keyframes morph-reverse {
+      0%, 100% {
+        border-radius: 44% 56% 35% 65% / 59% 39% 61% 41%;
+        transform: rotate(0deg);
+      }
+      50% {
+        border-radius: 67% 33% 58% 42% / 35% 62% 38% 65%;
+        transform: rotate(-10deg);
+      }
+    }
+
+    @keyframes breathe {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(201,111,82,.16);
+      }
+      50% {
+        transform: scale(1.035);
+        box-shadow: 0 0 0 18px rgba(201,111,82,0);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-16px) rotate(2deg);
+      }
+    }
+
+    @keyframes grow {
+      from {
+        opacity: 0;
+        transform: translateY(22px) scale(.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes fill {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="min-h-screen overflow-hidden bg-cream font-body text-ink" data-sd-id="1">
+    <div class="grain fixed inset-0 z-50" data-sd-id="2"></div>
+
+    <header class="relative z-20 border-b border-ink/10 bg-cream/95" data-sd-id="3">
+      <div class="mx-auto flex h-24 max-w-7xl items-center justify-between px-6 lg:px-10" data-sd-id="4">
+        <a id="nav-logo-link" href="https://draft-69d525e5-c4a6-4cc0-ab54-8c71d3650495.preview.superdesign.dev" class="flex items-center gap-3" data-sd-id="5">
+          <span class="flex h-11 w-11 items-center justify-center rounded-full bg-terracotta font-script text-2xl text-paper" data-sd-id="6">s</span>
+          <span class="font-display text-lg font-bold tracking-tight" data-sd-id="7">
+            Sai Nikhil<span class="text-terracotta" data-sd-id="8">.</span>
+          </span>
+        </a>
+
+        <nav class="hidden items-center gap-9 text-sm text-muted md:flex" data-sd-id="9">
+          <a id="nav-work-link" href="https://draft-69d525e5-c4a6-4cc0-ab54-8c71d3650495.preview.superdesign.dev#work" class="transition hover:text-terracotta" data-sd-id="10">Selected work</a>
+          <a id="nav-about-link" href="https://draft-c249ac20-fb7c-4afc-ba00-2897b70aa7c6.preview.superdesign.dev" class="font-semibold text-terracotta" data-sd-id="11">About</a>
+          <a id="nav-notes-link" href="https://draft-7a8fcdd5-54c0-4861-9f44-d5bb681f618a.preview.superdesign.dev" class="transition hover:text-terracotta" data-sd-id="12">Notes</a>
+          <a id="nav-resume-link" href="https://draft-6787fce8-a136-4a01-b4de-e85b4f8ba4b4.preview.superdesign.dev" class="transition hover:text-terracotta" data-sd-id="13">Resume</a>
+        </nav>
+
+        <a id="nav-contact-link" href="mailto:hello@iamsainikhil.com" class="inline-flex min-h-11 items-center gap-2 rounded-full border border-ink/20 px-5 text-sm transition hover:border-terracotta hover:bg-terracotta hover:text-paper" data-sd-id="14">
+          Let's connect
+          <iconify-icon icon="lucide:arrow-up-right" class="text-base"></iconify-icon>
+        </a>
+      </div>
+    </header>
+
+    <main data-sd-id="15">
+      <section class="relative border-b border-ink/10" data-sd-id="16">
+        <div class="mx-auto grid min-h-[620px] max-w-7xl items-center gap-16 px-6 py-24 lg:grid-cols-[1.05fr_.95fr] lg:px-10" data-sd-id="17">
+          <div class="relative z-10" data-sd-id="18">
+            <div class="mb-8 flex items-center gap-3 text-sm text-moss" data-sd-id="19">
+              <span class="flex h-7 w-7 items-center justify-center rounded-full bg-sage/20" data-sd-id="20">
+                <span class="h-2 w-2 rounded-full bg-moss" data-sd-id="21"></span>
+              </span>
+              About Sai Nikhil · India / everywhere
+            </div>
+
+            <h1 class="max-w-4xl font-display text-6xl font-bold leading-[.92] tracking-[-.065em] sm:text-7xl lg:text-[7rem]" data-sd-id="22">
+              Who is
+              <span class="relative inline-block text-terracotta" data-sd-id="23">
+                Sai?
+                <svg class="absolute -bottom-4 left-0 h-5 w-full" viewBox="0 0 220 22" fill="none" xmlns="http://www.w3.org/2000/svg" data-sd-id="24">
+                  <path d="M4 14C52 4 128 4 214 11" stroke="#C39A4A" stroke-width="5" stroke-linecap="round"></path>
+                </svg>
+              </span>
+              <br>
+              <span class="font-script font-normal tracking-normal text-moss" data-sd-id="25">Engineer.</span>
+              Designer.
+            </h1>
+
+            <p class="mt-10 max-w-xl text-lg leading-8 text-muted" data-sd-id="26">
+              I’m Sai Nikhil — a software engineer and designer blending creative thinking with clean code to build elegant, human-centered digital systems.
+            </p>
+
+            <div class="mt-10 flex flex-wrap gap-4" data-sd-id="27">
+              <a id="about-work-btn" href="https://draft-69d525e5-c4a6-4cc0-ab54-8c71d3650495.preview.superdesign.dev#work" class="inline-flex min-h-12 items-center gap-4 rounded-full bg-terracotta px-6 text-sm font-semibold text-paper transition hover:bg-clay" data-sd-id="28">
+                Explore my work
+                <iconify-icon icon="lucide:arrow-down-right"></iconify-icon>
+              </a>
+              <a id="about-resume-btn" href="https://draft-6787fce8-a136-4a01-b4de-e85b4f8ba4b4.preview.superdesign.dev" class="inline-flex min-h-12 items-center gap-3 rounded-full border border-ink/20 px-6 text-sm transition hover:border-moss hover:text-moss" data-sd-id="29">
+                View resume
+                <iconify-icon icon="lucide:arrow-up-right"></iconify-icon>
+              </a>
+            </div>
+          </div>
+
+          <div class="relative flex min-h-[450px] items-center justify-center" data-sd-id="30">
+            <div class="absolute right-4 top-2 h-72 w-72 rounded-full bg-gold/20 blur-3xl" data-sd-id="31"></div>
+            <div class="absolute bottom-0 left-8 h-64 w-64 rounded-full bg-sage/25 blur-3xl" data-sd-id="32"></div>
+
+            <div class="organic-blob relative z-10 flex h-[350px] w-[320px] items-center justify-center bg-sage/70 shadow-[20px_30px_0_rgba(82,107,83,.12)] sm:h-[410px] sm:w-[380px]" data-sd-id="33">
+              <div class="organic-blob-reverse absolute inset-8 border border-paper/60 bg-cream/10" data-sd-id="34"></div>
+
+              <div class="breathe relative flex h-40 w-40 items-center justify-center rounded-full bg-terracotta text-center text-paper shadow-xl" data-sd-id="35">
+                <div data-sd-id="36">
+                  <div class="font-mono text-[10px] uppercase tracking-[.25em] text-paper/70" data-sd-id="37">build</div>
+                  <div class="mt-1 font-script text-5xl" data-sd-id="38">with care</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="float absolute left-0 top-8 z-20 rounded-[45%_55%_60%_40%] bg-gold px-5 py-4 text-center text-xs font-semibold text-paper shadow-lg" data-sd-id="39">
+              curious<br>by nature
+            </div>
+
+            <div class="float-delay absolute bottom-3 right-0 z-20 max-w-[170px] rounded-[25px_25px_25px_5px] bg-paper p-4 text-sm leading-5 text-muted shadow-xl" data-sd-id="40">
+              <span class="font-script text-2xl text-terracotta" data-sd-id="41">code</span><br>
+              should feel human.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="border-b border-ink/10 bg-paper" data-sd-id="42">
+        <div class="mx-auto grid max-w-7xl gap-6 px-6 py-8 sm:grid-cols-3 lg:px-10" data-sd-id="43">
+          <div class="flex items-center gap-4" data-sd-id="44">
+            <span class="flex h-11 w-11 items-center justify-center rounded-full bg-terracotta/15 text-terracotta" data-sd-id="45">
+              <iconify-icon icon="lucide:map-pin" class="text-xl"></iconify-icon>
+            </span>
+            <div data-sd-id="46">
+              <div class="font-mono text-[10px] uppercase tracking-widest text-muted" data-sd-id="47">Based in</div>
+              <div class="mt-1 font-semibold text-moss" data-sd-id="48">India · Remote worldwide</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4" data-sd-id="49">
+            <span class="flex h-11 w-11 items-center justify-center rounded-full bg-gold/20 text-gold" data-sd-id="50">
+              <iconify-icon icon="lucide:code-2" class="text-xl"></iconify-icon>
+            </span>
+            <div data-sd-id="51">
+              <div class="font-mono text-[10px] uppercase tracking-widest text-muted" data-sd-id="52">Focus</div>
+              <div class="mt-1 font-semibold text-moss" data-sd-id="53">Software · Design · AI</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4" data-sd-id="54">
+            <span class="flex h-11 w-11 items-center justify-center rounded-full bg-sage/25 text-moss" data-sd-id="55">
+              <iconify-icon icon="lucide:sparkles" class="text-xl"></iconify-icon>
+            </span>
+            <div data-sd-id="56">
+              <div class="font-mono text-[10px] uppercase tracking-widest text-muted" data-sd-id="57">Currently exploring</div>
+              <div class="mt-1 font-semibold text-moss" data-sd-id="58">Creative systems &amp; WebGL</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-7xl px-6 py-28 lg:px-10" data-sd-id="59">
+        <div class="grid gap-16 lg:grid-cols-[.8fr_1.2fr]" data-sd-id="60">
+          <div data-sd-id="61">
+            <div class="mb-5 font-mono text-xs uppercase tracking-[.18em] text-terracotta" data-sd-id="62">01 · The short version</div>
+            <h2 class="font-display text-5xl font-bold leading-none tracking-[-.055em] sm:text-6xl" data-sd-id="63">
+              A builder of
+              <span class="font-script font-normal tracking-normal text-moss" data-sd-id="64">useful</span>
+              things.
+            </h2>
+          </div>
+
+          <div class="max-w-2xl text-lg leading-8 text-muted" data-sd-id="65">
+            <p data-sd-id="66">
+              My work lives at the intersection of engineering, product thinking, and visual expression. I enjoy taking complicated ideas and shaping them into experiences that feel intuitive, purposeful, and a little unexpected.
+            </p>
+            <p class="mt-6" data-sd-id="67">
+              I care about the details people notice immediately and the invisible ones they never should. Whether I’m designing a product system, building an interactive experiment, or working with intelligent tools, I aim for clarity without losing character.
+            </p>
+            <p class="mt-6" data-sd-id="68">
+              The best work, to me, is both technically thoughtful and deeply human — something that solves a real problem while still leaving room for curiosity.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="border-y border-ink/10 bg-moss text-paper" data-sd-id="69">
+        <div class="mx-auto max-w-7xl px-6 py-28 lg:px-10" data-sd-id="70">
+          <div class="mb-14" data-sd-id="71">
+            <div class="mb-5 font-mono text-xs uppercase tracking-[.18em] text-gold" data-sd-id="72">02 · Skill matrix</div>
+            <h2 class="font-display text-5xl font-bold leading-none tracking-[-.055em] sm:text-6xl" data-sd-id="73">
+              What I know
+              <span class="font-script font-normal tracking-normal text-gold" data-sd-id="74">well.</span>
+            </h2>
+          </div>
+
+          <div class="grid gap-x-16 gap-y-12 lg:grid-cols-2" data-sd-id="75">
+            <div class="grow grow-delay-1" data-sd-id="76">
+              <div class="mb-3 flex items-end justify-between" data-sd-id="77">
+                <div class="flex items-center gap-3" data-sd-id="78">
+                  <iconify-icon icon="lucide:layers-3" class="text-xl text-gold"></iconify-icon>
+                  <span class="font-display text-2xl font-bold" data-sd-id="79">Full-stack development</span>
+                </div>
+                <span class="font-mono text-xs text-gold" data-sd-id="80">95%</span>
+              </div>
+              <div class="h-2 rounded-full bg-paper/15" data-sd-id="81">
+                <div class="skill-fill h-full w-[95%] rounded-full bg-gold" data-sd-id="82"></div>
+              </div>
+              <p class="mt-3 text-sm leading-6 text-paper/60" data-sd-id="83">Building reliable products from data models and APIs to polished client experiences.</p>
+            </div>
+
+            <div class="grow grow-delay-2" data-sd-id="84">
+              <div class="mb-3 flex items-end justify-between" data-sd-id="85">
+                <div class="flex items-center gap-3" data-sd-id="86">
+                  <iconify-icon icon="lucide:pen-tool" class="text-xl text-gold"></iconify-icon>
+                  <span class="font-display text-2xl font-bold" data-sd-id="87">UI / UX design</span>
+                </div>
+                <span class="font-mono text-xs text-gold" data-sd-id="88">92%</span>
+              </div>
+              <div class="h-2 rounded-full bg-paper/15" data-sd-id="89">
+                <div class="skill-fill h-full w-[92%] rounded-full bg-terracotta" data-sd-id="90"></div>
+              </div>
+              <p class="mt-3 text-sm leading-6 text-paper/60" data-sd-id="91">Turning research, constraints, and ideas into clear interfaces people enjoy using.</p>
+            </div>
+
+            <div class="grow grow-delay-3" data-sd-id="92">
+              <div class="mb-3 flex items-end justify-between" data-sd-id="93">
+                <div class="flex items-center gap-3" data-sd-id="94">
+                  <iconify-icon icon="lucide:orbit" class="text-xl text-gold"></iconify-icon>
+                  <span class="font-display text-2xl font-bold" data-sd-id="95">Creative coding</span>
+                </div>
+                <span class="font-mono text-xs text-gold" data-sd-id="96">88%</span>
+              </div>
+              <div class="h-2 rounded-full bg-paper/15" data-sd-id="97">
+                <div class="skill-fill h-full w-[88%] rounded-full bg-sage" data-sd-id="98"></div>
+              </div>
+              <p class="mt-3 text-sm leading-6 text-paper/60" data-sd-id="99">Using motion, interaction, and 3D as expressive materials rather than decoration.</p>
+            </div>
+
+            <div class="grow grow-delay-4" data-sd-id="100">
+              <div class="mb-3 flex items-end justify-between" data-sd-id="101">
+                <div class="flex items-center gap-3" data-sd-id="102">
+                  <iconify-icon icon="lucide:sparkles" class="text-xl text-gold"></iconify-icon>
+                  <span class="font-display text-2xl font-bold" data-sd-id="103">Human-centered AI</span>
+                </div>
+                <span class="font-mono text-xs text-gold" data-sd-id="104">86%</span>
+              </div>
+              <div class="h-2 rounded-full bg-paper/15" data-sd-id="105">
+                <div class="skill-fill h-full w-[86%] rounded-full bg-gold" data-sd-id="106"></div>
+              </div>
+              <p class="mt-3 text-sm leading-6 text-paper/60" data-sd-id="107">Exploring how intelligent systems can support people without overwhelming them.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-7xl px-6 py-28 lg:px-10" data-sd-id="108">
+        <div class="mb-14 flex items-end justify-between" data-sd-id="109">
+          <div data-sd-id="110">
+            <div class="mb-5 font-mono text-xs uppercase tracking-[.18em] text-terracotta" data-sd-id="111">03 · Tools of the trade</div>
+            <h2 class="font-display text-5xl font-bold leading-none tracking-[-.055em] sm:text-6xl" data-sd-id="112">
+              My working
+              <span class="font-script font-normal tracking-normal text-moss" data-sd-id="113">garden.</span>
+            </h2>
+          </div>
+          <span class="hidden font-mono text-xs text-muted md:block" data-sd-id="114">stack.json / current</span>
+        </div>
+
+        <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-4" data-sd-id="115">
+          <div class="grow grow-delay-1 rounded-[1.5rem] bg-paper p-6 shadow-sm" data-sd-id="116">
+            <div class="flex h-12 w-12 items-center justify-center rounded-full bg-terracotta/15 text-terracotta" data-sd-id="117">
+              <iconify-icon icon="lucide:monitor-smartphone" class="text-xl"></iconify-icon>
+            </div>
+            <h3 class="mt-8 font-display text-2xl font-bold" data-sd-id="118">Frontend</h3>
+            <div class="mt-5 space-y-3 font-mono text-xs text-muted" data-sd-id="119">
+              <div class="flex justify-between" data-sd-id="120"><span data-sd-id="121">React</span><span class="text-moss" data-sd-id="122">advanced</span></div>
+              <div class="flex justify-between" data-sd-id="123"><span data-sd-id="124">Next.js</span><span class="text-moss" data-sd-id="125">advanced</span></div>
+              <div class="flex justify-between" data-sd-id="126"><span data-sd-id="127">Angular</span><span class="text-moss" data-sd-id="128">strong</span></div>
+              <div class="flex justify-between" data-sd-id="129"><span data-sd-id="130">TypeScript</span><span class="text-moss" data-sd-id="131">strong</span></div>
+            </div>
+          </div>
+
+          <div class="grow grow-delay-2 rounded-[1.5rem] bg-gold/20 p-6" data-sd-id="132">
+            <div class="flex h-12 w-12 items-center justify-center rounded-full bg-gold/25 text-gold" data-sd-id="133">
+              <iconify-icon icon="lucide:server" class="text-xl"></iconify-icon>
+            </div>
+            <h3 class="mt-8 font-display text-2xl font-bold" data-sd-id="134">Backend</h3>
+            <div class="mt-5 space-y-3 font-mono text-xs text-muted" data-sd-id="135">
+              <div class="flex justify-between" data-sd-id="136"><span data-sd-id="137">Node.js</span><span class="text-moss" data-sd-id="138">advanced</span></div>
+              <div class="flex justify-between" data-sd-id="139"><span data-sd-id="140">Python</span><span class="text-moss" data-sd-id="141">strong</span></div>
+              <div class="flex justify-between" data-sd-id="142"><span data-sd-id="143">Go</span><span class="text-moss" data-sd-id="144">working</span></div>
+              <div class="flex justify-between" data-sd-id="145"><span data-sd-id="146">Postgres</span><span class="text-moss" data-sd-id="147">strong</span></div>
+            </div>
+          </div>
+
+          <div class="grow grow-delay-3 rounded-[1.5rem] bg-sage/20 p-6" data-sd-id="148">
+            <div class="flex h-12 w-12 items-center justify-center rounded-full bg-sage/30 text-moss" data-sd-id="149">
+              <iconify-icon icon="lucide:box" class="text-xl"></iconify-icon>
+            </div>
+            <h3 class="mt-8 font-display text-2xl font-bold" data-sd-id="150">Creative</h3>
+            <div class="mt-5 space-y-3 font-mono text-xs text-muted" data-sd-id="151">
+              <div class="flex justify-between" data-sd-id="152"><span data-sd-id="153">Three.js</span><span class="text-moss" data-sd-id="154">strong</span></div>
+              <div class="flex justify-between" data-sd-id="155"><span data-sd-id="156">WebGL</span><span class="text-moss" data-sd-id="157">strong</span></div>
+              <div class="flex justify-between" data-sd-id="158"><span data-sd-id="159">p5.js</span><span class="text-moss" data-sd-id="160">working</span></div>
+              <div class="flex justify-between" data-sd-id="161"><span data-sd-id="162">GSAP</span><span class="text-moss" data-sd-id="163">strong</span></div>
+            </div>
+          </div>
+
+          <div class="grow grow-delay-4 rounded-[1.5rem] border border-ink/10 bg-cream p-6" data-sd-id="164">
+            <div class="flex h-12 w-12 items-center justify-center rounded-full bg-moss/10 text-moss" data-sd-id="165">
+              <iconify-icon icon="lucide:wrench" class="text-xl"></iconify-icon>
+            </div>
+            <h3 class="mt-8 font-display text-2xl font-bold" data-sd-id="166">Tools &amp; practice</h3>
+            <div class="mt-5 space-y-3 font-mono text-xs text-muted" data-sd-id="167">
+              <div class="flex justify-between" data-sd-id="168"><span data-sd-id="169">Git</span><span class="text-moss" data-sd-id="170">daily</span></div>
+              <div class="flex justify-between" data-sd-id="171"><span data-sd-id="172">Docker</span><span class="text-moss" data-sd-id="173">strong</span></div>
+              <div class="flex justify-between" data-sd-id="174"><span data-sd-id="175">Figma</span><span class="text-moss" data-sd-id="176">strong</span></div>
+              <div class="flex justify-between" data-sd-id="177"><span data-sd-id="178">CI / CD</span><span class="text-moss" data-sd-id="179">strong</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="border-y border-ink/10 bg-gold/10" data-sd-id="180">
+        <div class="mx-auto max-w-7xl px-6 py-28 lg:px-10" data-sd-id="181">
+          <div class="mb-14" data-sd-id="182">
+            <div class="mb-5 font-mono text-xs uppercase tracking-[.18em] text-terracotta" data-sd-id="183">04 · What I bring</div>
+            <h2 class="font-display text-5xl font-bold leading-none tracking-[-.055em] sm:text-6xl" data-sd-id="184">
+              More than
+              <span class="font-script font-normal tracking-normal text-moss" data-sd-id="185">output.</span>
+            </h2>
+          </div>
+
+          <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-4" data-sd-id="186">
+            <div class="rounded-[1.5rem] bg-paper p-7" data-sd-id="187">
+              <iconify-icon icon="lucide:compass" class="text-3xl text-terracotta"></iconify-icon>
+              <h3 class="mt-10 font-display text-2xl font-bold" data-sd-id="188">Direction</h3>
+              <p class="mt-4 text-sm leading-6 text-muted" data-sd-id="189">I help teams find the clearest path through ambiguous product and technical problems.</p>
+            </div>
+
+            <div class="rounded-[1.5rem] bg-paper p-7" data-sd-id="190">
+              <iconify-icon icon="lucide:heart-handshake" class="text-3xl text-gold"></iconify-icon>
+              <h3 class="mt-10 font-display text-2xl font-bold" data-sd-id="191">Empathy</h3>
+              <p class="mt-4 text-sm leading-6 text-muted" data-sd-id="192">I listen closely, communicate openly, and design with people rather than just for them.</p>
+            </div>
+
+            <div class="rounded-[1.5rem] bg-paper p-7" data-sd-id="193">
+              <iconify-icon icon="lucide:flask-conical" class="text-3xl text-moss"></iconify-icon>
+              <h3 class="mt-10 font-display text-2xl font-bold" data-sd-id="194">Experimentation</h3>
+              <p class="mt-4 text-sm leading-6 text-muted" data-sd-id="195">I prototype early, test ideas quickly, and use emerging technology as creative material.</p>
+            </div>
+
+            <div class="rounded-[1.5rem] bg-paper p-7" data-sd-id="196">
+              <iconify-icon icon="lucide:leaf" class="text-3xl text-sage"></iconify-icon>
+              <h3 class="mt-10 font-display text-2xl font-bold" data-sd-id="197">Care</h3>
+              <p class="mt-4 text-sm leading-6 text-muted" data-sd-id="198">I sweat the details that make products accessible, resilient, and worth returning to.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="relative overflow-hidden bg-terracotta text-paper" data-sd-id="199">
+        <div class="absolute -right-24 -top-32 h-96 w-96 rounded-full border border-paper/20" data-sd-id="200"></div>
+        <div class="absolute -bottom-44 left-24 h-96 w-96 rounded-full border border-paper/10" data-sd-id="201"></div>
+
+        <div class="relative mx-auto max-w-7xl px-6 py-32 lg:px-10" data-sd-id="202">
+          <div class="max-w-4xl" data-sd-id="203">
+            <div class="mb-6 font-mono text-xs uppercase tracking-[.18em] text-paper/70" data-sd-id="204">05 · Keep exploring</div>
+            <h2 class="font-display text-6xl font-bold leading-[.9] tracking-[-.065em] sm:text-8xl" data-sd-id="205">
+              Curious about<br>
+              the
+              <span class="font-script font-normal tracking-normal text-gold" data-sd-id="206">details?</span>
+            </h2>
+
+            <p class="mt-8 max-w-xl text-lg leading-8 text-paper/75" data-sd-id="207">
+              Explore the work, read the notes, or follow the winding path of my experience.
+            </p>
+
+            <div class="mt-10 flex flex-wrap gap-4" data-sd-id="208">
+              <a id="cta-work-link" href="https://draft-69d525e5-c4a6-4cc0-ab54-8c71d3650495.preview.superdesign.dev#work" class="inline-flex min-h-12 items-center gap-3 rounded-full bg-paper px-6 text-sm font-semibold text-terracotta transition hover:bg-gold hover:text-paper" data-sd-id="209">
+                Selected work
+                <iconify-icon icon="lucide:arrow-up-right"></iconify-icon>
+              </a>
+
+              <a id="cta-notes-link" href="https://draft-7a8fcdd5-54c0-4861-9f44-d5bb681f618a.preview.superdesign.dev" class="inline-flex min-h-12 items-center gap-3 rounded-full border border-paper/50 px-6 text-sm text-paper transition hover:border-paper hover:bg-paper/10" data-sd-id="210">
+                Read my notes
+                <iconify-icon icon="lucide:arrow-up-right"></iconify-icon>
+              </a>
+
+              <a id="cta-contact-link" href="mailto:hello@iamsainikhil.com" class="inline-flex min-h-12 items-center gap-3 rounded-full border border-gold px-6 text-sm text-gold transition hover:bg-gold hover:text-paper" data-sd-id="211">
+                Get in touch
+                <iconify-icon icon="lucide:mail"></iconify-icon>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-ink text-paper" data-sd-id="212">
+      <div class="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-6 py-8 text-sm sm:flex-row sm:items-center lg:px-10" data-sd-id="213">
+        <div class="flex items-center gap-3" data-sd-id="214">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-terracotta font-script text-lg" data-sd-id="215">s</span>
+          <span class="text-paper/60" data-sd-id="216">© 2024 Sai Nikhil</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6 text-paper/60" data-sd-id="217">
+          <a id="footer-twitter-link" href="https://twitter.com/iamsainikhil" class="transition hover:text-gold" data-sd-id="218">Twitter</a>
+          <a id="footer-linkedin-link" href="https://linkedin.com/in/iamsainikhil" class="transition hover:text-gold" data-sd-id="219">LinkedIn</a>
+          <a id="footer-github-link" href="https://github.com/iamsainikhil" class="transition hover:text-gold" data-sd-id="220">GitHub</a>
+          <a id="footer-home-link" href="https://draft-69d525e5-c4a6-4cc0-ab54-8c71d3650495.preview.superdesign.dev" class="transition hover:text-gold" data-sd-id="221">Home ↑</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+</body></html>
