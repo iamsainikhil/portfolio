@@ -18,7 +18,8 @@ Fetched design state for future Superdesign iterations is recorded in
 context files + fingerprints). The reference HTML files are design
 exports for offline comparison — they are **not served** by the app.
 
-> **Status:** plan only. No UI code has been changed yet. Implement in
+> **Status:** plan only (revised to add animation/custom-cursor/WebGL and
+> shadcn/ui decisions). No UI code has been changed yet. Implement in
 > the phases below; each phase ends with the verification step noted.
 
 ---
@@ -81,11 +82,145 @@ later optimisation, not a phase-1 blocker.
   SVG, SSR-safe) instead of the Iconify runtime. Some names changed in
   current lucide (`code-2`→`code-xml`, `layers-3`→`layers`, `globe-2`→`earth`) —
   verify against the installed package at implementation time.
-- No JS animation libraries in the drafts (no observers/counters).
-  Motion = CSS transitions + hover lifts/arrow slides. Keep it that
-  way initially; add a small `IntersectionObserver` reveal hook only
-  if the design clearly needs scroll-in (phase 6, optional), always
-  respecting `prefers-reduced-motion`.
+- The drafts only contain CSS hover transitions, but the live site adds
+  a motion layer on top (see §1.4): scroll reveals, hero entrance,
+  a custom dynamic cursor, and one WebGL hero scene — all with
+  `prefers-reduced-motion` and touch/no-WebGL fallbacks.
+
+---
+
+### 1.4 Animation, custom cursor & WebGL (added requirements)
+
+**Animation library — Motion, not legacy Framer Motion.** Use the
+`motion` package (Framer Motion's successor; `import { motion } from
+"motion/react"` — already the pattern in `short-links`). Roles:
+
+- **Scroll reveals:** a small `Reveal` client wrapper
+  (`src/components/motion-reveal.tsx`) using `whileInView` (fade + rise,
+  `viewport={{ once: true, margin: "-80px" }}`) for section headings,
+  cards, and list items. Server Components render content; client
+  wrappers animate it — data fetching stays on the server.
+- **Entrance choreography:** staggered hero (eyebrow → title lines →
+  subcopy → CTAs → WebGL canvas fade-in) via `variants`.
+- **Micro-interactions:** cheap hovers stay CSS (arrow slides, card
+  lift); Motion handles layout/presence animation (mobile menu) and tap
+  feedback on buttons.
+- **Reduced motion is mandatory:** wrap the app in
+  `<MotionConfig reducedMotion="user">`; CSS transitions/animations get
+  a `prefers-reduced-motion` media-query shutdown in `globals.css`.
+- Optional later: `src/app/template.tsx` route fade/slide between pages
+  (new instance per navigation in App Router) — only if it doesn't hurt
+  perceived performance (phase 6 call).
+
+**Custom dynamic pointer cursor** (`src/components/custom-cursor.tsx`,
+mounted once in the root layout):
+
+- **Desktop-fine-pointer only.** Rendered/enabled solely when
+  `matchMedia("(pointer: fine)")` matches; touch devices get the native
+  cursor untouched (component returns `null`, no listeners).
+- **Look & state machine:** instant terracotta dot + trailing ring
+  lagging via Motion springs (`useMotionValue` + `useSpring`, single
+  `requestAnimationFrame`, transform-only). Ring scales up over
+  links/buttons; over elements with `data-cursor="View"` /
+  `data-cursor="Read"` (project/article cards) it expands into a small
+  filled pill showing that label. Colours from the design tokens
+  (terracotta dot, moss ring, paper label text).
+- **Native cursor handling:** hide the native cursor
+  (`cursor: none` on `html` via a toggled class) **only** while the
+  custom cursor is active, and restore it over form fields
+  (`input, textarea, select, [contenteditable]`) where a text caret /
+  I-beam matters — detected on `mouseover` via `closest(...)`.
+- **Edge cases:** fade/scale out on `pointerleave` of the window and on
+  `visibilitychange`; full cleanup on unmount; with reduced motion,
+  render a static dot that follows without lag/trail (or disable
+  entirely — decide in phase 1, default: static dot).
+- Accessibility note: the custom cursor never replaces focus-visible
+  rings or keyboard navigation; interactive targets still get native
+  focus outlines.
+
+**WebGL hero (three.js via React Three Fiber):**
+
+- One scene only, in the hero: an organic blob mesh (icosphere with a
+  custom vertex-noise `ShaderMaterial`, fragment gradient blending
+  terracotta → sage → gold over transparent), slow idle drift driven by
+  elapsed time, gentle camera/mesh parallax toward the pointer.
+  Palette and softness must match the drafts' organic shapes — if the
+  shader can't get there quickly, the phase falls back to the SVG/CSS
+  decorations alone (the design already works without WebGL).
+- **Deps:** `three` + `@react-three/fiber` (+ `@types/three` dev).
+  R3F v9 supports React 19 (this repo is on React 19.3) and three
+  `>=0.156`. No `@react-three/drei` initially — a hand-written shader
+  material needs nothing from drei, keeping the bundle lean.
+- **Loading:** the canvas lives in a Client Component wrapper
+  (`src/components/hero-webgl.tsx`) that `next/dynamic`-imports the
+  scene with `ssr: false` (only allowed from a Client Component), so
+  three.js lands in a lazy async chunk, never the initial HTML/JS.
+  The static SVG decoration renders underneath as the instant fallback
+  (no layout shift: fixed-height hero region).
+- **Performance budget:** `dpr={[1, 1.75]}`, antialias on, no
+  post-processing; pause rendering when the hero is off-screen
+  (`IntersectionObserver`) or the tab is hidden (`frameloop` gating /
+  clock check in `useFrame`); dispose geometry/material on unmount.
+- **Failure modes:** WebGL unavailable, context creation throws, or
+  reduced-motion → skip the canvas entirely, decorations remain.
+  Mobile: canvas still allowed only if `pointer: fine` OR strong GPU
+  heuristic passes — default to decorations-only on small screens
+  (decide by testing on a real device/emulation in phase 6).
+
+### 1.5 shadcn/ui — a layer on Tailwind v4, not a replacement
+
+shadcn/ui is **not** an alternative to Tailwind: its components are
+styled *with* Tailwind utilities, and the current shadcn manual setup
+is explicitly Tailwind v4-native (`@import "tailwindcss"` +
+`@import "shadcn/tailwind.css"` + `@theme inline` CSS-variable mapping).
+So the decision is: **keep Tailwind v4 (already installed), add the
+shadcn/ui layer on top** — mirroring your `qr-canvas`/`short-links`
+setup, updated to the v4 pattern. Downgrading to Tailwind v3 to match
+those older repos is unnecessary churn.
+
+Setup (phase 1, per the current shadcn manual installation):
+
+- Dependencies: `shadcn`, `cn`, `class-variance-authority`,
+  `lucide-react`, `tw-animate-css` (plus `motion`, `three`,
+  `@react-three/fiber` from §1.4; `@types/three` as devDependency).
+- `components.json` at repo root (`rsc: true` — this is an RSC app,
+  unlike the older repos' `rsc: false`; `iconLibrary: "lucide"`,
+  aliases matching our `@/` paths, css pointing at
+  `src/app/globals.css`, `cssVariables: true`, no Tailwind config file
+  in v4).
+- `src/app/globals.css` gains the shadcn structure: tailwind import,
+  `tw-animate-css`, `shadcn/tailwind.css`, `@custom-variant dark`,
+  `@theme inline` mapping semantic vars (`--color-background:
+  var(--background)` …) to the design tokens below, and a `:root`
+  block defining them.
+- `src/lib/utils.ts` re-exports `cn` (single import point for our code).
+- Initial components (via `npx shadcn@latest add …`, then restyled to
+  tokens): `button` (nav CTA, hero CTAs, form submits), `input` +
+  `label` (contact/newsletter/search), `textarea`, `card` (base for
+  work/article cards — customised heavily for the draft look), `badge`
+  (tags/meta), `separator` (section dividers), `skeleton` (reserved
+  for data-section loading states). Mobile nav: use `sheet` only if
+  the custom header menu needs Radix-grade focus handling.
+- Icon library is Lucide everywhere: shadcn components, our UI, and the
+  design's icon set all come from `lucide-react` (single dependency,
+  supersedes the Iconify runtime the drafts used).
+
+Token mapping (design → shadcn CSS variables):
+
+| shadcn var | Value | Notes |
+|---|---|---|
+| `--background` | `#F5EFE5` (cream) | Page ground |
+| `--foreground` | `#28342D` (ink) | Body text |
+| `--card` / `--popover` | `#FBF8F1` (paper) | Cards, menus |
+| `--primary` | `#A84F3B` (clay) | Text-bearing buttons — darker terracotta for contrast; `#C96F52` alone fails small-text contrast with white text |
+| `--primary-foreground` | `#FBF8F1` | |
+| `--secondary` | sage-tinted cream | Badges, soft fills |
+| `--muted-foreground` | darkened sage-grey (start `#5F6B62`) | `#768076` on cream is borderline for small text — verify in phase 6, darken until ≥4.5:1 |
+| `--accent` | gold-tinted `#C39A4A` at low alpha | Highlights, hover fills |
+| `--border` / `--input` | ink at ~10–15% alpha | Hairlines, field borders |
+| `--ring` | clay or gold | Focus visible (must stay visible on cream) |
+| `--radius` | `1.25rem` | Larger than shadcn default to match draft softness; cards may override to `2rem` per-component |
+| fonts | `--font-display/body/script/mono` in `@theme` | §1.2 families |
 
 ---
 
@@ -204,20 +339,25 @@ functionally.
 - [ ] Work-card meta: derive category/year from tags/dateAdded (proposed) — any Firestore fields to add?
 - [ ] Approve values/hero copy direction; confirm email + socials handle list
 
-### Phase 1 — Design-system foundation
-- [ ] `src/app/globals.css`: Tailwind v4 `@theme` tokens (colors/fonts above), base styles (cream ground, ink text), focus-visible states, `prefers-reduced-motion` guard, article-prose styles for `ArticleBody`
-- [ ] `src/app/layout.tsx`: Fontshare `<link>`, new header/footer components, selection colour
-- [ ] **Add dependency:** `lucide-react`
+### Phase 1 — Design-system foundation (Tailwind v4 + shadcn/ui)
+- [ ] **Dependencies:** `shadcn`, `cn`, `class-variance-authority`, `lucide-react`, `tw-animate-css`, `motion`, `three`, `@react-three/fiber` (+ `@types/three` dev) — see §1.4/§1.5 for why this exact set
+- [ ] `components.json` (repo root, `rsc: true`, lucide icon library, css → `src/app/globals.css`) + `src/lib/utils.ts` (`cn` re-export)
+- [ ] `src/app/globals.css`: shadcn v4 structure (tailwind + `tw-animate-css` + `shadcn/tailwind.css` imports, `@theme inline` semantic mappings, `:root` design tokens from §1.5), font families, cream/ink base, focus-visible states, `prefers-reduced-motion` guard, article-prose styles for `ArticleBody`
+- [ ] Add initial shadcn components via CLI, then restyle to tokens: `button`, `input`, `label`, `textarea`, `card`, `badge`, `separator`, `skeleton` → `src/components/ui/*`
+- [ ] `src/app/layout.tsx`: Fontshare `<link>`, `<MotionConfig reducedMotion="user">`, new header/footer, selection colour (custom-cursor mount lands with the component in Phase 2)
 - [ ] New: `src/lib/site.ts` (email, socials, archive URL, nav), `src/lib/content.ts` (static copy/values)
 - [ ] New: `src/components/site-header.tsx` (client: active route + mobile menu), `site-footer.tsx`, `decorations.tsx` (organic SVG shapes ported from reference HTML)
-- [ ] Restyle primitives: `article-card.tsx`, `contact-form.tsx` (drop all `neutral-*` dark classes)
-- [ ] Verify: build passes with no env; grep shows no leftover dark-theme classes in touched files
+- [ ] Restyle primitives on shadcn components: `article-card.tsx`, `contact-form.tsx` (drop all `neutral-*` dark classes)
+- [ ] Verify: build passes with no env; a shadcn `Button`/`Input` renders with design tokens; grep shows no leftover dark-theme classes in touched files
 
-### Phase 2 — Home revamp (`src/app/page.tsx`)
+### Phase 2 — Home revamp (`src/app/page.tsx`) + motion/WebGL/cursor
 - [ ] Hero, selected-work (`WorkCard` ×4 real projects), values, notes preview (×3 real articles), contact CTA/form — per §3 table
+- [ ] `src/components/custom-cursor.tsx` (§1.4 state machine; `data-cursor` labels on work/article cards)
+- [ ] `src/components/hero-webgl.tsx` (§1.4: lazy R3F blob, `next/dynamic` client wrapper, SVG fallback beneath, off-screen/hidden pause, DPR cap)
+- [ ] `src/components/motion-reveal.tsx` + hero entrance stagger; hover micro-interactions stay CSS
 - [ ] Timeline section only if Phase 0 decided; otherwise omit cleanly
-- [ ] New: `src/components/work-card.tsx` (shared with `/projects`)
-- [ ] Verify: build with real env shows real project/article titles; no fictional names anywhere (`grep -ri "lumen\|morrow\|kinfolk\|fieldwork"` over `src/` = clean)
+- [ ] New: `src/components/work-card.tsx` (shared with `/projects`, built on shadcn `card`/`badge`)
+- [ ] Verify: build with real env shows real project/article titles; no fictional names anywhere (`grep -ri "lumen\|morrow\|kinfolk\|fieldwork"` over `src/` = clean); three.js only in the lazy hero chunk (check build output), cursor states work on desktop and are absent on touch emulation
 
 ### Phase 3 — New `/about` and `/resume` pages
 - [ ] `src/app/about/page.tsx` from `getAbout/getAboutCards/getSkills` (+ achievements placement decided in phase 0/2)
@@ -226,7 +366,7 @@ functionally.
 - [ ] Nav links live; verify both routes 200 with and without env (graceful empties)
 
 ### Phase 4 — Blog revamp
-- [ ] `/blog`: featured + grid restyle, `blog-search.tsx` client filter, `newsletter-form.tsx` → `subscribers`
+- [ ] `/blog`: featured + grid restyle, `blog-search.tsx` client filter (shadcn `input`), `newsletter-form.tsx` (shadcn `input`/`button`) → `subscribers`
 - [ ] `/blog/[uid]`, category, tag: theme + `ArticleBody` prose restyle (logic unchanged)
 - [ ] Verify: search filters real titles; newsletter writes a test doc (delete after); article slices render (code/alert/image/embed samples from live articles)
 
@@ -236,10 +376,11 @@ functionally.
 
 ### Phase 6 — Polish & QA
 - [ ] Responsive pass at 390 / 768 / 1440 widths vs reference HTML renders (open `docs/superdesign/reference/*.html` side-by-side with the app)
-- [ ] Accessibility: contrast check (`muted` on `cream` for body text — bump if below 4.5:1 for small text; gold only for large/decorative), focus states, alt text from Prismic fields, reduced-motion
+- [ ] Accessibility: contrast check (`muted` on `cream` for body text — bump if below 4.5:1 for small text; gold only for large/decorative; `--primary` clay vs terracotta for button text), focus states, alt text from Prismic fields
+- [ ] Motion QA: reduced-motion (cursor static/off, reveals instant, WebGL canvas skipped, CSS animations off), touch devices (native cursor, no WebGL cost), WebGL context-loss/unavailable fallback, hero canvas pauses off-screen/hidden, no layout shift while the lazy chunk loads
 - [ ] Metadata/OG per page (titles from draft page titles), `revalidate` retained
 - [ ] Full verification matrix: build ± env, runtime spot-checks on every route, gateway routes (`/qr-canvas` rewrite, `/weather-react` redirect) still intact, zero placeholder content (`lumen|morrow|kinfolk|soft machine|42 things` grep clean)
-- [ ] Optional: scroll-reveal hook, self-hosted fonts, `experience` collection backfill
+- [ ] Optional: route-transition `template.tsx`, self-hosted fonts, `experience` collection backfill, `@react-three/drei` helpers if the hero scene needs them
 
 ---
 
@@ -248,6 +389,8 @@ functionally.
 **New:** `src/app/about/page.tsx`, `src/app/resume/page.tsx`,
 `src/components/site-header.tsx`, `site-footer.tsx`, `work-card.tsx`,
 `decorations.tsx`, `blog-search.tsx`, `newsletter-form.tsx`,
+`custom-cursor.tsx`, `hero-webgl.tsx`, `motion-reveal.tsx`,
+`src/components/ui/*` (shadcn), `components.json`, `src/lib/utils.ts`,
 `src/lib/site.ts`, `src/lib/content.ts`, `docs/superdesign/reference/*.html` (done),
 `.superdesign/resume.json` (done)
 
@@ -257,7 +400,7 @@ functionally.
 `src/app/projects/page.tsx`, `src/app/projects/[id]/page.tsx`,
 `src/components/article-card.tsx`, `article-body.tsx`, `contact-form.tsx`,
 `src/lib/data/firestore.ts` + `src/lib/firebase/types.ts` (only if `experience` collection),
-`.env.example` (`NEXT_PUBLIC_RESUME_URL`), `package.json` (`lucide-react`), `README.md` (data table if needed)
+`.env.example` (`NEXT_PUBLIC_RESUME_URL`), `package.json` (shadcn/Motion/three deps), `README.md` (data table if needed)
 
 **Untouched:** Prismic client/queries logic, Firebase client config,
 gateway rewrites/redirects in `next.config.ts`, preview route handlers,
