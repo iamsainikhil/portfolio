@@ -29,9 +29,6 @@ export default async function Home() {
   return (
     <>
       <section className="py-16">
-        <p className="text-sm font-medium tracking-widest text-neutral-500 uppercase">
-          Portfolio — rebuilt in Next.js
-        </p>
         <h1 className="mt-4 text-5xl font-bold tracking-tight sm:text-6xl">
           Sai Nikhil Bheemanathini
         </h1>

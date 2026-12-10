@@ -23,7 +23,7 @@ export default function RootLayout({
         <div className="mx-auto flex min-h-screen w-full max-w-4xl flex-col px-6">
           <header className="flex items-center justify-between py-6">
             <a href="/" className="text-lg font-semibold tracking-tight">
-              Sai Nikhil Bheemanathini
+              Sai Nikhil
             </a>
             <nav className="flex items-center gap-6 text-sm text-neutral-400">
               <a href="/projects" className="transition-colors hover:text-neutral-100">
