@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUp, ArrowUpRight, Rss } from "lucide-react";
+import { ArrowUp, Rss } from "lucide-react";
 import { LogoMark } from "@/components/logo";
 import { SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -184,13 +184,9 @@ export function SiteFooter() {
             href="/"
             data-cursor="Home"
             data-cursor-accent={theme.accent}
-            className={cn(TEXT_LINK_CLASS, "group inline-flex items-center gap-1")}
+            className={TEXT_LINK_CLASS}
           >
             Home
-            <ArrowUpRight
-              className="size-3.5 transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-              aria-hidden="true"
-            />
           </Link>
           <button
             type="button"
