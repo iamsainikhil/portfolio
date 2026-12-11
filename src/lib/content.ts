@@ -184,11 +184,11 @@ export const STACK_GROUPS: StackGroup[] = [
   },
   {
     title: "Data, Cloud & DevOps",
-    items: ["PostgreSQL", "MySQL", "MongoDB", "AWS", "Docker", "Terraform", "CI/CD"],
+    items: ["PostgreSQL", "MySQL", "MongoDB", "Firebase", "Google Cloud Platform", "AWS", "Docker", "Terraform", "CI/CD"],
   },
   {
     title: "Quality, Experimentation & AI",
-    items: ["Statsig", "A/B Testing", "Datadog", "Sentry", "Cypress", "Playwright", "AI tooling"],
+    items: ["Statsig", "A/B Testing", "Datadog", "Sentry", "Cypress", "Jest", "Playwright", "AI tooling"],
   },
 ];
 
@@ -274,8 +274,14 @@ export const AWARDS: AwardEntry[] = [
 /**
  * Simple Icons slugs (cdn.simpleicons.org/{slug}) for watershed tech
  * logos in the stack lists. Verified live at implementation time;
- * names absent here (AWS, Statsig, Amplitude, Playwright, REST APIs,
- * microservices) render with a generic icon instead.
+ * names absent here (Amplitude, REST APIs, microservices)
+ * render with a generic icon instead. AWS and Statsig are absent from
+ * the current Simple Icons CDN, so proper local files are served from
+ * public/tech instead (Simple Icons v13 glyph for AWS, v11 glyph for
+ * Playwright, Statsig's own site logo mark, Theme UI's official icon);
+ * values
+ * starting with "/" are local
+ * paths, resolved by simpleIconSrc below.
  */
 export const TECH_LOGO_SLUGS: Record<string, string> = {
   JavaScript: "javascript",
@@ -305,14 +311,29 @@ export const TECH_LOGO_SLUGS: Record<string, string> = {
   GitHub: "github",
   Vercel: "vercel",
   Datadog: "datadog",
+  Statsig: "/tech/statsig.svg",
   Sentry: "sentry",
   Cypress: "cypress",
   Jest: "jest",
+  Playwright: "/tech/playwright.svg",
   "React Testing Library": "testinglibrary",
   "Google Analytics": "googleanalytics",
   "New Relic": "newrelic",
   "Google Cloud Platform": "googlecloud",
+  AWS: "/tech/amazonwebservices.svg",
+  Gatsby: "gatsby",
+  NPM: "npm",
+  Prismic: "prismic",
+  "Theme UI": "/tech/themeui.png",
+  "YouTube API": "youtube",
 };
+
+/** Resolves a TECH_LOGO_SLUGS value to a usable src (CDN slug or local /tech file). */
+export function simpleIconSrc(slug: string): string {
+  return slug.startsWith("/")
+    ? slug
+    : `https://cdn.simpleicons.org/${slug}`;
+}
 
 const EXTRA_TECH_SLUGS: Record<string, string> = {
   SHADCN: "shadcnui",
@@ -322,6 +343,8 @@ const EXTRA_TECH_SLUGS: Record<string, string> = {
   JS: "javascript",
   TS: "typescript",
   SUPABASE: "supabase",
+  // Firestore project tags include this misspelling of HTML.
+  HMTL: "html5",
 };
 
 const NORMALIZED_TECH_SLUGS: Record<string, string> = Object.fromEntries(

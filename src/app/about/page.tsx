@@ -19,6 +19,7 @@ import {
   CAPABILITIES,
   STACK_GROUPS,
   TECH_LOGO_SLUGS,
+  simpleIconSrc,
 } from "@/lib/content";
 import { TinkerStrip } from "@/components/tinker-strip";
 import { SITE } from "@/lib/site";
@@ -308,7 +309,7 @@ export default async function AboutPage() {
                             {slug ? (
                               // eslint-disable-next-line @next/next/no-img-element
                               <img
-                                src={`https://cdn.simpleicons.org/${slug}`}
+                                src={simpleIconSrc(slug)}
                                 alt=""
                                 width={18}
                                 height={18}

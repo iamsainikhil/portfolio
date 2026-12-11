@@ -12,7 +12,7 @@ import {
   Laugh,
 } from "lucide-react";
 import { LikeButton } from "@/components/like-button";
-import { splitTags, techLogoSlug } from "@/lib/content";
+import { simpleIconSrc, splitTags, techLogoSlug } from "@/lib/content";
 import {
   getApprovedProjectComments,
   getProject,
@@ -170,7 +170,7 @@ export default async function ProjectPage({
                   {slug ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
-                      src={`https://cdn.simpleicons.org/${slug}`}
+                      src={simpleIconSrc(slug)}
                       alt=""
                       width={14}
                       height={14}

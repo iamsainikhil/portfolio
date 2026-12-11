@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { WindingTimeline } from "@/components/winding-timeline";
 import { getAboutCards } from "@/lib/data/firestore";
-import { AWARDS, EXPERIENCE, SKILL_GROUPS, TECH_LOGO_SLUGS } from "@/lib/content";
+import { AWARDS, EXPERIENCE, SKILL_GROUPS, TECH_LOGO_SLUGS, simpleIconSrc } from "@/lib/content";
 import { SITE } from "@/lib/site";
 import { HeroEyebrow, HeroVisual, Squiggle } from "@/components/decorations";
 import { HeroWebGL } from "@/components/hero-webgl";
@@ -219,7 +219,7 @@ export default async function ResumePage() {
                           {slug ? (
                             // eslint-disable-next-line @next/next/no-img-element
                             <img
-                              src={`https://cdn.simpleicons.org/${slug}`}
+                              src={simpleIconSrc(slug)}
                               alt=""
                               width={14}
                               height={14}

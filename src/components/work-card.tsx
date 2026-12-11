@@ -2,7 +2,7 @@ import Link from "next/link";
 import { MacbookScreenshot } from "@/components/macbook-screenshot";
 import { ArrowUpRight, Sparkles } from "lucide-react";
 import type { Project } from "@/lib/firebase/types";
-import { splitTags, techLogoSlug } from "@/lib/content";
+import { simpleIconSrc, splitTags, techLogoSlug } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 /**
@@ -119,7 +119,7 @@ export function WorkCard({
                   {slug ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
-                      src={`https://cdn.simpleicons.org/${slug}`}
+                      src={simpleIconSrc(slug)}
                       alt=""
                       width={14}
                       height={14}

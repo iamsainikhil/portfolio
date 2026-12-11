@@ -4,7 +4,6 @@ import {
   CodeXml,
   Gamepad2,
   HardDrive,
-  Laugh,
   Music,
   PawPrint,
   ShieldCheck,
@@ -18,6 +17,10 @@ interface TinkerItem {
   slug?: string;
   icon?: LucideIcon;
   href?: string;
+  /** Custom-cursor pill label for linked items (e.g. "Listen", "Visit"). */
+  cursor?: string;
+  /** Literal emoji domain: render the label as-is oversized, no icon. */
+  emoji?: boolean;
 }
 
 /**
@@ -28,24 +31,38 @@ interface TinkerItem {
  * disabled under reduced-motion. The list is duplicated for the
  * loop seam; the second copy is aria-hidden.
  */
+/**
+ * Every item is a gerund-led activity phrase, matching the site's
+ * voice ("ship · learn · repeat", "tinkerer at heart"): Automating,
+ * Tinkering, Running, Archiving, Making, Shooting, Playing, Building,
+ * Securing, Gaming, Wiring, Coding (plus the plain "Animal lover"
+ * trait line). The other exception is the literal emoji domain,
+ * shown as-is.
+ */
 const ITEMS: TinkerItem[] = [
-  { label: "Home Assistant automations", slug: "homeassistant" },
-  { label: "Raspberry Pi tinkering", slug: "raspberrypi" },
-  { label: "Local AI models", slug: "ollama" },
-  { label: "NAS movie & photo library", icon: HardDrive },
+  { label: "Automating home with Home Assistant", slug: "homeassistant" },
+  { label: "Tinkering on Raspberry Pi", slug: "raspberrypi" },
+  { label: "Running local AI models", slug: "ollama" },
+  { label: "Archiving films & photos on a NAS", icon: HardDrive },
   {
-    label: "GarageBand beats on SoundCloud",
+    label: "Making beats in GarageBand",
     icon: Music,
     href: "https://soundcloud.com/iamsainikhil",
+    cursor: "Listen",
   },
-  { label: "Photography", icon: Camera },
-  { label: "Cricket, volleyball & badminton", icon: Trophy },
-  { label: "AI agents & n8n", slug: "n8n" },
-  { label: "Network security", icon: ShieldCheck },
-  { label: "PC & PS4 gaming", icon: Gamepad2 },
-  { label: "IoT tinkering", icon: Wifi },
+  { label: "Shooting photos", icon: Camera },
+  { label: "Playing cricket, volleyball & badminton", icon: Trophy },
+  { label: "Building AI agents with n8n", slug: "n8n" },
+  { label: "Securing the home network", icon: ShieldCheck },
+  { label: "Gaming on PC & PS4", icon: Gamepad2 },
+  { label: "Wiring up IoT gadgets", icon: Wifi },
   { label: "Animal lover", icon: PawPrint },
-  { label: "Emoji-domain collector", icon: Laugh },
+  {
+    label: "😎💻🎮🎸🐼.y.at",
+    emoji: true,
+    href: "https://😎💻🎮🎸🐼.y.at",
+    cursor: "Visit",
+  },
   { label: "Coding, always", icon: CodeXml },
 ];
 
@@ -53,22 +70,49 @@ function ItemContent({ item }: { item: TinkerItem }) {
   const Icon = item.icon;
   return (
     <>
-      {item.slug ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={`https://cdn.simpleicons.org/${item.slug}`}
-          alt=""
-          width={20}
-          height={20}
-          loading="lazy"
-          className="h-5 w-5 shrink-0"
-        />
-      ) : Icon ? (
-        <Icon className="size-5 shrink-0 text-terracotta" aria-hidden="true" />
+      {/* Uniform 20px icon box: every glyph (Lucide stroke icon or
+          brand logo) is centred at 18px inside it, so icons and text
+          share one optical baseline. Brand logos render as terracotta
+          silhouettes via CSS mask, matching the Lucide set instead of
+          a clash of brand colours at mismatched heights. */}
+      {item.slug || Icon ? (
+        <span
+          aria-hidden="true"
+          className="flex h-5 w-5 shrink-0 items-center justify-center"
+        >
+          {item.slug ? (
+            <span
+              className="block h-[18px] w-[18px] bg-terracotta/90"
+              style={{
+                WebkitMaskImage: `url(https://cdn.simpleicons.org/${item.slug})`,
+                maskImage: `url(https://cdn.simpleicons.org/${item.slug})`,
+                WebkitMaskSize: "contain",
+                maskSize: "contain",
+                WebkitMaskRepeat: "no-repeat",
+                maskRepeat: "no-repeat",
+                WebkitMaskPosition: "center",
+                maskPosition: "center",
+              }}
+            />
+          ) : Icon ? (
+            <Icon className="size-[18px] text-terracotta" aria-hidden="true" />
+          ) : null}
+        </span>
       ) : null}
-      {item.label}
+      <span
+        className={
+          item.emoji
+            ? "text-lg leading-none tracking-normal normal-case"
+            : "leading-none"
+        }
+      >
+        {item.label}
+      </span>
       {item.href ? (
-        <ArrowUpRight className="size-3.5 opacity-60" aria-hidden="true" />
+        <ArrowUpRight
+          className="size-3.5 shrink-0 self-center opacity-60"
+          aria-hidden="true"
+        />
       ) : null}
     </>
   );
@@ -103,7 +147,8 @@ export function TinkerStrip() {
               rel="noopener noreferrer"
               aria-hidden={isDuplicate || undefined}
               tabIndex={isDuplicate ? -1 : undefined}
-              className={`${className} transition-colors hover:text-terracotta`}
+              data-cursor={item.cursor || undefined}
+              className={`${className} transition-colors hover:text-terracotta hover:underline hover:underline-offset-4`}
             >
               <ItemContent item={item} />
             </a>
