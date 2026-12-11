@@ -187,10 +187,10 @@ export const EXPERIENCE: ExperienceEntry[] = [
     company: "Squarespace",
     role: "Senior Software Engineer",
     bullets: [
-      "Leading architectural overhauls of core dashboard UI and high-traffic pages (+12% trial-to-subscription conversions)",
+      "Led architectural overhauls of core dashboard UI and high-traffic pages (+12% trial-to-subscription conversions)",
       "Authored the RFCs and ADR modernizing legacy Client Emails on React (−59% component complexity, +30% API performance)",
       "Shipped an AI developer-tooling kit (63 custom commands, 26 agent skills, 5 MCP integrations) adopted by 14 engineers across 3 teams, cutting median PR turnaround by ~40%",
-      "Mentoring 4 junior engineers; 10+ technical interviews",
+      "Mentored 4 junior engineers; 10+ technical interviews",
     ],
   },
   {
