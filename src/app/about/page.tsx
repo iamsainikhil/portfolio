@@ -303,7 +303,7 @@ export default async function AboutPage() {
                       aria-hidden="true"
                     />
                   </div>
-                  <div className="flex-1 p-5 font-mono text-[11px] leading-6">
+                  <div className="flex-1 p-5 font-mono text-[10.5px] leading-6">
                     <div className="text-ink/35">{"{"}</div>
                     <div className="pl-4">
                       <span className="text-ink/35">{"\""}</span>
@@ -317,7 +317,7 @@ export default async function AboutPage() {
                           <span className="text-ink/70">{section.label}</span>
                           <span className="text-ink/35">{"\": ["}</span>
                         </div>
-                        <ul className="pl-12">
+                        <ul className="pl-10">
                           {section.items.map((item, itemIndex) => {
                             const slug = TECH_LOGO_SLUGS[item];
                             return (
