@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import * as prismic from "@prismicio/client";
 import { PrismicNextImage, PrismicNextLink } from "@prismicio/next";
-import { ArrowLeft, Clock } from "lucide-react";
+import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 import { notFound } from "next/navigation";
 import {
   getArticle,
   getArticleAuthor,
   getArticleCategories,
   getArticleUIDs,
+  getArticles,
 } from "@/lib/prismic/queries";
 import { ArticleBody } from "@/components/article-body";
 import { ReadingProgress } from "@/components/reading-progress";
@@ -53,10 +54,19 @@ export default async function ArticlePage({
   const article = await getArticle(uid);
   if (!article) notFound();
 
-  const [author, categories] = await Promise.all([
+  const [author, categories, allArticlesRaw] = await Promise.all([
     getArticleAuthor(article),
     getArticleCategories(article),
+    getArticles(100),
   ]);
+  const allArticles = allArticlesRaw.filter((a) => a.uid);
+  const currentIndex = allArticles.findIndex((a) => a.uid === uid);
+  const prevArticle =
+    currentIndex > 0 ? allArticles[currentIndex - 1] : undefined;
+  const nextArticle =
+    currentIndex >= 0 && currentIndex < allArticles.length - 1
+      ? allArticles[currentIndex + 1]
+      : undefined;
 
   const title = prismic.asText(article.data.title);
   const image = article.data.article_image;
@@ -192,6 +202,45 @@ export default async function ArticlePage({
             </p>
           ) : null}
         </div>
+      ) : null}
+
+      {(prevArticle || nextArticle) ? (
+        <nav
+          aria-label="More notes"
+          className="mx-auto mt-12 grid max-w-2xl gap-4 sm:grid-cols-2"
+        >
+          {prevArticle ? (
+            <Link
+              href={`/blog/${prevArticle.uid}`}
+              className="group rounded-[1.5rem] border border-ink/10 bg-paper p-6 transition hover:-translate-y-1 hover:shadow-lg"
+            >
+              <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-1" />
+                Previous
+              </span>
+              <span className="mt-3 block font-display text-xl font-bold text-ink group-hover:text-terracotta">
+                {prismic.asText(prevArticle.data.title) || prevArticle.uid}
+              </span>
+            </Link>
+          ) : (
+            <span />
+          )}
+          {nextArticle ? (
+            <Link
+              href={`/blog/${nextArticle.uid}`}
+              data-cursor="Next"
+              className="group rounded-[1.5rem] border border-ink/10 bg-paper p-6 text-right transition hover:-translate-y-1 hover:shadow-lg"
+            >
+              <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                Next
+                <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
+              </span>
+              <span className="mt-3 block font-display text-xl font-bold text-ink group-hover:text-terracotta">
+                {prismic.asText(nextArticle.data.title) || nextArticle.uid}
+              </span>
+            </Link>
+          ) : null}
+        </nav>
       ) : null}
       </ReadingProgress>
     </article>
