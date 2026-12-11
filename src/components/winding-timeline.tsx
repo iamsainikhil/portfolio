@@ -7,18 +7,9 @@ import {
   useScroll,
   useSpring,
 } from "motion/react";
-import {
-  Compass,
-  Layers,
-  PenTool,
-  Rocket,
-  Sparkles,
-  type LucideIcon,
-} from "lucide-react";
 import type { ExperienceEntry } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
-const ICONS: LucideIcon[] = [Sparkles, Layers, PenTool, Compass, Rocket];
 const DOT_BORDERS = [
   "border-gold",
   "border-sage",
@@ -111,7 +102,6 @@ export function WindingTimeline({ items, variant }: WindingTimelineProps) {
 
       <div className={cn("relative", isHome ? "space-y-10 md:space-y-0" : "space-y-6 md:space-y-0")}>
         {items.map((entry, index) => {
-          const Icon = ICONS[index % ICONS.length];
           const highlight = variant === "resume" && index === 0;
           const dotFill = DOT_FILLS[index % DOT_FILLS.length];
           const active = activated.has(index);
@@ -200,8 +190,7 @@ export function WindingTimeline({ items, variant }: WindingTimelineProps) {
                     {entry.role} · {entry.company}
                   </h3>
                 ) : (
-                  <div className="flex flex-wrap items-start justify-between gap-4">
-                    <div>
+                  <div>
                       <div
                         className={cn(
                           "mb-3 font-mono text-[10px] uppercase tracking-widest",
@@ -218,55 +207,34 @@ export function WindingTimeline({ items, variant }: WindingTimelineProps) {
                       >
                         {entry.role}
                       </h3>
-                    </div>
-                    <Icon
-                      className={cn(
-                        "size-6",
-                        highlight
-                          ? "text-sand"
-                          : index % 2 === 1
-                            ? "text-moss"
-                            : "text-terracotta",
-                      )}
-                      aria-hidden="true"
-                    />
                   </div>
                 )}
 
-                {/* Resume carries the full text (summary + tags); the
-                    Home variant is a compact teaser with just the
-                    winding path, period, role and company above. */}
+                {/* Resume carries the full text as bullets; the Home
+                    variant stays a compact teaser (no body copy). */}
                 {variant === "resume" ? (
-                  <>
-                    <p
-                      className={cn(
-                        "mt-5 max-w-3xl leading-7",
-                        highlight ? "text-paper/70" : "text-muted-foreground",
-                      )}
-                    >
-                      {entry.summary}
-                    </p>
-                    <div
-                      className={cn(
-                        "mt-6 flex flex-wrap gap-2 text-xs",
-                        highlight ? "text-paper/75" : "text-moss",
-                      )}
-                    >
-                      {entry.tags.map((tag) => (
+                  <ul className="mt-5 max-w-3xl space-y-2.5">
+                    {entry.bullets.map((bullet) => (
+                      <li
+                        key={bullet}
+                        className={cn(
+                          "flex gap-3 leading-7",
+                          highlight
+                            ? "text-paper/70"
+                            : "text-muted-foreground",
+                        )}
+                      >
                         <span
-                          key={tag}
+                          aria-hidden="true"
                           className={cn(
-                            "rounded-full px-3 py-1.5",
-                            highlight
-                              ? "border border-paper/20"
-                              : "border border-moss/20",
+                            "mt-[13px] h-1.5 w-1.5 shrink-0 rounded-full",
+                            highlight ? "bg-sand" : "bg-terracotta",
                           )}
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </>
+                        />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
                 ) : null}
               </motion.div>
             </motion.article>

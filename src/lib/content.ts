@@ -175,58 +175,63 @@ export interface ExperienceEntry {
   period: string;
   company: string;
   role: string;
-  summary: string;
-  /** One or two human sentences about the role (Home timeline). */
-  story?: string;
-  tags: string[];
+  /** Resume bullets: one achievement per entry, rendered as a list. */
+  bullets: string[];
 }
 
-/** Work history from the resume, newest first. Home and Resume both show all five. */
+/** Work history from the resume, newest first. Home shows a compact
+ * teaser (period, role, company); Resume shows the full bullets. */
 export const EXPERIENCE: ExperienceEntry[] = [
   {
     period: "Aug 2023 to Present",
     company: "Squarespace",
     role: "Senior Software Engineer",
-    summary:
-      "Leading architectural overhauls of core dashboard UI and high-traffic pages (+12% trial-to-subscription conversions). Authored the RFCs and ADR modernizing legacy Client Emails on React (−59% component complexity, +30% API performance), and shipped an AI developer-tooling kit, 63 custom commands, 26 agent skills, 5 MCP integrations, adopted by 14 engineers across 3 teams, cutting median PR turnaround by ~40%. Mentoring 4 junior engineers; 10+ technical interviews.",
-      story: "I lead dashboard architecture work and the Client Emails modernization, and I built the AI tooling kit my teams now use every day. Mentoring engineers and writing RFCs turned out to be my favorite part of the job.",
-    tags: ["React", "RFCs & ADRs", "AI Tooling", "Experimentation"],
+    bullets: [
+      "Leading architectural overhauls of core dashboard UI and high-traffic pages (+12% trial-to-subscription conversions)",
+      "Authored the RFCs and ADR modernizing legacy Client Emails on React (−59% component complexity, +30% API performance)",
+      "Shipped an AI developer-tooling kit (63 custom commands, 26 agent skills, 5 MCP integrations) adopted by 14 engineers across 3 teams, cutting median PR turnaround by ~40%",
+      "Mentoring 4 junior engineers; 10+ technical interviews",
+    ],
   },
   {
     period: "Nov 2021 to Aug 2023",
     company: "Squarespace",
     role: "Software Engineer",
-    summary:
-      "Built and launched A/B and multivariate experiments across 11 product areas (+8% scheduling funnel conversion). Consolidated 23 legacy flags into 14 Statsig experiments (−20% technical debt), and spearheaded the Acuity client scheduling page revamp across 3 teams, modular customization now used by 45% of customers.",
-      story: "This is where I learned to let data make the call. Running experiments across eleven product areas taught me that a well-run test is worth a hundred opinions.",
-    tags: ["Statsig", "A/B Testing", "Experimentation"],
+    bullets: [
+      "Built and launched A/B and multivariate experiments across 11 product areas (+8% scheduling funnel conversion)",
+      "Consolidated 23 legacy flags into 14 Statsig experiments (−20% technical debt)",
+      "Spearheaded the Acuity client scheduling page revamp across 3 teams, modular customization now used by 45% of customers",
+    ],
   },
   {
     period: "Sep 2021 to Nov 2021",
     company: "QOMPLX",
     role: "Senior Front-End Engineer",
-    summary:
-      "Migrated 6 Keycloak IAM authentication templates (login, signup, password reset, OAuth, 2FA, email/password update) from FTL to Vue, enabling code splitting and reusable components while improving web performance by 35%.",
-      story: "A short, intense chapter. I rebuilt our authentication screens in Vue in a few months, faster and built from reusable pieces.",
-    tags: ["Vue.js", "Keycloak IAM", "Web Performance"],
+    bullets: [
+      "Migrated 6 Keycloak IAM authentication templates (login, signup, password reset, OAuth, 2FA, email/password update) from FTL to Vue",
+      "Enabled code splitting and reusable components, improving web performance by 35%",
+    ],
   },
   {
     period: "Jan 2019 to Sep 2021",
     company: "QOMPLX",
     role: "Front-End Engineer",
-    summary:
-      "Optimized QOMPLX:OS interfaces and account management for enterprise users (+15% interaction speed and design consistency). Unified 40 UI components into a centralized Storybook platform, saving $700/month, created frontend interview questions and take-home exercises, evaluated 30 candidates, and published a UI starter template that onboarded 8 new hires.",
-      story: "I grew up as an engineer here, unifying scattered UI pieces into one Storybook and helping hire the next frontend engineers.",
-    tags: ["Storybook", "Design Systems", "Mentoring"],
+    bullets: [
+      "Optimized QOMPLX:OS interfaces and account management for enterprise users (+15% interaction speed and design consistency)",
+      "Unified 40 UI components into a centralized Storybook platform, saving $700/month",
+      "Created frontend interview questions and take-home exercises; evaluated 30 candidates",
+      "Published a UI starter template that onboarded 8 new hires",
+    ],
   },
   {
     period: "Sep 2017 to Sep 2018",
     company: "Pepulab LLC",
     role: "Front-End Engineer",
-    summary:
-      "One of two engineers building a job-posting platform frontend, homepage, authentication pages, and an employer-facing PWA. Cut bundle size by 65% and load times by 75% with lazy loading, caching, and minification, and used RxJS to process data asynchronously in the employer PWA (+17% session performance).",
-      story: "My first engineering job, and still the best seat in the house: one of two engineers shipping a whole job platform, frontend and all.",
-    tags: ["PWA", "RxJS", "Performance"],
+    bullets: [
+      "One of two engineers building a job-posting platform: frontend, homepage, authentication pages, and an employer-facing PWA",
+      "Cut bundle size by 65% and load times by 75% with lazy loading, caching, and minification",
+      "Used RxJS to process data asynchronously in the employer PWA (+17% session performance)",
+    ],
   },
 ];
 
