@@ -103,7 +103,18 @@ export function WindingTimeline({ items, variant }: WindingTimelineProps) {
       <div className={cn("relative", isHome ? "space-y-10 md:space-y-0" : "space-y-6 md:space-y-0")}>
         {items.map((entry, index) => {
           const highlight = variant === "resume" && index === 0;
-          const dotFill = DOT_FILLS[index % DOT_FILLS.length];
+          // On Resume the activated dot fills with its card's own
+          // background (moss highlight / paper / cream alternating),
+          // so the marker reads as a punched-out ring of the card.
+          const cardBg = highlight
+            ? "#526B53"
+            : index % 2 === 1
+              ? "#FBF8F1"
+              : "#F5EFE5";
+          const dotFill =
+            variant === "resume"
+              ? cardBg
+              : DOT_FILLS[index % DOT_FILLS.length];
           const active = activated.has(index);
 
           return (
