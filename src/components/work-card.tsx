@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { MacbookScreenshot } from "@/components/macbook-screenshot";
 import { ArrowUpRight, Sparkles } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import type { Project } from "@/lib/firebase/types";
@@ -94,22 +94,22 @@ export function WorkCard({
 
       <Link
         href={href}
-        className={cn(
-          "relative my-12 flex h-56 items-center justify-center overflow-hidden rounded-[1.5rem] lg:h-64",
-          style.artSurface,
-        )}
+        className="relative z-10 my-10 block"
         aria-label={`${project.title} — view case study`}
       >
         {project.imageUrl ? (
-          <Image
+          <MacbookScreenshot
             src={project.imageUrl}
-            alt={project.title}
-            fill
-            sizes="(max-width: 1024px) 100vw, (max-width: 1280px) 50vw, 640px"
-            className="project-art object-cover transition duration-700"
+            alt={`${project.title} screenshot`}
+            className="transition duration-700"
           />
         ) : (
-          <span className="project-art relative flex h-44 w-64 items-center justify-center transition duration-700">
+          <span
+            className={cn(
+              "project-art relative mx-auto flex h-56 w-full max-w-[560px] items-center justify-center overflow-hidden rounded-[1.5rem] transition duration-700 lg:h-64",
+              style.artSurface,
+            )}
+          >
             <span className="absolute h-40 w-40 rounded-full border border-gold/60" />
             <span className="absolute h-28 w-28 rounded-full border border-current/30" />
             <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gold text-paper shadow-[0_0_40px_rgba(195,154,74,.6)]">

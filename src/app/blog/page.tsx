@@ -14,7 +14,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Notes & Blog — Sai Nikhil",
   description:
-    "Essays, experiments, and technical field notes about AI, creative coding, design systems, and building technology that feels more human.",
+    "Field notes on full-stack engineering, experimentation, architecture, and AI developer tooling.",
 };
 
 function toListItem(article: Awaited<ReturnType<typeof getArticles>>[number]): BlogListItem {
@@ -71,9 +71,9 @@ export default async function BlogPage() {
             </MotionReveal>
             <MotionReveal delay={0.2}>
               <p className="mt-9 max-w-xl text-lg leading-8 text-muted-foreground">
-                Essays, experiments, and technical field notes about AI,
-                creative coding, design systems, and building technology
-                that feels more human.
+                Field notes on full-stack engineering, experimentation,
+                architecture, and AI developer tooling — what shipped,
+                what the data said, and what I’d do differently.
               </p>
             </MotionReveal>
             <MotionReveal delay={0.3}>
@@ -139,7 +139,7 @@ export default async function BlogPage() {
                 </h2>
                 <p className="mt-4 max-w-xl text-sm leading-6 text-muted-foreground">
                   No noise, no growth hacks — just thoughtful ideas about
-                  technology, design, and the spaces between them.
+                  engineering, experimentation, and AI tooling.
                 </p>
               </div>
               <NewsletterForm />

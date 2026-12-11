@@ -3,28 +3,23 @@ import Link from "next/link";
 import {
   ArrowDownRight,
   ArrowUpRight,
-  Box,
   CodeXml,
+  Database,
+  FlaskConical,
   Mail,
   MonitorSmartphone,
   Server,
   Sparkles,
-  Wrench,
-  type LucideIcon,
 } from "lucide-react";
-import {
-  getAbout,
-  getAboutCards,
-  getSkills,
-} from "@/lib/data/firestore";
-import type { Category, Skills } from "@/lib/firebase/types";
+import { getAboutCards } from "@/lib/data/firestore";
 import {
   ABOUT_INTRO,
   ABOUT_INTRO_2,
   ABOUT_INTRO_3,
   ABOUT_VALUES,
+  CAPABILITIES,
+  GARDEN_GROUPS,
 } from "@/lib/content";
-import { toArchiveAssetUrl, skillLabelFromUrl } from "@/lib/assets";
 import { SITE } from "@/lib/site";
 import { HeroWebGL } from "@/components/hero-webgl";
 import { HeroVisual, Squiggle } from "@/components/decorations";
@@ -37,91 +32,26 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "About — Sai Nikhil",
   description:
-    "About Sai Nikhil — software engineer and designer blending creative thinking with clean code.",
+    "About Sai Nikhil — Senior Software Engineer at Squarespace. Architecture leadership, experimentation, and AI developer tooling.",
 };
 
-function SkillRows({ category }: { category?: Category }) {
-  if (!category?.images?.length) {
-    return <p className="text-sm text-muted-foreground">Coming soon.</p>;
-  }
-  return (
-    <ul className="mt-5 space-y-3">
-      {category.images.map((image) => {
-        const label = skillLabelFromUrl(image);
-        return (
-          <li
-            key={`${label}-${image}`}
-            className="flex items-center justify-between gap-3 font-mono text-xs text-muted-foreground"
-          >
-            <span className="flex items-center gap-2.5">
-              {/* Tiny legacy SVG tech icons from Firestore. */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={toArchiveAssetUrl(image)}
-                alt=""
-                width={18}
-                height={18}
-                loading="lazy"
-                className="h-[18px] w-[18px] object-contain"
-              />
-              {label}
-            </span>
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-sage" aria-hidden="true" />
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
-
-interface GardenCard {
-  title: string;
-  icon: LucideIcon;
-  className: string;
-  iconClassName: string;
-  categories: Array<Category | undefined>;
-}
+const GARDEN_ICONS = [MonitorSmartphone, Server, Database, FlaskConical];
+const GARDEN_CARD_STYLES = [
+  "bg-paper shadow-sm",
+  "bg-gold/20",
+  "bg-sage/20",
+  "border border-ink/10 bg-cream",
+];
+const GARDEN_ICON_STYLES = [
+  "bg-terracotta/15 text-terracotta",
+  "bg-gold/25 text-clay",
+  "bg-sage/30 text-moss",
+  "bg-moss/10 text-moss",
+];
 
 export default async function AboutPage() {
-  const [about, aboutCards, skills] = await Promise.all([
-    getAbout(),
-    getAboutCards(),
-    getSkills(),
-  ]);
+  const aboutCards = await getAboutCards();
   const aboutCard = aboutCards[0];
-
-  const gardenCards: GardenCard[] = [
-    {
-      title: skills?.frontEnd?.title ?? "Frontend",
-      icon: MonitorSmartphone,
-      className: "bg-paper shadow-sm",
-      iconClassName: "bg-terracotta/15 text-terracotta",
-      categories: [skills?.frontEnd],
-    },
-    {
-      title: skills?.backEnd?.title ?? "Backend",
-      icon: Server,
-      className: "bg-gold/20",
-      iconClassName: "bg-gold/25 text-clay",
-      categories: [skills?.backEnd],
-    },
-    {
-      title: "Design & Creative",
-      icon: Box,
-      className: "bg-sage/20",
-      iconClassName: "bg-sage/30 text-moss",
-      categories: [skills?.webDesign, skills?.uiDesign],
-    },
-    {
-      title: "Tools & practice",
-      icon: Wrench,
-      className: "border border-ink/10 bg-cream",
-      iconClassName: "bg-moss/10 text-moss",
-      categories: [],
-    },
-  ];
-
-  const specialities = skills?.specialities ?? [];
 
   return (
     <>
@@ -149,15 +79,15 @@ export default async function AboutPage() {
                 <span className="font-script font-normal tracking-normal text-moss">
                   Engineer.
                 </span>{" "}
-                Designer.
+                Architect.
               </h1>
             </MotionReveal>
 
             <MotionReveal delay={0.2}>
               <p className="mt-10 max-w-xl text-lg leading-8 text-muted-foreground">
-                I’m Sai Nikhil — a software engineer and designer blending
-                creative thinking with clean code to build elegant,
-                human-centered digital systems.
+                I’m Sai Nikhil — a Senior Software Engineer with 8 years of
+                experience building high-performance, full-stack web
+                applications that deliver measurable growth.
               </p>
             </MotionReveal>
 
@@ -221,7 +151,7 @@ export default async function AboutPage() {
                 Focus
               </div>
               <div className="mt-1 font-semibold text-moss">
-                Software · Design · AI
+                Architecture · Experimentation · AI
               </div>
             </div>
           </div>
@@ -234,7 +164,7 @@ export default async function AboutPage() {
                 Currently exploring
               </div>
               <div className="mt-1 font-semibold text-moss">
-                Creative systems &amp; WebGL
+                AI developer tooling
               </div>
             </div>
           </div>
@@ -277,22 +207,14 @@ export default async function AboutPage() {
           <MotionReveal delay={0.12}>
             <div className="max-w-2xl text-lg leading-8 text-muted-foreground">
               <p>{ABOUT_INTRO}</p>
-              {about?.desktopInfo ? (
-                <div
-                  className="mt-6 [&_p]:mb-6"
-                  // First-party Firestore HTML from the Angular site.
-                  dangerouslySetInnerHTML={{ __html: about.desktopInfo }}
-                />
-              ) : (
-                <p className="mt-6">{ABOUT_INTRO_2}</p>
-              )}
+              <p className="mt-6">{ABOUT_INTRO_2}</p>
               <p className="mt-6">{ABOUT_INTRO_3}</p>
             </div>
           </MotionReveal>
         </div>
       </section>
 
-      {/* ---------- Skill matrix (specialities) ---------- */}
+      {/* ---------- Skill matrix (capabilities) ---------- */}
       <section className="border-y border-ink/10 bg-moss text-paper">
         <div className="mx-auto max-w-7xl px-6 py-28 lg:px-10">
           <MotionReveal>
@@ -309,47 +231,28 @@ export default async function AboutPage() {
             </div>
           </MotionReveal>
 
-          {skills ? (
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {specialities.map((speciality, index) => (
-                <MotionReveal key={speciality.title} delay={index * 0.08}>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {CAPABILITIES.map((capability, index) => {
+              const Icon = capability.icon;
+              return (
+                <MotionReveal key={capability.title} delay={index * 0.08}>
                   <div className="h-full rounded-[1.5rem] border border-paper/15 bg-paper/5 p-6 transition hover:bg-paper/10">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={toArchiveAssetUrl(speciality.image)}
-                      alt=""
-                      width={44}
-                      height={44}
-                      loading="lazy"
-                      className="h-11 w-11 object-contain"
-                    />
+                    <Icon className="size-9 text-[#efd9a7]" aria-hidden="true" />
                     <h3 className="mt-6 font-display text-2xl font-bold">
-                      {speciality.title}
+                      {capability.title}
                     </h3>
+                    <p className="mt-3 text-sm leading-6 text-paper/70">
+                      {capability.copy}
+                    </p>
                     <div
                       className="mt-5 h-1.5 w-16 rounded-full bg-gold"
                       aria-hidden="true"
                     />
                   </div>
                 </MotionReveal>
-              ))}
-              <MotionReveal delay={specialities.length * 0.08}>
-                <div className="h-full rounded-[1.5rem] border border-paper/15 bg-paper/5 p-6">
-                  <div className="font-mono text-[10px] uppercase tracking-[.22em] text-[#efd9a7]">
-                    {skills.subTitle || "Tools & Technologies"}
-                  </div>
-                  <p className="mt-5 text-sm leading-6 text-paper/70">
-                    {skills.caption}
-                  </p>
-                </div>
-              </MotionReveal>
-            </div>
-          ) : (
-            <p className="rounded-3xl border border-dashed border-paper/25 p-8 text-sm text-paper/70">
-              Skills will appear here once the Firestore `skills` document
-              is reachable.
-            </p>
-          )}
+              );
+            })}
+          </div>
         </div>
       </section>
 
@@ -375,47 +278,41 @@ export default async function AboutPage() {
         </MotionReveal>
 
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {gardenCards.map((card, index) => {
-            const Icon = card.icon;
+          {GARDEN_GROUPS.map((group, index) => {
+            const Icon = GARDEN_ICONS[index % GARDEN_ICONS.length];
             return (
-              <MotionReveal key={card.title} delay={index * 0.08}>
+              <MotionReveal key={group.title} delay={index * 0.08}>
                 <div
                   className={cn(
                     "h-full rounded-[1.5rem] p-6 transition hover:-translate-y-1",
-                    card.className,
+                    GARDEN_CARD_STYLES[index % GARDEN_CARD_STYLES.length],
                   )}
                 >
                   <div
                     className={cn(
                       "flex h-12 w-12 items-center justify-center rounded-full",
-                      card.iconClassName,
+                      GARDEN_ICON_STYLES[index % GARDEN_ICON_STYLES.length],
                     )}
                   >
                     <Icon className="size-5" aria-hidden="true" />
                   </div>
                   <h3 className="mt-8 font-display text-2xl font-bold text-ink">
-                    {card.title}
+                    {group.title}
                   </h3>
-                  {card.categories.length ? (
-                    card.categories.map((category) => (
-                      <SkillRows key={category?.title} category={category} />
-                    ))
-                  ) : (
-                    <ul className="mt-5 space-y-3">
-                      {specialities.map((speciality) => (
-                        <li
-                          key={speciality.title}
-                          className="flex items-center justify-between gap-3 font-mono text-xs text-muted-foreground"
-                        >
-                          {speciality.title}
-                          <span
-                            className="h-1.5 w-1.5 shrink-0 rounded-full bg-sage"
-                            aria-hidden="true"
-                          />
-                        </li>
-                      ))}
-                    </ul>
-                  )}
+                  <ul className="mt-5 space-y-3">
+                    {group.items.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-center justify-between gap-3 font-mono text-xs text-muted-foreground"
+                      >
+                        {item}
+                        <span
+                          className="h-1.5 w-1.5 shrink-0 rounded-full bg-sage"
+                          aria-hidden="true"
+                        />
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </MotionReveal>
             );

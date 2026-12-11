@@ -2,25 +2,21 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowUpRight,
+  Award,
   BadgeCheck,
+  Bot,
+  Compass,
   Download,
   GraduationCap,
-  Heart,
   Layers,
   PenTool,
   Rocket,
   Sparkles,
-  Users,
+  Trophy,
+  type LucideIcon,
 } from "lucide-react";
-import {
-  getAbout,
-  getAboutCards,
-  getAchievements,
-  getProjects,
-  getSkills,
-} from "@/lib/data/firestore";
-import { getArticles } from "@/lib/prismic/queries";
-import { toArchiveAssetUrl, skillLabelFromUrl } from "@/lib/assets";
+import { getAboutCards } from "@/lib/data/firestore";
+import { AWARDS, EXPERIENCE, SKILL_GROUPS } from "@/lib/content";
 import { SITE } from "@/lib/site";
 import { HeroVisual } from "@/components/decorations";
 import { MotionReveal } from "@/components/motion-reveal";
@@ -32,50 +28,31 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Resume — Sai Nikhil",
   description:
-    "Resume of Sai Nikhil — software engineer and designer. Experience, tools, education, and selected achievements.",
+    "Resume of Sai Nikhil — Senior Software Engineer. Experience at Squarespace and QOMPLX, skills, education, and awards.",
 };
 
-const DOT_CLASSES = ["border-gold", "border-sage", "border-terracotta"];
+const STATS = [
+  { value: "8+", label: "Years of experience", className: "text-terracotta" },
+  { value: "+12%", label: "Trial-to-subscription lift", className: "text-moss" },
+  { value: "~40%", label: "Faster PR turnaround", className: "text-clay" },
+  { value: "63", label: "AI commands shipped", className: "text-terracotta" },
+];
+
+const EXPERIENCE_ICONS: LucideIcon[] = [Sparkles, Layers, PenTool, Compass, Rocket];
+const DOT_CLASSES = [
+  "border-gold",
+  "border-sage",
+  "border-terracotta",
+  "border-moss",
+  "border-clay",
+];
 
 export default async function ResumePage() {
-  const [about, aboutCards, skills, achievements, projects, articles] =
-    await Promise.all([
-      getAbout(),
-      getAboutCards(),
-      getSkills(),
-      getAchievements(),
-      getProjects(),
-      getArticles(100),
-    ]);
-
+  const aboutCards = await getAboutCards();
   const aboutCard = aboutCards[0];
   const year = new Date().getFullYear();
   const resumeUrl = process.env.NEXT_PUBLIC_RESUME_URL || "";
   const cvHref = resumeUrl || "#resume-download";
-  const specialityTags =
-    skills?.specialities?.slice(0, 3).map((s) => s.title) ?? [];
-
-  const skillChips = Array.from(
-    new Set(
-      [
-        skills?.frontEnd,
-        skills?.backEnd,
-        skills?.webDesign,
-        skills?.uiDesign,
-      ].flatMap((category) =>
-        (category?.images ?? []).map((image) => skillLabelFromUrl(image)),
-      ),
-    ),
-  )
-    .filter(Boolean)
-    .slice(0, 8);
-
-  const stats = [
-    { value: String(projects.length), label: "Things shipped", className: "text-terracotta" },
-    { value: String(articles.length), label: "Notes published", className: "text-moss" },
-    { value: String(achievements.length), label: "Achievements", className: "text-clay" },
-    { value: "∞", label: "Curiosity level", className: "text-terracotta" },
-  ];
 
   return (
     <>
@@ -104,9 +81,9 @@ export default async function ResumePage() {
             </MotionReveal>
             <MotionReveal delay={0.2}>
               <p className="mt-10 max-w-xl text-lg leading-8 text-muted-foreground">
-                I’m Sai Nikhil — a software engineer and designer blending
-                creative thinking with clean code to build elegant,
-                human-centered digital systems.
+                I’m Sai Nikhil — a Senior Software Engineer with 8 years of
+                experience building high-performance, full-stack web
+                applications that deliver measurable growth.
               </p>
             </MotionReveal>
             <MotionReveal delay={0.3}>
@@ -158,10 +135,10 @@ export default async function ResumePage() {
         </div>
       </section>
 
-      {/* ---------- Stats (computed from live data) ---------- */}
+      {/* ---------- Stats (from the resume) ---------- */}
       <section className="border-b border-ink/10 bg-paper">
         <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-ink/10 sm:grid-cols-4 lg:px-10">
-          {stats.map((stat, index) => (
+          {STATS.map((stat, index) => (
             <div
               key={stat.label}
               className={cn(
@@ -180,7 +157,7 @@ export default async function ResumePage() {
         </div>
       </section>
 
-      {/* ---------- Experience (real role + work + recognition) ---------- */}
+      {/* ---------- Experience ---------- */}
       <section id="experience" className="mx-auto max-w-7xl scroll-mt-28 px-6 py-28 lg:px-10">
         <MotionReveal>
           <div className="mb-16 flex flex-col justify-between gap-7 md:flex-row md:items-end">
@@ -197,8 +174,8 @@ export default async function ResumePage() {
               </h2>
             </div>
             <p className="max-w-sm text-base leading-7 text-muted-foreground">
-              A career shaped by systems thinking, visual curiosity, and a
-              steady instinct to make complex things feel more human.
+              From a two-person startup frontend to enterprise-scale
+              platforms at Squarespace — here’s the path.
             </p>
           </div>
         </MotionReveal>
@@ -222,134 +199,109 @@ export default async function ResumePage() {
           </svg>
 
           <div className="relative space-y-6 md:space-y-0">
-            <MotionReveal>
-              <article className="grid gap-5 md:grid-cols-[170px_1fr] md:items-start md:pl-40">
-                <div className="pt-2 font-mono text-xs text-terracotta">Now</div>
-                <div className="relative rounded-[1.75rem] bg-moss p-8 text-paper shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
-                  <span
-                    aria-hidden="true"
+            {EXPERIENCE.map((entry, index) => {
+              const Icon = EXPERIENCE_ICONS[index % EXPERIENCE_ICONS.length];
+              const highlight = index === 0;
+              return (
+                <MotionReveal key={`${entry.company}-${entry.role}`} delay={0.05}>
+                  <article
                     className={cn(
-                      "absolute -left-[132px] top-9 hidden h-5 w-5 rounded-full border-4 bg-cream md:block",
-                      DOT_CLASSES[0],
+                      "grid gap-5 pt-6 md:grid-cols-[170px_1fr] md:items-start md:pl-40",
+                      index === 0 ? "pt-0 md:pt-0" : "md:pt-16",
                     )}
-                  />
-                  <div className="flex flex-wrap items-start justify-between gap-4">
-                    <div>
-                      <div className="mb-3 font-mono text-[10px] uppercase tracking-widest text-[#efd9a7]">
-                        {aboutCard?.company || "Software engineer"}
-                      </div>
-                      <h3 className="font-display text-3xl font-bold">
-                        {aboutCard?.jobTitle || "Software Engineer & Designer"}
-                      </h3>
-                    </div>
-                    <Sparkles className="size-6 text-[#efd9a7]" aria-hidden="true" />
-                  </div>
-                  <p className="mt-5 max-w-3xl leading-7 text-paper/70">
-                    {about?.job ||
-                      "Building intelligent products, creative interfaces, and thoughtful digital systems for teams working on ambitious ideas."}
-                  </p>
-                  {specialityTags.length ? (
-                    <div className="mt-6 flex flex-wrap gap-2 text-xs text-paper/75">
-                      {specialityTags.map((tag) => (
-                        <span key={tag} className="rounded-full border border-paper/20 px-3 py-1.5">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  ) : null}
-                </div>
-              </article>
-            </MotionReveal>
-
-            <MotionReveal delay={0.08}>
-              <article className="grid gap-5 pt-6 md:grid-cols-[170px_1fr] md:items-start md:pl-40 md:pt-16">
-                <div className="pt-2 font-mono text-xs text-muted-foreground">Selected work</div>
-                <div className="relative rounded-[1.75rem] border border-ink/10 bg-paper p-8 transition hover:-translate-y-1 hover:border-sage hover:shadow-lg">
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      "absolute -left-[132px] top-9 hidden h-5 w-5 rounded-full border-4 bg-cream md:block",
-                      DOT_CLASSES[1],
-                    )}
-                  />
-                  <div className="flex flex-wrap items-start justify-between gap-4">
-                    <div>
-                      <div className="mb-3 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                        {projects.length} projects shipped
-                      </div>
-                      <h3 className="font-display text-3xl font-bold text-ink">
-                        Products &amp; experiments
-                      </h3>
-                    </div>
-                    <Layers className="size-6 text-moss" aria-hidden="true" />
-                  </div>
-                  <p className="mt-5 max-w-3xl leading-7 text-muted-foreground">
-                    {projects[0]?.shortInfo ||
-                      "Designed and shipped reliable web applications across frontend architecture, backend services, APIs, and developer experience."}
-                  </p>
-                  <div className="mt-6 flex flex-wrap gap-2 text-xs text-moss">
-                    {projects.slice(0, 3).map((project) => (
-                      <span key={project.id ?? project.title} className="rounded-full border border-moss/20 px-3 py-1.5">
-                        {project.title}
-                      </span>
-                    ))}
-                  </div>
-                  <Link
-                    href="/projects"
-                    className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-terracotta transition hover:text-clay"
                   >
-                    See selected work
-                    <ArrowUpRight className="size-4" />
-                  </Link>
-                </div>
-              </article>
-            </MotionReveal>
-
-            <MotionReveal delay={0.08}>
-              <article className="grid gap-5 pt-6 md:grid-cols-[170px_1fr] md:items-start md:pl-40 md:pt-16">
-                <div className="pt-2 font-mono text-xs text-muted-foreground">Recognition</div>
-                <div className="relative rounded-[1.75rem] border border-ink/10 bg-cream p-8 transition hover:-translate-y-1 hover:border-terracotta hover:shadow-lg">
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      "absolute -left-[132px] top-9 hidden h-5 w-5 rounded-full border-4 bg-cream md:block",
-                      DOT_CLASSES[2],
-                    )}
-                  />
-                  <div className="flex flex-wrap items-start justify-between gap-4">
-                    <div>
-                      <div className="mb-3 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                        {achievements.length} selected milestones
-                      </div>
-                      <h3 className="font-display text-3xl font-bold text-ink">
-                        Achievements &amp; certificates
-                      </h3>
+                    <div
+                      className={cn(
+                        "pt-2 font-mono text-xs",
+                        highlight ? "text-terracotta" : "text-muted-foreground",
+                      )}
+                    >
+                      {entry.period}
                     </div>
-                    <PenTool className="size-6 text-terracotta" aria-hidden="true" />
-                  </div>
-                  <p className="mt-5 max-w-3xl leading-7 text-muted-foreground">
-                    {achievements[0]
-                      ? `${achievements[0].title} — ${achievements[0].caption}.`
-                      : "Created visual identities, responsive interfaces, and product experiences for organizations solving meaningful problems."}
-                  </p>
-                  <div className="mt-6 flex flex-wrap gap-2 text-xs text-terracotta">
-                    {achievements.slice(0, 3).map((achievement) => (
+                    <div
+                      className={cn(
+                        "relative rounded-[1.75rem] p-8 transition hover:-translate-y-1 hover:shadow-xl",
+                        highlight
+                          ? "bg-moss text-paper shadow-sm"
+                          : index % 2 === 1
+                            ? "border border-ink/10 bg-paper"
+                            : "border border-ink/10 bg-cream",
+                      )}
+                    >
                       <span
-                        key={achievement.id ?? achievement.title}
-                        className="rounded-full border border-terracotta/20 px-3 py-1.5"
+                        aria-hidden="true"
+                        className={cn(
+                          "absolute -left-[132px] top-9 hidden h-5 w-5 rounded-full border-4 bg-cream md:block",
+                          DOT_CLASSES[index % DOT_CLASSES.length],
+                        )}
+                      />
+                      <div className="flex flex-wrap items-start justify-between gap-4">
+                        <div>
+                          <div
+                            className={cn(
+                              "mb-3 font-mono text-[10px] uppercase tracking-widest",
+                              highlight ? "text-[#efd9a7]" : "text-muted-foreground",
+                            )}
+                          >
+                            {entry.company}
+                          </div>
+                          <h3
+                            className={cn(
+                              "font-display text-3xl font-bold",
+                              !highlight && "text-ink",
+                            )}
+                          >
+                            {entry.role}
+                          </h3>
+                        </div>
+                        <Icon
+                          className={cn(
+                            "size-6",
+                            highlight
+                              ? "text-[#efd9a7]"
+                              : index % 2 === 1
+                                ? "text-moss"
+                                : "text-terracotta",
+                          )}
+                          aria-hidden="true"
+                        />
+                      </div>
+                      <p
+                        className={cn(
+                          "mt-5 max-w-3xl leading-7",
+                          highlight ? "text-paper/70" : "text-muted-foreground",
+                        )}
                       >
-                        {achievement.title}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </article>
-            </MotionReveal>
+                        {entry.summary}
+                      </p>
+                      <div
+                        className={cn(
+                          "mt-6 flex flex-wrap gap-2 text-xs",
+                          highlight ? "text-paper/75" : "text-moss",
+                        )}
+                      >
+                        {entry.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className={cn(
+                              "rounded-full px-3 py-1.5",
+                              highlight ? "border border-paper/20" : "border border-moss/20",
+                            )}
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </article>
+                </MotionReveal>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* ---------- Tools are seeds ---------- */}
+      {/* ---------- Tools are seeds (skills taxonomy) ---------- */}
       <section id="skills" className="scroll-mt-28 border-y border-ink/10 bg-moss text-paper">
         <div className="mx-auto grid max-w-7xl gap-16 px-6 py-28 lg:grid-cols-[.8fr_1.2fr] lg:px-10">
           <MotionReveal>
@@ -365,9 +317,10 @@ export default async function ResumePage() {
                 </span>
               </h2>
               <p className="mt-8 max-w-lg text-lg leading-8 text-paper/70">
-                I choose tools based on the question at hand — combining
-                engineering rigor with a designer’s instinct for clarity,
-                rhythm, and feeling.
+                I choose tools based on the problem — engineering rigor
+                across architecture, experimentation, and observability,
+                with the judgment to keep systems simple, measurable, and
+                fast.
               </p>
               <div className="float mt-10 flex h-32 w-32 items-center justify-center rounded-[45%_55%_60%_40%] bg-gold text-center text-sm font-semibold text-paper">
                 always
@@ -378,55 +331,24 @@ export default async function ResumePage() {
           </MotionReveal>
 
           <MotionReveal delay={0.12}>
-            <div className="space-y-8">
-              {(skills?.specialities ?? []).map((speciality, index) => (
-                <div key={speciality.title}>
-                  <div className="mb-3 flex items-center justify-between gap-4 text-sm">
-                    <span className="flex items-center gap-3">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={toArchiveAssetUrl(speciality.image)}
-                        alt=""
-                        width={20}
-                        height={20}
-                        loading="lazy"
-                        className="h-5 w-5 object-contain"
-                      />
-                      {speciality.title}
-                    </span>
-                    <span className="font-mono text-xs text-[#efd9a7]">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
+            <div className="space-y-7">
+              {SKILL_GROUPS.map((group) => (
+                <div key={group.label}>
+                  <div className="mb-3 font-mono text-[11px] uppercase tracking-[.18em] text-[#efd9a7]">
+                    {group.label}
                   </div>
-                  <div className="h-3 rounded-full bg-paper/10 p-1">
-                    <div
-                      className={cn(
-                        "h-full rounded-full",
-                        index % 3 === 0 && "bg-gold",
-                        index % 3 === 1 && "bg-terracotta",
-                        index % 3 === 2 && "bg-sage",
-                      )}
-                    />
+                  <div className="flex flex-wrap gap-2">
+                    {group.items.map((item) => (
+                      <span
+                        key={item}
+                        className="rounded-full border border-paper/20 bg-paper/5 px-3 py-1.5 text-xs text-paper/80"
+                      >
+                        {item}
+                      </span>
+                    ))}
                   </div>
                 </div>
               ))}
-
-              {skills?.caption ? (
-                <p className="text-sm leading-6 text-paper/60">{skills.caption}</p>
-              ) : null}
-
-              {skillChips.length ? (
-                <div className="grid grid-cols-2 gap-3 pt-4 sm:grid-cols-4">
-                  {skillChips.map((chip) => (
-                    <div
-                      key={chip}
-                      className="rounded-2xl border border-paper/15 bg-paper/5 p-4 text-center text-xs text-paper/70"
-                    >
-                      {chip}
-                    </div>
-                  ))}
-                </div>
-              ) : null}
             </div>
           </MotionReveal>
         </div>
@@ -480,23 +402,23 @@ export default async function ResumePage() {
                 Continuous learning
               </h3>
               <p className="mt-3 text-sm leading-6 text-muted-foreground">
-                Staying close to emerging AI, creative technology,
-                interaction design, and the open web.
+                Mentoring junior engineers, interviewing candidates, and
+                staying close to emerging AI, experimentation, and the open
+                web.
               </p>
             </article>
           </MotionReveal>
-
         </div>
       </section>
 
-      {/* ---------- Selected signals ---------- */}
+      {/* ---------- Awards & notable signals ---------- */}
       <section id="achievements" className="scroll-mt-28 border-y border-ink/10 bg-gold/10">
         <div className="mx-auto max-w-7xl px-6 py-28 lg:px-10">
           <MotionReveal>
             <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div>
                 <div className="mb-5 font-mono text-xs uppercase tracking-[.18em] text-terracotta">
-                  04 · Selected signals
+                  04 · Awards &amp; honors
                 </div>
                 <h2 className="font-display text-5xl font-bold leading-none tracking-[-.06em] text-ink sm:text-6xl">
                   A few things
@@ -521,15 +443,16 @@ export default async function ResumePage() {
               <article className="h-full rounded-[1.75rem] bg-paper p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
                 <div className="mb-10 flex items-center justify-between">
                   <span className="font-mono text-xs text-terracotta">01</span>
-                  <Rocket className="size-6 text-clay" aria-hidden="true" />
+                  <Award className="size-6 text-clay" aria-hidden="true" />
                 </div>
-                <h3 className="font-display text-2xl font-bold text-ink">
-                  Products shipped
+                <div className="font-mono text-[10px] uppercase tracking-widest text-terracotta">
+                  {AWARDS[0].meta}
+                </div>
+                <h3 className="mt-3 font-display text-2xl font-bold text-ink">
+                  {AWARDS[0].title}
                 </h3>
                 <p className="mt-4 text-sm leading-6 text-muted-foreground">
-                  {projects.length
-                    ? `${projects.length} projects and experiments — from developer tools to creative utilities, turned from early concepts into dependable products people can use, understand, and return to.`
-                    : "Turning early concepts into dependable products people can use, understand, and return to."}
+                  {AWARDS[0].copy}
                 </p>
               </article>
             </MotionReveal>
@@ -538,12 +461,16 @@ export default async function ResumePage() {
               <article className="h-full rounded-[1.75rem] bg-moss p-7 text-paper shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
                 <div className="mb-10 flex items-center justify-between">
                   <span className="font-mono text-xs text-[#efd9a7]">02</span>
-                  <Users className="size-6 text-[#efd9a7]" aria-hidden="true" />
+                  <Trophy className="size-6 text-[#efd9a7]" aria-hidden="true" />
                 </div>
-                <h3 className="font-display text-2xl font-bold">Teams supported</h3>
+                <div className="font-mono text-[10px] uppercase tracking-widest text-[#efd9a7]">
+                  {AWARDS[1].meta}
+                </div>
+                <h3 className="mt-3 font-display text-2xl font-bold">
+                  {AWARDS[1].title}
+                </h3>
                 <p className="mt-4 text-sm leading-6 text-paper/70">
-                  Helping designers, engineers, and founders find a shared
-                  language for difficult problems.
+                  {AWARDS[1].copy}
                 </p>
               </article>
             </MotionReveal>
@@ -552,12 +479,18 @@ export default async function ResumePage() {
               <article className="h-full rounded-[1.75rem] bg-terracotta p-7 text-paper shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
                 <div className="mb-10 flex items-center justify-between">
                   <span className="font-mono text-xs text-paper/80">03</span>
-                  <Heart className="size-6 text-[#efd9a7]" aria-hidden="true" />
+                  <Bot className="size-6 text-[#efd9a7]" aria-hidden="true" />
                 </div>
-                <h3 className="font-display text-2xl font-bold">Human-centered</h3>
+                <div className="font-mono text-[10px] uppercase tracking-widest text-paper/80">
+                  Squarespace · AI tooling
+                </div>
+                <h3 className="mt-3 font-display text-2xl font-bold">
+                  Adopted by 14 engineers
+                </h3>
                 <p className="mt-4 text-sm leading-6 text-paper/75">
-                  Keeping technology warm, accessible, and grounded in the
-                  people it is meant to serve.
+                  63 custom commands, 26 agent skills, and 5 MCP
+                  integrations across 3 teams — median PR turnaround down
+                  by roughly 40%.
                 </p>
               </article>
             </MotionReveal>

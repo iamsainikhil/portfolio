@@ -5,16 +5,10 @@ import {
   ArrowUpRight,
   Download,
 } from "lucide-react";
-import {
-  getAbout,
-  getAboutCards,
-  getAchievements,
-  getProjects,
-  getSkills,
-} from "@/lib/data/firestore";
+import { getProjects } from "@/lib/data/firestore";
 import { getArticles } from "@/lib/prismic/queries";
 import { isFirebaseConfigured, missingFirebaseEnv } from "@/lib/firebase/client";
-import { HERO, HOME_VALUES } from "@/lib/content";
+import { EXPERIENCE, HERO, HOME_VALUES } from "@/lib/content";
 import { SITE } from "@/lib/site";
 import { ArticleCard } from "@/components/article-card";
 import { ContactForm } from "@/components/contact-form";
@@ -30,18 +24,10 @@ export const revalidate = 60;
 const DOT_CLASSES = ["border-gold", "border-sage", "border-terracotta", "border-moss"];
 
 export default async function Home() {
-  const [about, aboutCards, achievements, projects, skills, articles] =
-    await Promise.all([
-      getAbout(),
-      getAboutCards(),
-      getAchievements(),
-      getProjects(),
-      getSkills(),
-      getArticles(3),
-    ]);
-
-  const aboutCard = aboutCards[0];
-  const specialityTags = skills?.specialities?.slice(0, 3).map((s) => s.title) ?? [];
+  const [projects, articles] = await Promise.all([
+    getProjects(),
+    getArticles(3),
+  ]);
 
   interface TimelineItem {
     meta: string;
@@ -52,34 +38,15 @@ export default async function Home() {
     tags?: string[];
   }
 
-  const timeline: TimelineItem[] = [];
-  if (aboutCard?.jobTitle) {
-    timeline.push({
-      meta: "Now",
-      title: [aboutCard.jobTitle, aboutCard.company].filter(Boolean).join(" · "),
-      copy:
-        about?.job ||
-        `${aboutCard.jobTitle}${aboutCard.company ? ` at ${aboutCard.company}` : ""}.`,
-      current: true,
-      tags: specialityTags,
-    });
-  }
-  for (const achievement of achievements) {
-    const year = achievement.dateAdded
-      ? new Date(achievement.dateAdded).getFullYear()
-      : null;
-    timeline.push({
-      meta:
-        year && !Number.isNaN(year)
-          ? String(year)
-          : achievement.certificate
-            ? "Certificate"
-            : "Milestone",
-      title: achievement.title,
-      copy: achievement.caption,
-      href: achievement.url || undefined,
-    });
-  }
+  const timeline: TimelineItem[] = EXPERIENCE.slice(0, 4).map(
+    (entry, index) => ({
+      meta: entry.period,
+      title: `${entry.role} · ${entry.company}`,
+      copy: entry.summary,
+      current: index === 0,
+      tags: entry.tags,
+    }),
+  );
 
   const resumeHref = process.env.NEXT_PUBLIC_RESUME_URL || "/resume";
 
@@ -96,7 +63,7 @@ export default async function Home() {
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-sage/20">
                 <span className="h-2 w-2 rounded-full bg-moss" />
               </span>
-              Software engineer &amp; designer
+              Senior Software Engineer
             </div>
           </MotionReveal>
 
@@ -207,8 +174,8 @@ export default async function Home() {
               </h2>
             </div>
             <p className="max-w-sm text-base leading-7 text-muted-foreground">
-              A collection of digital products, identities, and experiments
-              made with generous teams and curious minds.
+              A selection of products, platforms, and developer tools I’ve
+              designed, built, and shipped.
             </p>
           </div>
         </MotionReveal>
@@ -255,13 +222,13 @@ export default async function Home() {
                 </span>
               </h2>
               <p className="mt-8 max-w-lg text-lg leading-8 text-paper/70">
-                I’m Sai, a designer and creative technologist interested in
-                the space between systems and sensations.
+                I’m Sai, a senior software engineer interested in the space
+                between systems and the people who use them.
               </p>
               <p className="mt-5 max-w-lg text-lg leading-8 text-paper/70">
                 My work is guided by a simple belief: the most powerful
-                technology doesn’t ask us to become more machine-like. It
-                helps us become more fully human.
+                software doesn’t ask people to become more machine-like. It
+                helps them get more done, with clarity.
               </p>
               <Link
                 href="/#contact"
@@ -479,8 +446,9 @@ export default async function Home() {
                 </span>
               </h2>
               <p className="mt-8 max-w-xl text-lg leading-8 text-paper/75">
-                Have a thoughtful problem, a strange idea, or a project that
-                could use a little more life? I’d love to hear about it.
+                Have an interesting engineering problem, a legacy system to
+                modernize, or an experiment worth running? I’d love to hear
+                about it.
               </p>
               <a
                 href={`mailto:${SITE.email}`}

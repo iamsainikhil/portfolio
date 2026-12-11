@@ -23,79 +23,24 @@ export interface BlogListItem {
   imageAlt?: string;
 }
 
-const CARD_SURFACES = [
-  {
-    surface: "border border-ink/10 bg-paper text-ink",
-    pill: "bg-terracotta/10 text-terracotta",
-    date: "text-muted-foreground",
-    art: "bg-sage/20",
-    meta: "text-muted-foreground",
-    excerpt: "text-muted-foreground",
-    link: "text-moss",
-    titleHover: "group-hover:text-terracotta",
-  },
-  {
-    surface: "bg-moss text-paper",
-    pill: "border border-paper/30 text-[#efd9a7]",
-    date: "text-paper/60",
-    art: "bg-paper/10",
-    meta: "text-paper/60",
-    excerpt: "text-paper/70",
-    link: "text-[#efd9a7]",
-    titleHover: "group-hover:text-[#efd9a7]",
-  },
-  {
-    surface: "border border-ink/10 bg-cream text-ink",
-    pill: "bg-sage/20 text-moss",
-    date: "text-muted-foreground",
-    art: "bg-terracotta/10",
-    meta: "text-muted-foreground",
-    excerpt: "text-muted-foreground",
-    link: "text-moss",
-    titleHover: "group-hover:text-terracotta",
-  },
-  {
-    surface: "bg-terracotta text-paper",
-    pill: "border border-paper/30 text-paper/80",
-    date: "text-paper/60",
-    art: "bg-paper/10",
-    meta: "text-paper/60",
-    excerpt: "text-paper/70",
-    link: "text-[#efd9a7]",
-    titleHover: "group-hover:text-[#efd9a7]",
-  },
-] as const;
-
-function ArchiveCard({ item, index }: { item: BlogListItem; index: number }) {
-  const style = CARD_SURFACES[index % CARD_SURFACES.length];
+function ArchiveCard({ item }: { item: BlogListItem }) {
   return (
     <article
       data-cursor="Read"
-      className={cn(
-        "article-card group overflow-hidden rounded-[2rem] p-7 transition duration-500 hover:-translate-y-1 hover:shadow-xl",
-        style.surface,
-      )}
+      className="article-card group overflow-hidden rounded-[2rem] border border-ink/10 bg-paper text-ink shadow-sm transition duration-500 hover:-translate-y-1 hover:shadow-xl"
     >
       <div className="flex items-center justify-between gap-3">
-        <span
-          className={cn(
-            "rounded-full px-3 py-1 font-mono text-[10px] uppercase tracking-widest",
-            style.pill,
-          )}
-        >
+        <span className="rounded-full bg-terracotta/10 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-terracotta">
           {item.categoryLabel}
         </span>
-        <span className={cn("font-mono text-[10px]", style.date)}>
+        <span className="font-mono text-[10px] text-muted-foreground">
           {item.dateShort}
         </span>
       </div>
 
       <Link
         href={`/blog/${item.uid}`}
-        className={cn(
-          "relative my-8 flex h-44 items-center justify-center overflow-hidden rounded-[1.5rem]",
-          style.art,
-        )}
+        className="relative my-8 block aspect-[16/10] overflow-hidden rounded-[1.5rem] bg-cream"
         aria-label={`${item.title} — read note`}
       >
         {item.imageUrl ? (
@@ -107,7 +52,7 @@ function ArchiveCard({ item, index }: { item: BlogListItem; index: number }) {
             className="article-art object-cover transition duration-700 group-hover:scale-[1.04]"
           />
         ) : (
-          <span className="article-art relative block h-32 w-48 transition duration-700">
+          <span className="article-art absolute left-1/2 top-1/2 block h-32 w-48 -translate-x-1/2 -translate-y-1/2 transition duration-700">
             <span className="absolute left-1/2 top-1/2 h-28 w-44 -translate-x-1/2 -translate-y-1/2 rounded-[50%] border-2 border-moss/60" />
             <span className="absolute left-1/2 top-1/2 h-20 w-28 -translate-x-1/2 -translate-y-1/2 rounded-[50%] border-2 border-terracotta/60" />
             <span className="absolute left-1/2 top-1/2 h-10 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold" />
@@ -115,29 +60,21 @@ function ArchiveCard({ item, index }: { item: BlogListItem; index: number }) {
         )}
       </Link>
 
-      <div className={cn("font-mono text-[10px] uppercase tracking-widest", style.meta)}>
+      <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
         {item.readLabel || "Note"}
         {item.dateLabel ? ` · ${item.dateLabel}` : ""}
       </div>
-      <h3
-        className={cn(
-          "mt-4 font-display text-3xl font-bold leading-tight tracking-tight transition",
-          style.titleHover,
-        )}
-      >
+      <h3 className="mt-4 font-display text-3xl font-bold leading-tight tracking-tight text-ink transition group-hover:text-terracotta">
         <Link href={`/blog/${item.uid}`}>{item.title}</Link>
       </h3>
       {item.excerpt ? (
-        <p className={cn("mt-4 line-clamp-3 text-sm leading-6", style.excerpt)}>
+        <p className="mt-4 line-clamp-3 text-sm leading-6 text-muted-foreground">
           {item.excerpt}
         </p>
       ) : null}
       <Link
         href={`/blog/${item.uid}`}
-        className={cn(
-          "read-link mt-7 inline-flex items-center gap-2 text-sm font-semibold transition",
-          style.link,
-        )}
+        className="read-link mt-7 inline-flex items-center gap-2 text-sm font-semibold text-moss transition hover:text-terracotta"
       >
         Read note
         <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5" />
@@ -315,7 +252,7 @@ export function BlogSearch({ items }: { items: BlogListItem[] }) {
           {filtered.length ? (
             <div className="grid gap-6 md:grid-cols-2">
               {filtered.map((item, index) => (
-                <ArchiveCard key={item.id} item={item} index={index} />
+                <ArchiveCard key={item.id} item={item} />
               ))}
             </div>
           ) : (
@@ -359,14 +296,14 @@ export function BlogSearch({ items }: { items: BlogListItem[] }) {
                   </h2>
                 </div>
                 <p className="max-w-sm text-sm leading-6 text-muted-foreground">
-                  A growing collection of ideas from the machine room, the
-                  design desk, and everywhere in between.
+                  A growing collection of ideas from architecture reviews,
+                  experiment readouts, and production.
                 </p>
               </div>
 
               <div className="grid gap-6 md:grid-cols-2">
                 {items.map((item, index) => (
-                  <ArchiveCard key={item.id} item={item} index={index} />
+                  <ArchiveCard key={item.id} item={item} />
                 ))}
               </div>
             </div>

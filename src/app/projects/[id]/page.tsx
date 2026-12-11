@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import { MacbookScreenshot } from "@/components/macbook-screenshot";
 import { notFound } from "next/navigation";
 import {
   ArrowLeft,
@@ -165,14 +165,12 @@ export default async function ProjectPage({
 
       {project.imageUrl ? (
         <MotionReveal delay={0.1}>
-          <div className="relative mt-12 overflow-hidden rounded-[2rem] border border-ink/10 bg-sage/20">
-            <Image
+          <div className="mt-12">
+            <MacbookScreenshot
               src={project.imageUrl}
-              alt={project.title}
-              width={1600}
-              height={900}
+              alt={`${project.title} screenshot`}
               priority
-              className="aspect-[16/9] w-full object-cover"
+              className="max-w-[860px]"
             />
           </div>
         </MotionReveal>

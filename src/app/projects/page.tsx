@@ -27,8 +27,8 @@ export default async function ProjectsPage() {
             </h1>
           </div>
           <p className="max-w-sm text-base leading-7 text-muted-foreground">
-            A collection of digital products, identities, and experiments
-            made with generous teams and curious minds.
+            A selection of products, platforms, and developer tools I’ve
+            designed, built, and shipped.
           </p>
         </div>
       </MotionReveal>

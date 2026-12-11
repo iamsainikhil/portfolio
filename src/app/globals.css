@@ -313,6 +313,25 @@
   transform: scale(1.04) rotate(1deg);
 }
 
+/* Thin branded scrollbar for the scrollable MacBook screens. */
+.macbook-screen {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(201 111 82 / 0.45) transparent;
+}
+
+.macbook-screen::-webkit-scrollbar {
+  width: 5px;
+}
+
+.macbook-screen::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.macbook-screen::-webkit-scrollbar-thumb {
+  background: rgb(201 111 82 / 0.45);
+  border-radius: 999px;
+}
+
 .project-card:hover .project-link {
   transform: translateX(5px);
 }
