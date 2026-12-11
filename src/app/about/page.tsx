@@ -265,9 +265,6 @@ export default async function AboutPage() {
                 </span>
               </h2>
             </div>
-            <span className="hidden font-mono text-xs text-muted-foreground md:block">
-              stack.json / current
-            </span>
           </div>
         </MotionReveal>
 
@@ -306,12 +303,9 @@ export default async function AboutPage() {
                       aria-hidden="true"
                     />
                   </div>
-                  <div className="flex-1 p-5 font-mono text-[12px] leading-7">
+                  <div className="flex-1 p-5 font-mono text-[11px] leading-6">
                     <div className="text-ink/35">{"{"}</div>
-                    {/* Reserve two lines on multi-column layouts so a
-                        wrapping key cannot push one panel's items down
-                        relative to its row neighbours. */}
-                    <div className="pl-4 md:min-h-[3.5rem]">
+                    <div className="pl-4">
                       <span className="text-ink/35">{"\""}</span>
                       <span className={accent}>{group.title}</span>
                       <span className="text-ink/35">{"\": ["}</span>
