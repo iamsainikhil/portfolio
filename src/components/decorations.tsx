@@ -128,7 +128,7 @@ export function HeroVisual({
           <div className="organic-blob-reverse absolute inset-8 border border-paper/60 bg-cream/10" />
         </div>
 
-        <div className="float absolute -left-4 top-8 z-20 flex h-24 w-24 items-center justify-center rounded-[45%_55%_60%_40%] bg-gold text-center text-xs font-semibold text-paper shadow-lg sm:-left-8">
+        <div className="float absolute -left-4 top-8 z-20 flex h-24 w-24 items-center justify-center rounded-full bg-gold px-3 text-center text-xs font-semibold leading-snug text-paper shadow-lg sm:-left-8">
           {badgeText}
         </div>
 

@@ -153,7 +153,7 @@ function FeaturedCard({ item, total }: { item: BlogListItem; total: number }) {
             <span className="article-art absolute left-1/2 top-1/2 block h-56 w-56 -translate-x-1/2 -translate-y-1/2 transition duration-700">
               <span className="absolute left-1/2 top-1/2 h-48 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold/60" />
               <span className="absolute left-1/2 top-1/2 h-32 w-32 -translate-x-1/2 -translate-y-1/2 rounded-full border border-moss/40" />
-              <span className="absolute left-1/2 top-1/2 h-16 w-16 -translate-x-1/2 -translate-y-1/2 rounded-[45%_55%_60%_40%] bg-terracotta shadow-[0_0_45px_rgba(201,111,82,.45)]" />
+              <span className="absolute left-1/2 top-1/2 h-16 w-16 -translate-x-1/2 -translate-y-1/2 rounded-full bg-terracotta shadow-[0_0_45px_rgba(201,111,82,.45)]" />
             </span>
           )}
         </Link>

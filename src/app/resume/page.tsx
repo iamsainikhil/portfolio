@@ -197,7 +197,7 @@ export default async function ResumePage() {
                   with the judgment to keep systems simple, measurable, and
                   fast.
                 </p>
-                <div className="float hidden h-28 w-28 shrink-0 items-center justify-center rounded-[45%_55%_60%_40%] bg-gold text-center text-sm font-semibold text-paper lg:flex">
+                <div className="float hidden h-28 w-28 shrink-0 items-center justify-center rounded-full bg-gold px-3 text-center text-sm font-semibold leading-snug text-paper lg:flex">
                   always
                   <br />
                   learning
