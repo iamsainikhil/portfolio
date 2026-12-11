@@ -1,5 +1,6 @@
 import { getArticlesByCategoryUID } from "@/lib/prismic/queries";
 import { ArticleCard } from "@/components/article-card";
+import { MotionReveal } from "@/components/motion-reveal";
 
 export const revalidate = 60;
 
@@ -12,16 +13,32 @@ export default async function CategoryPage({
   const articles = await getArticlesByCategoryUID(uid);
 
   return (
-    <section className="py-12">
-      <h1 className="text-4xl font-bold tracking-tight">Category: {uid}</h1>
+    <section className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
+      <MotionReveal>
+        <div className="mb-5 font-mono text-xs uppercase tracking-[.18em] text-terracotta">
+          Notes · Category
+        </div>
+        <h1 className="font-display text-5xl font-bold capitalize leading-none tracking-[-.055em] text-ink sm:text-6xl">
+          {uid.replace(/-/g, " ")}
+        </h1>
+        <p className="mt-5 max-w-xl text-base leading-7 text-muted-foreground">
+          {articles.length} {articles.length === 1 ? "note" : "notes"} filed
+          under this category.
+        </p>
+      </MotionReveal>
+
       {articles.length ? (
-        <div className="mt-8 grid gap-4 sm:grid-cols-2">
-          {articles.map((article) => (
-            <ArticleCard key={article.id} article={article} />
+        <div className="mt-14 grid gap-x-6 gap-y-12 md:grid-cols-3">
+          {articles.map((article, index) => (
+            <MotionReveal key={article.id} delay={index * 0.06}>
+              <ArticleCard article={article} index={index} />
+            </MotionReveal>
           ))}
         </div>
       ) : (
-        <p className="mt-8 text-neutral-400">No articles in this category.</p>
+        <p className="mt-14 rounded-3xl border border-dashed border-ink/20 bg-paper p-8 text-sm text-muted-foreground">
+          No articles in this category yet.
+        </p>
       )}
     </section>
   );

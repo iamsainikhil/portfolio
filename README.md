@@ -1,10 +1,30 @@
 # portfolio
 
 The new portfolio of Sai Nikhil Bheemanathini — Next.js (App Router,
-TypeScript, Tailwind CSS) deployed on Vercel at
+TypeScript, Tailwind CSS v4 + shadcn/ui) deployed on Vercel at
 <https://iamsainikhil.com>. This repo replaces the temporary
 `iamsainikhil-gateway` shim and the Angular site at the apex; the
 Angular site survives as a frozen archive (below).
+
+## Design, motion & interaction
+
+The UI implements the Superdesign drafts in
+[`docs/superdesign-revamp-plan.md`](docs/superdesign-revamp-plan.md)
+(reference HTML in `docs/superdesign/reference/`): warm cream/paper
+theme with terracotta/sage/gold tokens, Cabinet Grotesk + Satoshi +
+Brittney + JetBrains Mono (Fontshare), Lucide icons, and shadcn/ui
+components (`src/components/ui/`) themed through CSS variables in
+`src/app/globals.css`.
+
+Motion is provided by the `motion` package (scroll reveals,
+entrance choreography, `reducedMotion="user"`), the pointer is a
+custom spring-trailing cursor on fine-pointer devices
+(`src/components/custom-cursor.tsx`, native cursor restored over form
+fields), and the hero blob is a lazy-loaded React Three Fiber/WebGL
+shader scene (`src/components/hero-webgl.tsx`) with static SVG/CSS
+decorations as the no-WebGL/reduced-motion fallback. All of it serves
+live Firestore/Prismic data — see the plan's §2 for how draft
+placeholder content was mapped to real collections.
 
 ## Data sources (ported from the old sites)
 
@@ -95,7 +115,7 @@ Ported from `iamsainikhil-gateway/vercel.json` into `next.config.ts`:
 
 | Path | Behaviour |
 |---|---|
-| `/`, `/blog/*`, `/projects/*` | This app |
+| `/`, `/about`, `/resume`, `/blog/*`, `/projects/*` | This app |
 | `/qr-canvas`, `/qr-canvas/*` | Rewrite → `qrcanvas.vercel.app/qr-canvas/*` |
 | `/short-links`, `/short-links/*` | Rewrite → `short-links-iamsainikhil.vercel.app/short-links/*` |
 | `/weather-react`, `/weather-react/*` | Temporary redirect → its Vercel deployment |
@@ -121,8 +141,8 @@ npm run start
 
 ## Cutover checklist
 
-1. Set env vars (above) locally; verify home, `/projects`,
-   `/projects/<id>`, `/blog`, `/blog/<uid>` render real data.
+1. Set env vars (above) locally; verify home, `/about`, `/resume`,
+   `/projects`, `/projects/<id>`, `/blog`, `/blog/<uid>` render real data.
 2. Push this repo, import it in Vercel as its own project, verify on
    the `*.vercel.app` URL.
 3. Move `iamsainikhil.com` + `www` from the **gateway** Vercel project
@@ -134,8 +154,12 @@ npm run start
 
 ## Before launch — decide
 
-- Legacy v1 routes (`/resume`, `/contact`, `/privacy-policy`): rebuild
-  here, redirect to the archive, or let them 404.
+- Legacy v1 routes: `/resume` and `/projects` are rebuilt here;
+  `/contact` lives as the home page's `#contact` section. Still open:
+  `/privacy-policy` — rebuild, redirect to the archive
+  (`https://iamsainikhil.github.io/privacy-policy`), or let it 404.
+- Set `NEXT_PUBLIC_RESUME_URL` to the hosted CV file for the resume
+  page's download buttons; otherwise they fall back to email.
 - Prismic previews: register this deployment's preview URL in the
   Prismic repository settings if you use the toolbar.
 - Firestore rules/indexes: the `(display, dateAdded)` composite query

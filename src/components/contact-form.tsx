@@ -2,13 +2,18 @@
 
 import { useState } from "react";
 import { addDoc, collection, serverTimestamp } from "firebase/firestore";
+import { ArrowUpRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import { db, isFirebaseConfigured } from "@/lib/firebase/client";
 
 /**
  * Writes to the same `contact` collection the Angular contact service
  * used. Unlike the old service, this does not enrich submissions with
- * ipinfo.io location data (privacy + no extra third-party call) —
- * re-add it deliberately if you want it back.
+ * ipinfo.io location data (privacy + no extra third-party call).
+ * Rendered inside the paper card on the terracotta contact section.
  */
 export function ContactForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
@@ -37,61 +42,68 @@ export function ContactForm() {
 
   if (!isFirebaseConfigured) {
     return (
-      <p className="rounded-xl border border-dashed border-neutral-800 p-6 text-sm text-neutral-500">
-        Contact form is not wired up yet — set the Firebase env vars from
-        `.env.example` to enable it.
+      <p className="rounded-2xl border border-dashed border-ink/20 p-5 text-sm text-muted-foreground">
+        The contact form lights up once the Firebase env vars from
+        `.env.example` are set — meanwhile, email works.
       </p>
     );
   }
 
-  const inputClass =
-    "mt-1 w-full rounded-lg border border-neutral-800 bg-neutral-900 px-3 py-2 text-sm text-neutral-100 placeholder:text-neutral-600 focus:border-neutral-500 focus:outline-none";
-
   return (
     <form onSubmit={handleSubmit} className="grid gap-4">
-      <div>
-        <label htmlFor="contact-name" className="text-sm text-neutral-300">
+      <div className="grid gap-2">
+        <Label htmlFor="contact-name" className="text-ink">
           Name
-        </label>
-        <input id="contact-name" name="name" required className={inputClass} />
+        </Label>
+        <Input
+          id="contact-name"
+          name="name"
+          required
+          autoComplete="name"
+          className="min-h-11 rounded-full border-ink/20 bg-white/70 px-4 text-ink"
+        />
       </div>
-      <div>
-        <label htmlFor="contact-email" className="text-sm text-neutral-300">
+      <div className="grid gap-2">
+        <Label htmlFor="contact-email" className="text-ink">
           Email
-        </label>
-        <input
+        </Label>
+        <Input
           id="contact-email"
           name="email"
           type="email"
           required
-          className={inputClass}
+          autoComplete="email"
+          className="min-h-11 rounded-full border-ink/20 bg-white/70 px-4 text-ink"
         />
       </div>
-      <div>
-        <label htmlFor="contact-message" className="text-sm text-neutral-300">
+      <div className="grid gap-2">
+        <Label htmlFor="contact-message" className="text-ink">
           Message
-        </label>
-        <textarea
+        </Label>
+        <Textarea
           id="contact-message"
           name="message"
           required
-          rows={5}
-          className={inputClass}
+          rows={4}
+          className="rounded-3xl border-ink/20 bg-white/70 px-4 py-3 text-ink"
         />
       </div>
-      <button
+      <Button
         type="submit"
         disabled={status === "sending"}
-        className="justify-self-start rounded-full bg-neutral-100 px-5 py-2 text-sm font-medium text-neutral-950 transition-opacity disabled:opacity-50"
+        className="mt-1 min-h-12 justify-self-start rounded-full bg-terracotta px-6 text-sm font-semibold text-paper hover:bg-clay"
       >
         {status === "sending" ? "Sending…" : "Send message"}
-      </button>
+        <ArrowUpRight className="ml-2 size-4" data-icon="inline-end" />
+      </Button>
       {status === "sent" ? (
-        <p className="text-sm text-emerald-400">Message sent. Thank you!</p>
+        <p className="text-sm font-medium text-moss">
+          Message sent — thank you, I’ll be in touch.
+        </p>
       ) : null}
       {status === "error" ? (
-        <p className="text-sm text-red-400">
-          Could not send — please try again.
+        <p className="text-sm font-medium text-destructive">
+          Could not send just now — please try again or use email.
         </p>
       ) : null}
     </form>

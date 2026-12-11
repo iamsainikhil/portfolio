@@ -38,6 +38,10 @@ export interface Achievement {
   imageUrl: string;
   /** Only documents with display === true were shown on the old site. */
   display?: boolean;
+  /** Present on certificate documents in Firestore. */
+  certificate?: boolean;
+  /** Firestore Timestamp, normalized to an ISO string by the data layer. */
+  dateAdded?: string | null;
 }
 
 export interface Avatar {

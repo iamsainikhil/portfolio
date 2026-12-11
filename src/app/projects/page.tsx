@@ -1,42 +1,53 @@
-import Link from "next/link";
 import { getProjects } from "@/lib/data/firestore";
+import { MotionReveal } from "@/components/motion-reveal";
+import { WorkCard } from "@/components/work-card";
+import { cn } from "@/lib/utils";
 
 export const revalidate = 60;
+
+const SPANS = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7"];
 
 export default async function ProjectsPage() {
   const projects = await getProjects();
 
   return (
-    <section className="py-12">
-      <h1 className="text-4xl font-bold tracking-tight">Projects</h1>
-      <p className="mt-3 text-neutral-400">
-        From Firestore (`projects` where `display == true`, newest first) —
-        the same query the Angular portfolio used.
-      </p>
+    <section className="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-28">
+      <MotionReveal>
+        <div className="mb-14 flex flex-col justify-between gap-7 md:flex-row md:items-end">
+          <div>
+            <div className="mb-5 font-mono text-xs uppercase tracking-[.18em] text-terracotta">
+              01 · Selected work
+            </div>
+            <h1 className="font-display text-5xl font-bold leading-none tracking-[-.055em] text-ink sm:text-6xl lg:text-7xl">
+              Things I’ve
+              <br />
+              <span className="font-script font-normal tracking-normal text-moss">
+                helped grow.
+              </span>
+            </h1>
+          </div>
+          <p className="max-w-sm text-base leading-7 text-muted-foreground">
+            A collection of digital products, identities, and experiments
+            made with generous teams and curious minds.
+          </p>
+        </div>
+      </MotionReveal>
 
       {projects.length ? (
-        <div className="mt-8 grid gap-4 sm:grid-cols-2">
-          {projects.map((project) => (
-            <Link
+        <div className="grid gap-6 lg:grid-cols-12">
+          {projects.map((project, index) => (
+            <MotionReveal
               key={project.id ?? project.title}
-              href={`/projects/${project.id}`}
-              className="group rounded-2xl border border-neutral-800 bg-neutral-900/60 p-6 transition-colors hover:border-neutral-600"
+              delay={(index % 4) * 0.08}
+              className={cn(SPANS[index % SPANS.length])}
             >
-              <h2 className="text-lg font-semibold">{project.title}</h2>
-              <p className="mt-3 text-sm leading-relaxed text-neutral-400">
-                {project.shortInfo}
-              </p>
-              {project.tags?.length ? (
-                <p className="mt-4 text-xs text-neutral-500">
-                  {project.tags.join(" · ")}
-                </p>
-              ) : null}
-            </Link>
+              <WorkCard project={project} index={index} />
+            </MotionReveal>
           ))}
         </div>
       ) : (
-        <p className="mt-8 rounded-xl border border-dashed border-neutral-800 p-6 text-sm text-neutral-500">
-          No projects to show. If Firebase env vars are set, check the
+        <p className="rounded-3xl border border-dashed border-ink/20 bg-paper p-8 text-sm text-muted-foreground">
+          No projects to show yet. If Firebase is configured, check the
           `projects` collection has documents with `display: true`.
         </p>
       )}

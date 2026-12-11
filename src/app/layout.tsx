@@ -1,57 +1,41 @@
 import type { Metadata } from "next";
+import { MotionConfig } from "motion/react";
 import { PrismicPreview } from "@prismicio/next";
 import { repositoryName } from "@/lib/prismic/client";
+import { CustomCursor } from "@/components/custom-cursor";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Sai Nikhil Bheemanathini — Portfolio",
+  title: "Sai Nikhil — Creative Technologist",
   description:
-    "Portfolio of Sai Nikhil Bheemanathini: projects and achievements from Firebase, articles from Prismic, and the archived Angular site.",
+    "Sai Nikhil — software engineer and designer blending creative thinking with clean code to build elegant, human-centered digital systems.",
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL || "https://iamsainikhil.com",
   ),
 };
 
-const ARCHIVE_URL = "https://iamsainikhil.github.io/";
+const FONTSHARE_CSS =
+  "https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700&f[]=cabinet-grotesk@500,700,800&f[]=brittney@400&f[]=jetbrains-mono@400,500&display=swap";
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className="bg-neutral-950 font-sans text-neutral-100 antialiased">
-        <div className="mx-auto flex min-h-screen w-full max-w-4xl flex-col px-6">
-          <header className="flex items-center justify-between py-6">
-            <a href="/" className="text-lg font-semibold tracking-tight">
-              Sai Nikhil
-            </a>
-            <nav className="flex items-center gap-6 text-sm text-neutral-400">
-              <a href="/projects" className="transition-colors hover:text-neutral-100">
-                Projects
-              </a>
-              <a href="/blog" className="transition-colors hover:text-neutral-100">
-                Blog
-              </a>
-              <a href="/#contact" className="transition-colors hover:text-neutral-100">
-                Contact
-              </a>
-              <a
-                href={ARCHIVE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition-colors hover:text-neutral-100"
-              >
-                Archive
-              </a>
-            </nav>
-          </header>
-
-          <main className="flex flex-1 flex-col">{children}</main>
-
-          <footer className="border-t border-neutral-900 py-6 text-sm text-neutral-500">
-            © {new Date().getFullYear()} Sai Nikhil Bheemanathini
-          </footer>
-        </div>
+      <link rel="preconnect" href="https://api.fontshare.com" />
+      <link rel="stylesheet" href={FONTSHARE_CSS} />
+      <body className="bg-cream font-body text-ink antialiased">
+        <MotionConfig reducedMotion="user">
+          <CustomCursor />
+          <div className="min-h-screen overflow-x-clip bg-cream">
+            <div className="grain pointer-events-none fixed inset-0 z-50" aria-hidden="true" />
+            <SiteHeader />
+            <main style={{ viewTransitionName: "main-content" }}>{children}</main>
+            <SiteFooter />
+          </div>
+        </MotionConfig>
         <PrismicPreview repositoryName={repositoryName} />
       </body>
     </html>
