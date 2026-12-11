@@ -214,28 +214,10 @@
   animation: float 9s ease-in-out -3s infinite;
 }
 
-.leaf-sway {
-  transform-origin: bottom center;
-  animation: sway 5s ease-in-out infinite;
-}
-
 .grow {
   animation: grow 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.grow-delay-1 {
-  animation-delay: 0.15s;
-}
-.grow-delay-2 {
-  animation-delay: 0.3s;
-}
-.grow-delay-3 {
-  animation-delay: 0.45s;
-}
-
-.water {
-  animation: water 10s ease-in-out infinite;
-}
 
 .line-draw {
   stroke-dasharray: 500;
@@ -293,16 +275,6 @@
   }
 }
 
-@keyframes sway {
-  0%,
-  100% {
-    transform: rotate(-4deg);
-  }
-  50% {
-    transform: rotate(8deg);
-  }
-}
-
 @keyframes grow {
   from {
     opacity: 0;
@@ -311,16 +283,6 @@
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes water {
-  0%,
-  100% {
-    transform: translateX(0) skewX(0);
-  }
-  50% {
-    transform: translateX(15px) skewX(-3deg);
   }
 }
 

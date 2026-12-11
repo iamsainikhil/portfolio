@@ -26,7 +26,7 @@ export const SITE = {
   ],
 } as const;
 
-export interface NavItem {
+interface NavItem {
   label: string;
   href: string;
   /** Pathnames that should mark this item active (prefix match). */

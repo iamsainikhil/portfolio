@@ -29,7 +29,7 @@ export function Squiggle({
 }
 
 /** Small leaf sprig illustration from the draft heroes. */
-export function LeafSprig({ className }: { className?: string }) {
+function LeafSprig({ className }: { className?: string }) {
   return (
     <svg
       aria-hidden="true"

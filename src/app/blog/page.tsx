@@ -54,7 +54,7 @@ export default async function BlogPage() {
   return (
     <>
       {/* ---------- Hero ---------- */}
-      <section className="relative mx-auto max-w-7xl px-6 pb-20 pt-24 lg:px-10 lg:pb-28 lg:pt-32">
+      <section className="relative mx-auto max-w-7xl px-6 pb-20 pt-28 lg:px-10 lg:pb-28 lg:pt-36">
         <div className="grid items-center gap-14 lg:grid-cols-[1fr_.8fr]">
           <div>
             <MotionReveal y={16}>

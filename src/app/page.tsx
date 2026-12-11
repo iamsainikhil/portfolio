@@ -10,7 +10,6 @@ import { getProjects } from "@/lib/data/firestore";
 import { getArticles } from "@/lib/prismic/queries";
 import { isFirebaseConfigured, missingFirebaseEnv } from "@/lib/firebase/client";
 import { EXPERIENCE, HERO, HOME_VALUES, simpleIconSrc } from "@/lib/content";
-import { SITE } from "@/lib/site";
 import { ArticleCard } from "@/components/article-card";
 import { ContactForm } from "@/components/contact-form";
 import { HeroWebGL } from "@/components/hero-webgl";
@@ -19,7 +18,6 @@ import { MotionReveal } from "@/components/motion-reveal";
 import { WorkCard } from "@/components/work-card";
 import { buttonVariants } from "@/components/ui/button";
 import { WindingTimeline } from "@/components/winding-timeline";
-import { cn } from "@/lib/utils";
 
 export const revalidate = 60;
 
@@ -36,7 +34,7 @@ export default async function Home() {
       {/* ---------- Hero ---------- */}
       <section
         id="home"
-        className="relative mx-auto grid min-h-[760px] max-w-7xl items-center gap-10 px-6 pb-20 pt-28 lg:grid-cols-[1fr_.9fr] lg:px-10 lg:pb-24 lg:pt-36"
+        className="relative mx-auto grid max-w-7xl items-center gap-10 px-6 pb-20 pt-28 lg:grid-cols-[1fr_.9fr] lg:px-10 lg:pb-24 lg:pt-36"
       >
         <div className="relative z-10">
           <MotionReveal y={16}>

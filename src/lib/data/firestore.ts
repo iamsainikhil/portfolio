@@ -3,7 +3,6 @@ import {
   doc,
   getDoc,
   getDocs,
-  limit,
   orderBy,
   query,
   where,
@@ -11,14 +10,10 @@ import {
 } from "firebase/firestore";
 import { db, isFirebaseConfigured } from "@/lib/firebase/client";
 import type {
-  About,
   AboutCard,
-  Achievement,
-  Avatar,
   Comment,
   Like,
   Project,
-  Skills,
   Story,
 } from "@/lib/firebase/types";
 
@@ -72,22 +67,6 @@ async function getCollection<T>(
   return snap.docs.map((d) => withId<T>(d.id, d.data()));
 }
 
-async function getFirst<T>(path: string): Promise<T | null> {
-  const docs = await getCollection<T>(path, [limit(1)]);
-  return docs[0] ?? null;
-}
-
-/** Angular: AboutService, collection `about` (single-doc content). */
-export async function getAbout(): Promise<About | null> {
-  if (!isFirebaseConfigured) return null;
-  try {
-    return await getFirst<About>("about");
-  } catch (error) {
-    console.warn("[firestore] getAbout failed:", error);
-    return null;
-  }
-}
-
 /** Angular: AboutService, collection `about-card`. */
 export async function getAboutCards(): Promise<AboutCard[]> {
   if (!isFirebaseConfigured) return [];
@@ -95,43 +74,6 @@ export async function getAboutCards(): Promise<AboutCard[]> {
     return await getCollection<AboutCard>("about-card");
   } catch (error) {
     console.warn("[firestore] getAboutCards failed:", error);
-    return [];
-  }
-}
-
-/** Angular: SkillsService, collection `skills` (single-doc content). */
-export async function getSkills(): Promise<Skills | null> {
-  if (!isFirebaseConfigured) return null;
-  try {
-    return await getFirst<Skills>("skills");
-  } catch (error) {
-    console.warn("[firestore] getSkills failed:", error);
-    return null;
-  }
-}
-
-/** Angular: AvatarService, collection `avatars`. */
-export async function getAvatars(): Promise<Avatar | null> {
-  if (!isFirebaseConfigured) return null;
-  try {
-    return await getFirst<Avatar>("avatars");
-  } catch (error) {
-    console.warn("[firestore] getAvatars failed:", error);
-    return null;
-  }
-}
-
-/** Angular: AchievementsService, `achievements` where display == true. */
-export async function getAchievements(
-  max?: number,
-): Promise<Achievement[]> {
-  if (!isFirebaseConfigured) return [];
-  try {
-    const constraints: QueryConstraint[] = [where("display", "==", true)];
-    if (max) constraints.push(limit(max));
-    return await getCollection<Achievement>("achievements", constraints);
-  } catch (error) {
-    console.warn("[firestore] getAchievements failed:", error);
     return [];
   }
 }

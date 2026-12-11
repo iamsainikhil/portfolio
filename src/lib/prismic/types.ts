@@ -17,7 +17,7 @@ export type ArticleSlice = {
   items: Array<Record<string, unknown>>;
 };
 
-export type ArticleData = {
+type ArticleData = {
   title: prismic.TitleField;
   excerpt: prismic.RichTextField;
   read_time: prismic.KeyTextField;
@@ -34,7 +34,7 @@ export type ArticleData = {
 
 export type ArticleDocument = prismic.PrismicDocument<ArticleData, "article">;
 
-export type AuthorData = {
+type AuthorData = {
   name: prismic.KeyTextField;
   bio: prismic.RichTextField;
   avatar: prismic.ImageField;
@@ -46,7 +46,7 @@ export type AuthorData = {
 
 export type AuthorDocument = prismic.PrismicDocument<AuthorData, "author">;
 
-export type CategoryData = {
+type CategoryData = {
   name: prismic.KeyTextField;
 };
 

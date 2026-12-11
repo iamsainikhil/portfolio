@@ -20,7 +20,7 @@ import {
  * docs/superdesign-revamp-plan.md §2/§3.
  */
 
-export interface ExploringItem {
+interface ExploringItem {
   label: string;
   /** Simple Icons slug for a brand logo (Home Assistant, Ollama). */
   slug?: string;
@@ -41,7 +41,7 @@ export const HERO = {
   ] as ExploringItem[],
 };
 
-export interface ValueCard {
+interface ValueCard {
   title: string;
   copy: string;
   icon: LucideIcon;
@@ -105,7 +105,7 @@ export const ABOUT_INTRO_3 =
   "The best work, to me, is technically thoughtful and measurably useful, architecture that holds up, experiments that answer real questions, and products people trust every day.";
 
 /** About “What I know well.” capability cards (resume-backed, no invented percentages). */
-export interface Capability {
+interface Capability {
   title: string;
   copy: string;
   icon: LucideIcon;
@@ -135,7 +135,7 @@ export const CAPABILITIES: Capability[] = [
 ];
 
 /** Full skills taxonomy from the resume (used on the resume page). */
-export interface SkillGroup {
+interface SkillGroup {
   label: string;
   items: string[];
 }
@@ -176,7 +176,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
 ];
 
 /** Condensed stack cards for the About page (curated from SKILL_GROUPS). */
-export interface StackGroup {
+interface StackGroup {
   title: string;
   items: string[];
 }
@@ -259,7 +259,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
   },
 ];
 
-export interface AwardEntry {
+interface AwardEntry {
   title: string;
   meta: string;
   copy: string;

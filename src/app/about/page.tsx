@@ -22,7 +22,6 @@ import {
   simpleIconSrc,
 } from "@/lib/content";
 import { TinkerStrip } from "@/components/tinker-strip";
-import { SITE } from "@/lib/site";
 import { HeroWebGL } from "@/components/hero-webgl";
 import { HeroEyebrow, HeroVisual, Squiggle } from "@/components/decorations";
 import { MotionReveal } from "@/components/motion-reveal";
