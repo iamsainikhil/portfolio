@@ -241,9 +241,11 @@ export default async function Home() {
                 const Icon = value.icon;
                 return (
                   <MotionReveal key={value.title} delay={index * 0.08}>
-                    <div className="h-full rounded-[1.5rem] border border-paper/15 bg-paper/5 p-6 transition hover:bg-paper/10">
-                      <Icon className="text-2xl text-sand" aria-hidden="true" />
-                      <h3 className="mt-8 font-display text-2xl font-bold">
+                    <div className="h-full rounded-[1.5rem] border border-paper/15 bg-paper/5 p-6 transition duration-300 hover:-translate-y-1 hover:border-paper/35 hover:bg-paper/10 hover:shadow-xl">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-paper/10 text-sand">
+                        <Icon className="size-6" aria-hidden="true" />
+                      </span>
+                      <h3 className="mt-6 font-display text-2xl font-bold">
                         {value.title}
                       </h3>
                       <p className="mt-3 text-sm leading-6 text-paper/60">
