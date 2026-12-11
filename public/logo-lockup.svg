@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220">
+  <!-- Sai Nikhil primary lockup, horizontal: blob mark + name + role.
+       Fonts: Cabinet Grotesk (name), JetBrains Mono (role), with system
+       fallbacks where the brand fonts are unavailable. -->
+  <g transform="translate(16 20) scale(2.8125)">
+    <path d="M32 5 C47 3 59 16 58 31 C57 47 46 59 31 58 C16 57 6 47 7 32 C8 17 17 7 32 5 Z" fill="#91A889"/>
+    <path d="M32 5 C47 3 59 16 58 31 C57 47 46 59 31 58 C16 57 6 47 7 32 C8 17 17 7 32 5 Z" fill="none" stroke="#FBF8F1" stroke-opacity="0.55" stroke-width="1.6" transform="translate(32 32) scale(0.82) translate(-32 -32)"/>
+    <circle cx="32" cy="31.5" r="13.5" fill="#C96F52"/>
+    <path d="M28.5 25.8 L23.2 31.5 L28.5 37.2" fill="none" stroke="#FBF8F1" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M35.5 25.8 L40.8 31.5 L35.5 37.2" fill="none" stroke="#FBF8F1" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="49.5" cy="14.5" r="3" fill="#C39A4A" stroke="#FBF8F1" stroke-width="1.4"/>
+  </g>
+  <text x="236" y="106" font-family="'Cabinet Grotesk', 'Satoshi', sans-serif" font-size="80" font-weight="700" fill="#28342D">Sai Nikhil</text>
+  <text x="240" y="160" font-family="'JetBrains Mono', monospace" font-size="28" letter-spacing="7" fill="#526B53">BUILD. SHIP. AUTOMATE.</text>
+</svg>

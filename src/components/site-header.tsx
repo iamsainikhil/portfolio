@@ -62,7 +62,7 @@ export function SiteHeader() {
         >
           <LogoMark className="h-11 w-11" />
           <span className="font-display text-lg font-bold tracking-tight text-ink">
-            Sai Nikhil<span className="text-terracotta">.</span>
+            Sai Nikhil
           </span>
         </Link>
 

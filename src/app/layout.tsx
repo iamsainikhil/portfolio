@@ -21,6 +21,29 @@ export const metadata: Metadata = {
       ],
     },
   },
+  openGraph: {
+    title: "Sai Nikhil | Senior Software Engineer",
+    description:
+      "Sai Nikhil, Senior Software Engineer with 8 years building high-performance, full-stack web applications. Architecture, experimentation, and AI developer tooling at Squarespace and QOMPLX.",
+    url: "/",
+    siteName: "Sai Nikhil",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Sai Nikhil logo: Build. Ship. Automate.",
+      },
+    ],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Sai Nikhil | Senior Software Engineer",
+    description:
+      "Sai Nikhil, Senior Software Engineer with 8 years building high-performance, full-stack web applications. Architecture, experimentation, and AI developer tooling at Squarespace and QOMPLX.",
+    images: ["/og-image.png"],
+  },
 };
 
 const FONTSHARE_CSS =

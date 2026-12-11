@@ -1,11 +1,12 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Personal logo mark: a terminal-style `<S>`, code brackets around an
- * S drawn with circuit-node terminals, on a terracotta squircle.
- * Evolved from the old portfolio's code-window logo (window chrome +
- * `</>`), simplified into a bold glyph that stays legible from
- * favicon (16px) to header (44px) sizes.
+ * Personal logo mark: the hero blob becomes the brand. A sage organic
+ * blob (the same shape family as the hero visuals) carries the
+ * terracotta centre circle with cream code brackets in negative
+ * space, a gold circuit node at the top right, and the hero's inner
+ * reverse ring as a faint inset echo. Bare mark, no housing tile, so
+ * it stays soft and crafted from favicon (16px) to header (44px).
  */
 export function LogoMark({ className }: { className?: string }) {
   return (
@@ -16,35 +17,48 @@ export function LogoMark({ className }: { className?: string }) {
       aria-label="Sai Nikhil logo"
       xmlns="http://www.w3.org/2000/svg"
     >
-      <rect x="2" y="2" width="60" height="60" rx="16" fill="#C96F52" />
-      {/* Left code bracket */}
+      {/* Sage blob */}
       <path
-        d="M22 23 L13 32 L22 41"
-        fill="none"
-        stroke="#EFD9A7"
-        strokeWidth="4.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        d="M32 5 C47 3 59 16 58 31 C57 47 46 59 31 58 C16 57 6 47 7 32 C8 17 17 7 32 5 Z"
+        fill="#91A889"
       />
-      {/* Right code bracket */}
+      {/* Inner reverse ring, echoing the hero blob's inset outline */}
       <path
-        d="M42 23 L51 32 L42 41"
-        fill="none"
-        stroke="#EFD9A7"
-        strokeWidth="4.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      {/* Central S with circuit-node terminals */}
-      <path
-        d="M39 23.5 C35 19.5 26.5 21 27.5 26.5 C28.3 30.8 36.2 30.8 37.2 35 C38.2 39.5 29.5 42 25.5 38"
+        d="M32 5 C47 3 59 16 58 31 C57 47 46 59 31 58 C16 57 6 47 7 32 C8 17 17 7 32 5 Z"
         fill="none"
         stroke="#FBF8F1"
-        strokeWidth="4.2"
-        strokeLinecap="round"
+        strokeOpacity="0.55"
+        strokeWidth="1.6"
+        transform="translate(32 32) scale(0.82) translate(-32 -32)"
       />
-      <circle cx="39" cy="23.5" r="2.4" fill="#EFD9A7" />
-      <circle cx="25.5" cy="38" r="2.4" fill="#EFD9A7" />
+      {/* Terracotta centre circle */}
+      <circle cx="32" cy="31.5" r="13.5" fill="#C96F52" />
+      {/* Code brackets in negative space */}
+      <path
+        d="M28.5 25.8 L23.2 31.5 L28.5 37.2"
+        fill="none"
+        stroke="#FBF8F1"
+        strokeWidth="3.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M35.5 25.8 L40.8 31.5 L35.5 37.2"
+        fill="none"
+        stroke="#FBF8F1"
+        strokeWidth="3.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Gold circuit node */}
+      <circle
+        cx="49.5"
+        cy="14.5"
+        r="3"
+        fill="#C39A4A"
+        stroke="#FBF8F1"
+        strokeWidth="1.4"
+      />
     </svg>
   );
 }
