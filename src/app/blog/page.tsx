@@ -127,9 +127,9 @@ export default async function BlogPage() {
       <BlogSearch items={items} />
 
       {/* ---------- RSS (slim strip) ---------- */}
-      <section className="mx-auto max-w-7xl px-6 pb-10 pt-2 lg:px-10">
+      <section className="mx-auto max-w-7xl px-6 pb-10 pt-10 lg:px-10">
         <MotionReveal>
-          <div className="flex flex-col items-start justify-between gap-4 rounded-[1.5rem] border border-ink/10 bg-paper px-6 py-5 sm:flex-row sm:items-center">
+          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
             <div>
               <div className="font-mono text-[11px] uppercase tracking-[.18em] text-terracotta">
                 Stay curious
