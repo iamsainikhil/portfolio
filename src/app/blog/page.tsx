@@ -89,14 +89,14 @@ export default async function BlogPage() {
                   <ArrowDown className="size-4" />
                 </a>
                 <Link
-                  href="/"
+                  href="/#work"
                   className={buttonVariants({
                     variant: "outline",
                     className:
                       "min-h-12 gap-3 rounded-full border-ink/20 px-6 text-sm hover:border-moss hover:text-moss",
                   })}
                 >
-                  Back to portfolio
+                  Explore my work
                 </Link>
               </div>
             </MotionReveal>

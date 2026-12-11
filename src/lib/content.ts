@@ -20,6 +20,14 @@ import {
  * docs/superdesign-revamp-plan.md §2/§3.
  */
 
+export interface ExploringItem {
+  label: string;
+  /** Simple Icons slug for a brand logo (Home Assistant, Ollama). */
+  slug?: string;
+  /** Lucide icon for generic items (AI agents). */
+  icon?: LucideIcon;
+}
+
 export const HERO = {
   titleTop: "I build intelligent,",
   titleAccent: "expressive",
@@ -27,10 +35,10 @@ export const HERO = {
   subcopy:
     "Software engineer by trade, tinkerer by nature. I build fast, thoughtful web products, run experiments to make them better, and automate the boring parts with AI along the way.",
   exploring: [
-    { label: "Home Assistant & smart home", dotClass: "bg-terracotta" },
-    { label: "AI agents & automation", dotClass: "bg-gold" },
-    { label: "Local AI on my NAS", dotClass: "bg-sage" },
-  ],
+    { label: "Home Assistant & smart home", slug: "homeassistant" },
+    { label: "AI agents & automation", icon: Bot },
+    { label: "Local AI on my NAS", slug: "ollama" },
+  ] as ExploringItem[],
 };
 
 export interface ValueCard {

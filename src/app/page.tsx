@@ -9,7 +9,7 @@ import {
 import { getProjects } from "@/lib/data/firestore";
 import { getArticles } from "@/lib/prismic/queries";
 import { isFirebaseConfigured, missingFirebaseEnv } from "@/lib/firebase/client";
-import { EXPERIENCE, HERO, HOME_VALUES } from "@/lib/content";
+import { EXPERIENCE, HERO, HOME_VALUES, simpleIconSrc } from "@/lib/content";
 import { SITE } from "@/lib/site";
 import { ArticleCard } from "@/components/article-card";
 import { ContactForm } from "@/components/contact-form";
@@ -123,12 +123,32 @@ export default async function Home() {
             Currently exploring
           </p>
           <ul className="flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm text-moss">
-            {HERO.exploring.map((item) => (
-              <li key={item.label} className="flex items-center gap-2">
-                <span className={cn("h-2 w-2 rounded-full", item.dotClass)} />
-                {item.label}
-              </li>
-            ))}
+            {HERO.exploring.map((item) => {
+              const Icon = item.icon;
+              return (
+                <li key={item.label} className="flex items-center gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="flex h-[18px] w-[18px] shrink-0 items-center justify-center"
+                  >
+                    {item.slug ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={simpleIconSrc(item.slug)}
+                        alt=""
+                        width={18}
+                        height={18}
+                        loading="lazy"
+                        className="h-4 w-4 object-contain"
+                      />
+                    ) : Icon ? (
+                      <Icon className="size-4 text-terracotta" aria-hidden="true" />
+                    ) : null}
+                  </span>
+                  {item.label}
+                </li>
+              );
+            })}
           </ul>
         </div>
       </section>

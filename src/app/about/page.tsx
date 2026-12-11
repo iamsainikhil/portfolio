@@ -251,9 +251,6 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* ---------- Off the clock: tinkering marquee ---------- */}
-      <TinkerStrip />
-
       {/* ---------- Working stack ---------- */}
       <section className="mx-auto max-w-7xl px-6 py-28 lg:px-10">
         <MotionReveal>
@@ -380,6 +377,9 @@ export default async function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* ---------- Off the clock: tinkering marquee (after More than output) ---------- */}
+      <TinkerStrip />
 
       {/* ---------- CTA ---------- */}
       <section className="relative overflow-hidden bg-terracotta text-paper">
