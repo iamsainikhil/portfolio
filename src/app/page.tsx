@@ -1,172 +1,374 @@
 import Link from "next/link";
 import {
-  getAbout,
-  getAboutCards,
-  getAchievements,
-  getProjects,
-  getSkills,
-} from "@/lib/data/firestore";
+  ArrowDownRight,
+  ArrowRight,
+  ArrowUpRight,
+  CodeXml,
+  Download,
+} from "lucide-react";
+import { getProjects } from "@/lib/data/firestore";
 import { getArticles } from "@/lib/prismic/queries";
 import { isFirebaseConfigured, missingFirebaseEnv } from "@/lib/firebase/client";
+import { EXPERIENCE, HERO, HOME_VALUES, simpleIconSrc } from "@/lib/content";
 import { ArticleCard } from "@/components/article-card";
 import { ContactForm } from "@/components/contact-form";
+import { HeroWebGL } from "@/components/hero-webgl";
+import { HeroEyebrow, HeroVisual, Squiggle } from "@/components/decorations";
+import { MotionReveal } from "@/components/motion-reveal";
+import { WorkCard } from "@/components/work-card";
+import { buttonVariants } from "@/components/ui/button";
+import { WindingTimeline } from "@/components/winding-timeline";
 
 export const revalidate = 60;
 
 export default async function Home() {
-  const [about, aboutCards, skills, achievements, projects, articles] =
-    await Promise.all([
-      getAbout(),
-      getAboutCards(),
-      getSkills(),
-      getAchievements(),
-      getProjects(),
-      getArticles(3),
-    ]);
+  const [projects, articles] = await Promise.all([
+    getProjects(),
+    getArticles(3),
+  ]);
 
-  const featuredProjects = projects.slice(0, 6);
+  const resumeHref = process.env.NEXT_PUBLIC_RESUME_URL || "/resume";
 
   return (
     <>
-      <section className="py-16">
-        <h1 className="mt-4 text-5xl font-bold tracking-tight sm:text-6xl">
-          Sai Nikhil Bheemanathini
-        </h1>
-        {about?.caption ? (
-          // `caption` was rendered with [innerHTML] on the Angular site;
-          // it is first-party Firestore content.
-          <div
-            className="mt-6 max-w-2xl text-lg text-neutral-300 [&_p]:mb-4"
-            dangerouslySetInnerHTML={{ __html: about.caption }}
-          />
-        ) : (
-          <p className="mt-6 max-w-2xl text-lg text-neutral-400">
-            Projects and writing, now served by Next.js on Vercel.
-          </p>
-        )}
-        {aboutCards[0] ? (
-          <p className="mt-6 text-sm text-neutral-500">
-            {aboutCards[0].jobTitle} · {aboutCards[0].company} ·{" "}
-            {aboutCards[0].city}
-            {aboutCards[0].state ? `, ${aboutCards[0].state}` : ""}
-          </p>
-        ) : null}
-        {!isFirebaseConfigured ? (
-          <p className="mt-8 max-w-2xl rounded-xl border border-dashed border-neutral-800 p-4 text-sm text-neutral-500">
-            Firebase is not configured in this environment (missing:{" "}
-            {missingFirebaseEnv.join(", ")}). Copy `.env.example` to
-            `.env.local` and fill in the values from the old Angular
-            portfolio&apos;s environment config.
-          </p>
-        ) : null}
+      {/* ---------- Hero ---------- */}
+      <section
+        id="home"
+        className="relative mx-auto grid max-w-7xl items-center gap-10 px-6 pb-20 pt-28 lg:grid-cols-[1fr_.9fr] lg:px-10 lg:pb-24 lg:pt-36"
+      >
+        <div className="relative z-10">
+          <MotionReveal y={16}>
+            <HeroEyebrow icon={CodeXml}>Senior Software Engineer</HeroEyebrow>
+          </MotionReveal>
+
+          <MotionReveal delay={0.1}>
+            <h1 className="max-w-4xl font-display text-6xl font-bold leading-[.94] tracking-[-.065em] text-ink sm:text-7xl lg:text-[7.2rem]">
+              I build intelligent,{" "}
+              <span className="relative inline-block text-terracotta">
+                expressive
+                <Squiggle />
+              </span>
+              <br />
+              <span className="font-script font-normal tracking-normal text-moss">
+                digital systems.
+              </span>
+            </h1>
+          </MotionReveal>
+
+          <MotionReveal delay={0.2}>
+            <p className="mt-10 max-w-xl text-lg leading-8 text-muted-foreground">
+              {HERO.subcopy}
+            </p>
+          </MotionReveal>
+
+          <MotionReveal delay={0.3}>
+            <div className="mt-10 flex flex-wrap items-center gap-4">
+              <Link
+                href="/#work"
+                className={buttonVariants({
+                  className:
+                    "min-h-12 gap-4 rounded-full bg-terracotta px-6 text-sm font-semibold text-paper hover:bg-clay",
+                })}
+              >
+                Explore my work
+                <ArrowDownRight className="size-4" />
+              </Link>
+              <Link
+                href="/about"
+                className={buttonVariants({
+                  variant: "outline",
+                  className:
+                    "min-h-12 gap-3 rounded-full border-ink/20 px-6 text-sm hover:border-moss hover:text-moss",
+                })}
+              >
+                More about me
+              </Link>
+            </div>
+          </MotionReveal>
+
+          {!isFirebaseConfigured ? (
+            <p className="mt-8 max-w-xl rounded-2xl border border-dashed border-ink/20 bg-paper p-4 text-sm text-muted-foreground">
+              Live data is not wired up in this environment (missing:{" "}
+              {missingFirebaseEnv.join(", ")}). Copy `.env.example` to
+              `.env.local` and fill in the Firebase values.
+            </p>
+          ) : null}
+        </div>
+
+        <MotionReveal delay={0.25} y={32}>
+          <HeroVisual
+            centerTop="hello"
+            centerScript="there"
+            badgeText={
+              <>
+                curious
+                <br />
+                by nature
+              </>
+            }
+            noteScript="stay"
+            noteText="soft, stay strange."
+          >
+            <HeroWebGL />
+          </HeroVisual>
+        </MotionReveal>
       </section>
 
-      {skills ? (
-        <section className="py-8">
-          <h2 className="text-2xl font-semibold tracking-tight">Skills</h2>
-          {skills.caption ? (
-            <p className="mt-3 max-w-2xl text-neutral-400">{skills.caption}</p>
-          ) : null}
-          {skills.specialities?.length ? (
-            <ul className="mt-6 flex flex-wrap gap-2">
-              {skills.specialities.map((speciality) => (
-                <li
-                  key={speciality.title}
-                  className="rounded-full border border-neutral-800 px-3 py-1 text-sm text-neutral-300"
-                >
-                  {speciality.title}
+      {/* ---------- Currently exploring strip ---------- */}
+      <section className="border-y border-ink/10 bg-paper">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 px-6 py-7 text-center sm:flex-row sm:text-left lg:px-10">
+          <p className="font-mono text-[10px] uppercase tracking-[.22em] text-muted-foreground">
+            Currently exploring
+          </p>
+          <ul className="flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm text-moss">
+            {HERO.exploring.map((item) => {
+              const Icon = item.icon;
+              return (
+                <li key={item.label} className="flex items-center gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="flex h-[18px] w-[18px] shrink-0 items-center justify-center"
+                  >
+                    {item.slug ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={simpleIconSrc(item.slug)}
+                        alt=""
+                        width={18}
+                        height={18}
+                        loading="lazy"
+                        className="h-4 w-4 object-contain"
+                      />
+                    ) : Icon ? (
+                      <Icon className="size-4 text-terracotta" aria-hidden="true" />
+                    ) : null}
+                  </span>
+                  {item.label}
                 </li>
-              ))}
-            </ul>
-          ) : null}
-        </section>
-      ) : null}
-
-      {featuredProjects.length ? (
-        <section className="py-8">
-          <div className="flex items-baseline justify-between">
-            <h2 className="text-2xl font-semibold tracking-tight">Projects</h2>
-            <Link
-              href="/projects"
-              className="text-sm text-neutral-400 underline-offset-4 hover:text-neutral-100 hover:underline"
-            >
-              View all →
-            </Link>
-          </div>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            {featuredProjects.map((project) => (
-              <Link
-                key={project.id ?? project.title}
-                href={`/projects/${project.id}`}
-                className="group rounded-2xl border border-neutral-800 bg-neutral-900/60 p-6 transition-colors hover:border-neutral-600"
-              >
-                <h3 className="text-lg font-semibold">{project.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-neutral-400">
-                  {project.shortInfo}
-                </p>
-                {project.tags?.length ? (
-                  <p className="mt-4 text-xs text-neutral-500">
-                    {project.tags.join(" · ")}
-                  </p>
-                ) : null}
-              </Link>
-            ))}
-          </div>
-        </section>
-      ) : null}
-
-      {achievements.length ? (
-        <section className="py-8">
-          <h2 className="text-2xl font-semibold tracking-tight">
-            Achievements
-          </h2>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            {achievements.map((achievement) => (
-              <a
-                key={achievement.id ?? achievement.title}
-                href={achievement.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-2xl border border-neutral-800 bg-neutral-900/60 p-6 transition-colors hover:border-neutral-600"
-              >
-                <h3 className="font-semibold">{achievement.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-neutral-400">
-                  {achievement.caption}
-                </p>
-              </a>
-            ))}
-          </div>
-        </section>
-      ) : null}
-
-      {articles.length ? (
-        <section className="py-8">
-          <div className="flex items-baseline justify-between">
-            <h2 className="text-2xl font-semibold tracking-tight">
-              Latest writing
-            </h2>
-            <Link
-              href="/blog"
-              className="text-sm text-neutral-400 underline-offset-4 hover:text-neutral-100 hover:underline"
-            >
-              All articles →
-            </Link>
-          </div>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            {articles.map((article) => (
-              <ArticleCard key={article.id} article={article} />
-            ))}
-          </div>
-        </section>
-      ) : null}
-
-      <section id="contact" className="py-8">
-        <h2 className="text-2xl font-semibold tracking-tight">Contact</h2>
-        <div className="mt-6 max-w-xl">
-          <ContactForm />
+              );
+            })}
+          </ul>
         </div>
       </section>
 
+      {/* ---------- Projects ---------- */}
+      <section id="work" className="mx-auto max-w-7xl px-6 py-28 lg:px-10">
+        <MotionReveal>
+          <div className="mb-14 flex flex-col justify-between gap-7 md:flex-row md:items-end">
+            <div>
+              <div className="mb-5 font-mono text-xs uppercase tracking-[.18em] text-terracotta">
+                Projects
+              </div>
+              <h2 className="font-display text-5xl font-bold leading-none tracking-[-.055em] text-ink sm:text-6xl lg:text-7xl">
+                Work I’ve
+                <br />
+                <span className="font-script font-normal tracking-normal text-moss">
+                  helped grow.
+                </span>
+              </h2>
+            </div>
+            <p className="max-w-sm text-base leading-7 text-muted-foreground">
+              A selection of web apps, starter templates, and utilities
+              I’ve designed, built, and shipped.
+            </p>
+          </div>
+        </MotionReveal>
+
+        {projects.length ? (
+          <div className="grid gap-6 md:grid-cols-2">
+            {projects.slice(0, 4).map((project, index) => (
+              <MotionReveal
+                key={project.id ?? project.title}
+                delay={index * 0.08}
+              >
+                <WorkCard project={project} index={index} />
+              </MotionReveal>
+            ))}
+          </div>
+        ) : (
+          <p className="rounded-3xl border border-dashed border-ink/20 bg-paper p-8 text-sm text-muted-foreground">
+            No projects to show yet, no projects with `display: true` were
+            returned from Firestore.
+          </p>
+        )}
+      </section>
+
+      {/* ---------- Values (How I work) ---------- */}
+      <section id="about" className="relative overflow-hidden bg-moss text-paper">
+        <div className="absolute -right-24 top-10 h-96 w-96 rounded-full bg-sage/20 blur-3xl" aria-hidden="true" />
+        <div className="relative mx-auto grid max-w-7xl gap-16 px-6 py-28 lg:grid-cols-[.9fr_1.1fr] lg:px-10">
+          <MotionReveal>
+            <div>
+              <div className="mb-6 font-mono text-xs uppercase tracking-[.18em] text-sand">
+                How I work
+              </div>
+              <h2 className="font-display text-5xl font-bold leading-none tracking-[-.055em] sm:text-6xl">
+                Engineering
+                <br />
+                with{" "}
+                <span className="font-script font-normal tracking-normal text-sand">
+                  rigor.
+                </span>
+              </h2>
+              <p className="mt-8 max-w-lg text-lg leading-8 text-paper/70">
+                Day to day, that means dashboard architecture at
+                Squarespace, experiments with real product questions, and
+                code my teammates can reason about. The rest of the time,
+                I am automating something.
+              </p>
+              <p className="mt-5 max-w-lg text-lg leading-8 text-paper/70">
+                I believe the best systems are the ones teams can reason
+                about: clear RFCs and ADRs up front, measured experiments
+                instead of opinions, and code written for the next
+                engineer who inherits it.
+              </p>
+              <Link
+                href="/#contact"
+                className="mt-9 inline-flex items-center gap-3 border-b border-gold pb-2 text-sm text-sand transition hover:text-paper"
+              >
+                Start a conversation
+                <ArrowRight className="size-4" />
+              </Link>
+            </div>
+          </MotionReveal>
+
+          <div className="relative">
+            <div className="mb-6 font-mono text-xs uppercase tracking-[.18em] text-paper/50">
+              What I bring to the table
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {HOME_VALUES.map((value, index) => {
+                const Icon = value.icon;
+                return (
+                  <MotionReveal key={value.title} delay={index * 0.08}>
+                    <div className="h-full rounded-[1.5rem] border border-paper/15 bg-paper/5 p-6 transition hover:bg-paper/10">
+                      <Icon className="text-2xl text-sand" aria-hidden="true" />
+                      <h3 className="mt-8 font-display text-2xl font-bold">
+                        {value.title}
+                      </h3>
+                      <p className="mt-3 text-sm leading-6 text-paper/60">
+                        {value.copy}
+                      </p>
+                    </div>
+                  </MotionReveal>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- Notes preview ---------- */}
+      <section id="notes" className="mx-auto max-w-7xl px-6 py-28 lg:px-10">
+        <MotionReveal>
+          <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <div className="mb-5 font-mono text-xs uppercase tracking-[.18em] text-terracotta">
+                Notes &amp; writing
+              </div>
+              <h2 className="font-display text-5xl font-bold leading-none tracking-[-.055em] text-ink sm:text-6xl">
+                Thoughts in
+                <br />
+                <span className="font-script font-normal tracking-normal text-moss">
+                  progress.
+                </span>
+              </h2>
+            </div>
+            <Link
+              href="/blog"
+              className="inline-flex items-center gap-2 text-sm text-terracotta transition hover:text-clay"
+            >
+              See all notes
+              <ArrowUpRight className="size-4" />
+            </Link>
+          </div>
+        </MotionReveal>
+
+        {articles.length ? (
+          <div className="grid gap-6 md:grid-cols-3">
+            {articles.map((article, index) => (
+              <MotionReveal key={article.id} delay={index * 0.08}>
+                <ArticleCard article={article} index={index} />
+              </MotionReveal>
+            ))}
+          </div>
+        ) : (
+          <p className="rounded-3xl border border-dashed border-ink/20 bg-paper p-8 text-sm text-muted-foreground">
+            Notes will appear here once articles are fetched from Prismic.
+          </p>
+        )}
+      </section>
+
+      {/* ---------- Winding path (real milestones) ---------- */}
+      <section id="resume" className="border-y border-ink/10 bg-gold/10">
+          <div className="mx-auto max-w-7xl px-6 py-28 lg:px-10">
+            <MotionReveal>
+              <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+                <div>
+                  <div className="mb-5 font-mono text-xs uppercase tracking-[.18em] text-terracotta">
+                    The path so far
+                  </div>
+                  <h2 className="font-display text-5xl font-bold leading-none tracking-[-.055em] text-ink sm:text-6xl">
+                    A winding{" "}
+                    <span className="font-script font-normal tracking-normal text-moss">
+                      path.
+                    </span>
+                  </h2>
+                </div>
+                <Link
+                  href={resumeHref}
+                  className={buttonVariants({
+                    variant: "outline",
+                    className:
+                      "min-h-11 rounded-full border-ink/20 px-5 text-sm hover:border-terracotta hover:bg-terracotta hover:text-paper",
+                  })}
+                >
+                  Download resume
+                  <Download className="ml-2 size-4" />
+                </Link>
+              </div>
+            </MotionReveal>
+
+            <WindingTimeline items={EXPERIENCE} variant="home" />
+          </div>
+      </section>
+
+      {/* ---------- Contact ---------- */}
+      <section id="contact" className="relative overflow-hidden bg-terracotta text-paper">
+        <div className="absolute -right-20 -top-32 h-96 w-96 rounded-full border border-paper/20" aria-hidden="true" />
+        <div className="absolute -bottom-44 left-20 h-96 w-96 rounded-full border border-paper/10" aria-hidden="true" />
+        <div className="relative mx-auto grid max-w-7xl gap-14 px-6 py-32 lg:grid-cols-[1.1fr_.9fr] lg:px-10">
+          <MotionReveal>
+            <div className="relative z-10 max-w-2xl">
+              <div className="mb-6 font-mono text-xs uppercase tracking-[.18em] text-paper/70">
+                Open invitation
+              </div>
+              <h2 className="font-display text-6xl font-bold leading-[.9] tracking-[-.065em] sm:text-8xl">
+                Let’s make
+                <br />
+                something{" "}
+                <span className="font-script font-normal tracking-normal text-sand">
+                  grow.
+                </span>
+              </h2>
+              <p className="mt-8 max-w-xl text-lg leading-8 text-paper/75">
+                Have an interesting engineering problem, a legacy system to
+                modernize, or an experiment worth running? I’d love to hear
+                about it.
+              </p>
+            </div>
+          </MotionReveal>
+
+          <MotionReveal delay={0.15}>
+            <div className="relative z-10 rounded-[2rem] bg-paper p-7 text-ink shadow-xl lg:p-9">
+              <div className="mb-6 font-mono text-xs uppercase tracking-[.18em] text-terracotta">
+                Send a note
+              </div>
+              <ContactForm />
+            </div>
+          </MotionReveal>
+        </div>
+      </section>
     </>
   );
 }

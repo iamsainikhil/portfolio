@@ -6,9 +6,9 @@ import { linkResolver } from "@/lib/prismic/client";
 
 /**
  * Minimal slice-zone renderer for the legacy blog slices
- * (blog/slices/*). Unknown slices render nothing instead of crashing —
- * port the richer slice components (Banner, etc.) from the blog repo
- * as the design matures.
+ * (blog/slices/*), restyled for the light Superdesign theme.
+ * Unknown slices render nothing instead of crashing, port richer
+ * slice components from the blog repo as needed.
  */
 function RichTextField({ field }: { field: unknown }) {
   if (!field) return null;
@@ -17,14 +17,54 @@ function RichTextField({ field }: { field: unknown }) {
       field={field as prismic.RichTextField}
       linkResolver={linkResolver}
       components={{
-        paragraph: ({ children }) => <p className="my-4 leading-relaxed">{children}</p>,
-        heading1: ({ children }) => <h2 className="mt-10 mb-4 text-3xl font-bold">{children}</h2>,
-        heading2: ({ children }) => <h3 className="mt-8 mb-3 text-2xl font-semibold">{children}</h3>,
-        heading3: ({ children }) => <h4 className="mt-6 mb-2 text-xl font-semibold">{children}</h4>,
+        paragraph: ({ children }) => (
+          <p className="my-4 leading-relaxed text-ink/85">{children}</p>
+        ),
+        heading1: ({ children }) => (
+          <h2 className="mt-12 mb-4 font-display text-4xl font-bold tracking-tight text-ink">
+            {children}
+          </h2>
+        ),
+        heading2: ({ children }) => (
+          <h3 className="mt-10 mb-3 font-display text-3xl font-bold tracking-tight text-ink">
+            {children}
+          </h3>
+        ),
+        heading3: ({ children }) => (
+          <h4 className="mt-8 mb-2 font-display text-2xl font-semibold tracking-tight text-ink">
+            {children}
+          </h4>
+        ),
+        heading4: ({ children }) => (
+          <h5 className="mt-6 mb-2 font-display text-xl font-semibold text-ink">
+            {children}
+          </h5>
+        ),
         preformatted: ({ text }) => (
-          <pre className="my-6 overflow-x-auto rounded-xl bg-neutral-900 p-4 text-sm">
+          <pre className="my-6 overflow-x-auto rounded-2xl bg-ink p-5 font-mono text-sm leading-relaxed text-paper">
             <code>{text}</code>
           </pre>
+        ),
+        hyperlink: ({ children, ...props }) => (
+          <a
+            {...props}
+            className="font-medium text-terracotta underline decoration-terracotta/40 underline-offset-4 transition hover:text-clay"
+          >
+            {children}
+          </a>
+        ),
+        listItem: ({ children }) => (
+          <li className="my-1.5 ml-5 list-disc leading-relaxed text-ink/85 marker:text-terracotta">
+            {children}
+          </li>
+        ),
+        oListItem: ({ children }) => (
+          <li className="my-1.5 ml-5 list-decimal leading-relaxed text-ink/85 marker:text-terracotta">
+            {children}
+          </li>
+        ),
+        strong: ({ children }) => (
+          <strong className="font-semibold text-ink">{children}</strong>
         ),
       }}
     />
@@ -59,7 +99,7 @@ export function ArticleBody({ slices }: { slices: ArticleSlice[] }) {
             return (
               <aside
                 key={key}
-                className="my-6 rounded-xl border border-neutral-700 bg-neutral-900 p-4"
+                className="my-6 rounded-3xl border border-gold/50 bg-gold/15 p-5"
               >
                 <RichTextField field={slice.primary.content} />
               </aside>
@@ -73,7 +113,7 @@ export function ArticleBody({ slices }: { slices: ArticleSlice[] }) {
                     <PrismicNextImage
                       key={itemIndex}
                       field={image}
-                      className="w-full rounded-xl"
+                      className="w-full rounded-3xl"
                     />
                   ) : null;
                 })}
@@ -87,7 +127,7 @@ export function ArticleBody({ slices }: { slices: ArticleSlice[] }) {
               <PrismicNextImage
                 key={key}
                 field={image}
-                className="my-6 w-full rounded-xl"
+                className="my-6 w-full rounded-3xl"
                 priority
               />
             ) : null;
@@ -100,7 +140,7 @@ export function ArticleBody({ slices }: { slices: ArticleSlice[] }) {
                 <iframe
                   src={url}
                   title={typeof title === "string" ? title : "Embedded content"}
-                  className="aspect-video w-full rounded-xl border border-neutral-800"
+                  className="aspect-video w-full rounded-3xl border border-ink/10 bg-paper"
                   loading="lazy"
                 />
               </section>
@@ -108,7 +148,7 @@ export function ArticleBody({ slices }: { slices: ArticleSlice[] }) {
           }
           case "meta_information":
           case "raw_text":
-            // Metadata only / legacy — nothing to render.
+            // Metadata only / legacy, nothing to render.
             return null;
           default:
             return null;

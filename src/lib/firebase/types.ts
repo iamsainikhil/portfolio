@@ -9,15 +9,6 @@
  * pass from Server Components to Client Components.
  */
 
-export interface About {
-  id?: string;
-  caption: string;
-  desktopInfo: string;
-  education: string;
-  job: string;
-  mobileInfo: string;
-}
-
 export interface AboutCard {
   id?: string;
   name: string;
@@ -25,46 +16,7 @@ export interface AboutCard {
   company: string;
   education: string;
   university: string;
-  city: string;
-  state: string;
   avatar: string;
-}
-
-export interface Achievement {
-  id?: string;
-  title: string;
-  caption: string;
-  url: string;
-  imageUrl: string;
-  /** Only documents with display === true were shown on the old site. */
-  display?: boolean;
-}
-
-export interface Avatar {
-  id?: string;
-  men: string[];
-  women: string[];
-}
-
-export interface Category {
-  title: string;
-  images: string[];
-}
-
-export interface Speciality {
-  image: string;
-  title: string;
-}
-
-export interface Skills {
-  id?: string;
-  caption: string;
-  subTitle: string;
-  specialities: Speciality[];
-  webDesign: Category;
-  uiDesign: Category;
-  frontEnd: Category;
-  backEnd: Category;
 }
 
 export interface Project {
@@ -81,12 +33,12 @@ export interface Project {
   dateAdded?: string | null;
 }
 
-export interface StoryEntry {
+interface StoryEntry {
   title: string;
   info: string;
 }
 
-export interface StoryTimeline {
+interface StoryTimeline {
   startDate?: string | null;
   endDate?: string | null;
   startInfo: string;
@@ -119,29 +71,5 @@ export interface Comment {
   gender?: string;
   /** Firestore Timestamp, normalized to an ISO string by the data layer. */
   dateAdded?: string | null;
-  city?: string;
-  country?: string;
-  region?: string;
-  latlong?: string;
 }
 
-export interface ContactMessage {
-  id?: string;
-  name?: string;
-  email: string;
-  message: string;
-  dateAdded?: string | null;
-  city?: string;
-  country?: string;
-  region?: string;
-  latlong?: string;
-  ip?: string;
-  zipCode?: string;
-}
-
-export interface Subscriber {
-  id?: string;
-  email: string;
-  productSubscribed: string;
-  dateSubscribed?: string | null;
-}

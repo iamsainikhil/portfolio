@@ -1,5 +1,8 @@
+import { Hash } from "lucide-react";
 import { getArticlesByTag } from "@/lib/prismic/queries";
 import { ArticleCard } from "@/components/article-card";
+import { HeroEyebrow } from "@/components/decorations";
+import { MotionReveal } from "@/components/motion-reveal";
 
 export const revalidate = 60;
 
@@ -12,16 +15,30 @@ export default async function TagPage({
   const articles = await getArticlesByTag(uid);
 
   return (
-    <section className="py-12">
-      <h1 className="text-4xl font-bold tracking-tight">Tag: {uid}</h1>
+    <section className="mx-auto max-w-7xl px-6 pb-24 pt-28 lg:px-10 lg:pt-32">
+      <MotionReveal>
+        <HeroEyebrow icon={Hash}>Notes · Tag</HeroEyebrow>
+        <h1 className="font-display text-5xl font-bold leading-none tracking-[-.055em] text-ink sm:text-6xl">
+          #{uid}
+        </h1>
+        <p className="mt-5 max-w-xl text-base leading-7 text-muted-foreground">
+          {articles.length} {articles.length === 1 ? "note" : "notes"} tagged
+          this way.
+        </p>
+      </MotionReveal>
+
       {articles.length ? (
-        <div className="mt-8 grid gap-4 sm:grid-cols-2">
-          {articles.map((article) => (
-            <ArticleCard key={article.id} article={article} />
+        <div className="mt-14 grid gap-x-6 gap-y-12 md:grid-cols-3">
+          {articles.map((article, index) => (
+            <MotionReveal key={article.id} delay={index * 0.06}>
+              <ArticleCard article={article} index={index} />
+            </MotionReveal>
           ))}
         </div>
       ) : (
-        <p className="mt-8 text-neutral-400">No articles with this tag.</p>
+        <p className="mt-14 rounded-3xl border border-dashed border-ink/20 bg-paper p-8 text-sm text-muted-foreground">
+          No articles with this tag yet.
+        </p>
       )}
     </section>
   );

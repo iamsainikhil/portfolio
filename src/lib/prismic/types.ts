@@ -4,9 +4,9 @@ import type * as prismic from "@prismicio/client";
  * Custom types ported from the schemas in blog/schemas/*.json
  * (article / category / author). The slice zone keeps the legacy
  * slice types from the old blog (text, content, code, alert, image,
- * banner, embed, meta_information, raw_text) — see ArticleBody.
+ * banner, embed, meta_information, raw_text), see ArticleBody.
  *
- * NOTE: these are `type` aliases, not interfaces — the v7 client's
+ * NOTE: these are `type` aliases, not interfaces, the v7 client's
  * PrismicDocument<Data> constraint requires an index signature, which
  * interfaces don't provide implicitly.
  */
@@ -17,7 +17,7 @@ export type ArticleSlice = {
   items: Array<Record<string, unknown>>;
 };
 
-export type ArticleData = {
+type ArticleData = {
   title: prismic.TitleField;
   excerpt: prismic.RichTextField;
   read_time: prismic.KeyTextField;
@@ -34,7 +34,7 @@ export type ArticleData = {
 
 export type ArticleDocument = prismic.PrismicDocument<ArticleData, "article">;
 
-export type AuthorData = {
+type AuthorData = {
   name: prismic.KeyTextField;
   bio: prismic.RichTextField;
   avatar: prismic.ImageField;
@@ -46,7 +46,7 @@ export type AuthorData = {
 
 export type AuthorDocument = prismic.PrismicDocument<AuthorData, "author">;
 
-export type CategoryData = {
+type CategoryData = {
   name: prismic.KeyTextField;
 };
 

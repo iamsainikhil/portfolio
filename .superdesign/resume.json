@@ -13,11 +13,11 @@
         "src/components/article-card.tsx"
       ],
       "fingerprints": {
-        "src/app/layout.tsx": "c136eaf705c6816e40bcb48d4a9dfe1f857e195524300f89762ab6cc94f959dc",
-        "src/app/page.tsx": "b51012e0e1f4fd198f5871549c0e8184df7317a550d2bfdf2896542db78c38a8",
-        "src/app/globals.css": "42070e0b45bb201b2b838a52aaaa6e965f964e0b542d97f1fe517fe59c4b75a8",
-        "src/components/contact-form.tsx": "fc58b50b029d2b888650172c46670c6abaa091bcd3f6d42f01ec5456b1510870",
-        "src/components/article-card.tsx": "1afd4c1fbd9eaf7b27d8075f3169dd9d83fb1049c7c0bed43087855e640a3cef"
+        "src/app/layout.tsx": "83a127051022065f479dec7625f298500e2f06b74d95d232a7765029bc69cc5e",
+        "src/app/page.tsx": "8b86eca0af55e9e3ddaf74124098b075a5b9b41acd2e4d3180028021db446f30",
+        "src/app/globals.css": "bf6a7ada77e41567e649b0f9fc61e2fca9773645592b48e89a12e15349dd6197",
+        "src/components/contact-form.tsx": "6e37acbea66d0983dd818d31f3be1ffde974bdfde76bc61ddcb6485de6f886c7",
+        "src/components/article-card.tsx": "21aa6a2ce4fdd33c930170ae51979cf4b5fc45d8acd78c19e0322c9ff15df59d"
       },
       "drafts": {
         "69d525e5-c4a6-4cc0-ab54-8c71d3650495": {
@@ -26,7 +26,7 @@
           "currentVersion": 3
         }
       },
-      "updatedAt": "2026-12-10T21:43:22.215937+00:00"
+      "updatedAt": "2026-12-10T22:06:37.766081+00:00"
     },
     "/about": {
       "targetKind": "existing-ui",
@@ -40,11 +40,11 @@
         "src/lib/firebase/types.ts"
       ],
       "fingerprints": {
-        "src/app/layout.tsx": "c136eaf705c6816e40bcb48d4a9dfe1f857e195524300f89762ab6cc94f959dc",
-        "src/app/globals.css": "42070e0b45bb201b2b838a52aaaa6e965f964e0b542d97f1fe517fe59c4b75a8",
-        "src/app/page.tsx": "b51012e0e1f4fd198f5871549c0e8184df7317a550d2bfdf2896542db78c38a8",
+        "src/app/layout.tsx": "83a127051022065f479dec7625f298500e2f06b74d95d232a7765029bc69cc5e",
+        "src/app/globals.css": "bf6a7ada77e41567e649b0f9fc61e2fca9773645592b48e89a12e15349dd6197",
+        "src/app/page.tsx": "8b86eca0af55e9e3ddaf74124098b075a5b9b41acd2e4d3180028021db446f30",
         "src/lib/data/firestore.ts": "a27ed95987239a5e2f4e8751c545e9f29ca10e288c9d07fa914c2d100b7f5e48",
-        "src/lib/firebase/types.ts": "554274445e2a2e52f39131095ded408b05014600aa5c4d8d24928205af0f92ae"
+        "src/lib/firebase/types.ts": "56171a66b02d63c01c3e8da5a21424906320a0b24e477b4cde9436506312f49f"
       },
       "drafts": {
         "c249ac20-fb7c-4afc-ba00-2897b70aa7c6": {
@@ -53,7 +53,7 @@
           "currentVersion": 1
         }
       },
-      "updatedAt": "2026-12-10T21:43:22.215937+00:00"
+      "updatedAt": "2026-12-10T22:06:37.766081+00:00"
     },
     "/blog": {
       "targetKind": "existing-ui",
@@ -68,12 +68,12 @@
         "src/components/article-body.tsx"
       ],
       "fingerprints": {
-        "src/app/layout.tsx": "c136eaf705c6816e40bcb48d4a9dfe1f857e195524300f89762ab6cc94f959dc",
-        "src/app/globals.css": "42070e0b45bb201b2b838a52aaaa6e965f964e0b542d97f1fe517fe59c4b75a8",
-        "src/app/blog/page.tsx": "d68d862d7bc726b9677fe01e9743b8fd3e028da2e34bbc9face7c89bf3c48b4b",
-        "src/app/blog/[uid]/page.tsx": "19db24cb03e9d4c1b6fb3827a486fc320dbe59184f9e9b4ab4d8e68f8edb0b4a",
-        "src/components/article-card.tsx": "1afd4c1fbd9eaf7b27d8075f3169dd9d83fb1049c7c0bed43087855e640a3cef",
-        "src/components/article-body.tsx": "cbd4dc89d90a1c07fc1870d3f74bf4cd3cb5b6c69ad513ff67d1020bc58d5dcd"
+        "src/app/layout.tsx": "83a127051022065f479dec7625f298500e2f06b74d95d232a7765029bc69cc5e",
+        "src/app/globals.css": "bf6a7ada77e41567e649b0f9fc61e2fca9773645592b48e89a12e15349dd6197",
+        "src/app/blog/page.tsx": "36c9b482b7eb3c0361ac9d91f010a53238cfa540d4ad3d44a1d1d14b7748f7ea",
+        "src/app/blog/[uid]/page.tsx": "3aeb801055af9f63bd4e331c8334d34c65722810a3643a09cc7ae5f20bf72502",
+        "src/components/article-card.tsx": "21aa6a2ce4fdd33c930170ae51979cf4b5fc45d8acd78c19e0322c9ff15df59d",
+        "src/components/article-body.tsx": "2a809b061efc426c542ee3f202b0e940034b4e514c25397c990fd04884e0281b"
       },
       "drafts": {
         "7a8fcdd5-54c0-4861-9f44-d5bb681f618a": {
@@ -82,7 +82,7 @@
           "currentVersion": 1
         }
       },
-      "updatedAt": "2026-12-10T21:43:22.215937+00:00"
+      "updatedAt": "2026-12-10T22:06:37.766081+00:00"
     },
     "/resume": {
       "targetKind": "existing-ui",
@@ -96,11 +96,11 @@
         "src/lib/firebase/types.ts"
       ],
       "fingerprints": {
-        "src/app/layout.tsx": "c136eaf705c6816e40bcb48d4a9dfe1f857e195524300f89762ab6cc94f959dc",
-        "src/app/globals.css": "42070e0b45bb201b2b838a52aaaa6e965f964e0b542d97f1fe517fe59c4b75a8",
-        "src/app/page.tsx": "b51012e0e1f4fd198f5871549c0e8184df7317a550d2bfdf2896542db78c38a8",
+        "src/app/layout.tsx": "83a127051022065f479dec7625f298500e2f06b74d95d232a7765029bc69cc5e",
+        "src/app/globals.css": "bf6a7ada77e41567e649b0f9fc61e2fca9773645592b48e89a12e15349dd6197",
+        "src/app/page.tsx": "8b86eca0af55e9e3ddaf74124098b075a5b9b41acd2e4d3180028021db446f30",
         "src/lib/data/firestore.ts": "a27ed95987239a5e2f4e8751c545e9f29ca10e288c9d07fa914c2d100b7f5e48",
-        "src/lib/firebase/types.ts": "554274445e2a2e52f39131095ded408b05014600aa5c4d8d24928205af0f92ae"
+        "src/lib/firebase/types.ts": "56171a66b02d63c01c3e8da5a21424906320a0b24e477b4cde9436506312f49f"
       },
       "drafts": {
         "6787fce8-a136-4a01-b4de-e85b4f8ba4b4": {
@@ -109,7 +109,7 @@
           "currentVersion": 1
         }
       },
-      "updatedAt": "2026-12-10T21:43:22.215937+00:00"
+      "updatedAt": "2026-12-10T22:06:37.766081+00:00"
     }
   }
 }

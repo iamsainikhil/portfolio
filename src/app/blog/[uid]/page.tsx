@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import * as prismic from "@prismicio/client";
 import { PrismicNextImage, PrismicNextLink } from "@prismicio/next";
+import { ArrowLeft, Clock } from "lucide-react";
 import { notFound } from "next/navigation";
 import {
   getArticle,
@@ -9,8 +11,10 @@ import {
   getArticleUIDs,
 } from "@/lib/prismic/queries";
 import { ArticleBody } from "@/components/article-body";
+import { ReadingProgress } from "@/components/reading-progress";
 import { linkResolver } from "@/lib/prismic/client";
 import type { ArticleSlice } from "@/lib/prismic/types";
+import { Badge } from "@/components/ui/badge";
 
 export const revalidate = 60;
 
@@ -25,7 +29,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { uid } = await params;
   const article = await getArticle(uid);
-  if (!article) return { title: "Article — Sai Nikhil" };
+  if (!article) return { title: "Article | Sai Nikhil" };
 
   const title = prismic.asText(article.data.title);
   const description = prismic.asText(article.data.excerpt);
@@ -34,7 +38,7 @@ export async function generateMetadata({
     : undefined;
 
   return {
-    title: `${title} — Sai Nikhil`,
+    title: `${title} | Sai Nikhil`,
     description,
     openGraph: { title, description, images: image ? [image] : undefined },
   };
@@ -56,55 +60,140 @@ export default async function ArticlePage({
 
   const title = prismic.asText(article.data.title);
   const image = article.data.article_image;
+  const dateLabel = article.data.created
+    ? new Date(article.data.created).toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      })
+    : "";
 
   return (
-    <article className="py-12">
-      <h1 className="text-center text-4xl font-bold tracking-tight">{title}</h1>
+    <article className="relative mx-auto max-w-7xl px-6 pb-28 pt-24 lg:px-10 lg:pt-32">
+      <ReadingProgress>
+      <Link
+        href="/blog"
+        className="inline-flex items-center gap-2 text-sm font-medium text-moss transition hover:text-terracotta"
+      >
+        <ArrowLeft className="size-4" />
+        All notes
+      </Link>
 
-      <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm text-neutral-500">
-        {article.data.created ? (
-          <span>
-            {new Date(article.data.created).toLocaleDateString("en-US", {
-              year: "numeric",
-              month: "long",
-              day: "numeric",
-            })}
-          </span>
+      <div className="mx-auto max-w-3xl text-center">
+        {categories.length ? (
+          <div className="mt-10 flex flex-wrap justify-center gap-2">
+            {categories.map((category) => (
+              <PrismicNextLink
+                key={category.id}
+                document={category}
+                linkResolver={linkResolver}
+              >
+                <Badge
+                  variant="outline"
+                  className="h-auto rounded-full border-ink/20 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-moss transition hover:border-terracotta hover:text-terracotta"
+                >
+                  {category.data.name}
+                </Badge>
+              </PrismicNextLink>
+            ))}
+          </div>
+        ) : article.tags?.length ? (
+          <div className="mt-10 flex flex-wrap justify-center gap-2">
+            {article.tags.map((tag) => (
+              <Badge
+                key={tag}
+                variant="outline"
+                className="h-auto rounded-full border-ink/20 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-moss"
+              >
+                {tag}
+              </Badge>
+            ))}
+          </div>
         ) : null}
-        {article.data.read_time ? (
-          <span>· {article.data.read_time} min read</span>
-        ) : null}
-        {author ? <span>· {author.data.name}</span> : null}
+
+        <h1 className="mt-8 font-display text-5xl font-bold leading-[.95] tracking-[-.05em] text-ink sm:text-6xl">
+          {title}
+        </h1>
+
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-3 text-sm text-muted-foreground">
+          {author ? (
+            <span className="flex items-center gap-2.5 font-medium text-ink">
+              {prismic.isFilled.image(author.data.avatar) &&
+              author.data.avatar.url ? (
+                <PrismicNextImage
+                  field={author.data.avatar}
+                  className="h-9 w-9 rounded-full object-cover"
+                />
+              ) : null}
+              {author.data.name}
+            </span>
+          ) : null}
+          {dateLabel ? <span>{dateLabel}</span> : null}
+          {article.data.read_time ? (
+            <span className="inline-flex items-center gap-1.5">
+              <Clock className="size-4 text-terracotta" aria-hidden="true" />
+              {article.data.read_time} min read
+            </span>
+          ) : null}
+        </div>
       </div>
 
-      {categories.length ? (
-        <div className="mt-4 flex flex-wrap justify-center gap-2">
-          {categories.map((category) => (
-            <PrismicNextLink
-              key={category.id}
-              document={category}
-              linkResolver={linkResolver}
-              className="rounded-full border border-neutral-800 px-3 py-1 text-xs text-neutral-400"
-            >
-              {category.data.name}
-            </PrismicNextLink>
-          ))}
+      {prismic.isFilled.image(image) && image.url ? (
+        <div className="mx-auto mt-12 max-w-5xl overflow-hidden rounded-[2rem]">
+          <PrismicNextImage field={image} className="w-full" priority />
         </div>
       ) : null}
 
-      {prismic.isFilled.image(image) && image.url ? (
-        <PrismicNextImage
-          field={image}
-          className="mt-8 w-full rounded-2xl"
-          priority
-        />
-      ) : null}
-
-      <div className="mx-auto mt-8 max-w-2xl text-neutral-200">
+      <div className="mx-auto mt-12 max-w-2xl text-base text-ink/85">
         <ArticleBody
           slices={(article.data.body ?? []) as unknown as ArticleSlice[]}
         />
       </div>
+
+      {author ? (
+        <div className="mx-auto mt-16 max-w-2xl rounded-[2rem] border border-ink/10 bg-paper p-8">
+          <div className="font-mono text-[10px] uppercase tracking-[.22em] text-terracotta">
+            Written by
+          </div>
+          <div className="mt-5 flex items-center gap-4">
+            {prismic.isFilled.image(author.data.avatar) &&
+            author.data.avatar.url ? (
+              <PrismicNextImage
+                field={author.data.avatar}
+                className="h-14 w-14 shrink-0 rounded-full object-cover"
+              />
+            ) : null}
+            <div>
+              <div className="font-display text-xl font-bold text-ink">
+                {author.data.name}
+              </div>
+              {author.data.social_links?.length ? (
+                <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-sm text-moss">
+                  {author.data.social_links.map((link) =>
+                    link.platform_url ? (
+                      <a
+                        key={link.platform_name}
+                        href={link.platform_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="transition hover:text-terracotta"
+                      >
+                        {link.platform_name}
+                      </a>
+                    ) : null,
+                  )}
+                </div>
+              ) : null}
+            </div>
+          </div>
+          {prismic.isFilled.richText(author.data.bio) ? (
+            <p className="mt-5 text-sm leading-6 text-muted-foreground">
+              {prismic.asText(author.data.bio)}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
+      </ReadingProgress>
     </article>
   );
 }
