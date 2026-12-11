@@ -170,6 +170,14 @@ export function SiteFooter() {
             />
           </a>
           <span className="mx-1 hidden h-5 w-px bg-ink/15 sm:block" aria-hidden="true" />
+          <Link
+            href="/"
+            data-cursor="Home"
+            data-cursor-accent={theme.accent}
+            className={TEXT_LINK_CLASS}
+          >
+            Home
+          </Link>
           <a
             href={SITE.archiveUrl}
             target="_blank"
@@ -180,14 +188,6 @@ export function SiteFooter() {
           >
             Archive
           </a>
-          <Link
-            href="/"
-            data-cursor="Home"
-            data-cursor-accent={theme.accent}
-            className={TEXT_LINK_CLASS}
-          >
-            Home
-          </Link>
           <button
             type="button"
             onClick={scrollToTop}
