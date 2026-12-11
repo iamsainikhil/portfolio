@@ -4,7 +4,6 @@ import {
   ArrowUpRight,
   BadgeCheck,
   Download,
-  Earth,
   GraduationCap,
   Heart,
   Layers,
@@ -53,9 +52,6 @@ export default async function ResumePage() {
   const year = new Date().getFullYear();
   const resumeUrl = process.env.NEXT_PUBLIC_RESUME_URL || "";
   const cvHref = resumeUrl || "#resume-download";
-  const location =
-    [aboutCard?.city, aboutCard?.state].filter(Boolean).join(", ") ||
-    "India / everywhere";
   const specialityTags =
     skills?.specialities?.slice(0, 3).map((s) => s.title) ?? [];
 
@@ -453,7 +449,7 @@ export default async function ResumePage() {
           </div>
         </MotionReveal>
 
-        <div className="grid gap-6 lg:grid-cols-3">
+        <div className="grid gap-6 lg:grid-cols-2">
           <MotionReveal>
             <article className="h-full rounded-[1.75rem] bg-paper p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-terracotta/10 text-terracotta">
@@ -490,23 +486,6 @@ export default async function ResumePage() {
             </article>
           </MotionReveal>
 
-          <MotionReveal delay={0.16}>
-            <article className="h-full rounded-[1.75rem] bg-sage/20 p-7 transition hover:-translate-y-1 hover:shadow-lg">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-moss/10 text-moss">
-                <Earth className="size-6" aria-hidden="true" />
-              </div>
-              <div className="mt-8 font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                Perspective
-              </div>
-              <h3 className="mt-3 font-display text-2xl font-bold text-ink">
-                {location} / everywhere
-              </h3>
-              <p className="mt-3 text-sm leading-6 text-muted-foreground">
-                Collaborating across cultures, disciplines, and time zones
-                to make useful things for real people.
-              </p>
-            </article>
-          </MotionReveal>
         </div>
       </section>
 

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUp } from "lucide-react";
+import { LogoMark } from "@/components/logo";
 import { SITE } from "@/lib/site";
 
 export function SiteFooter() {
@@ -7,9 +8,7 @@ export function SiteFooter() {
     <footer className="bg-ink text-paper">
       <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-6 py-8 text-sm sm:flex-row sm:items-center lg:px-10">
         <div className="flex items-center gap-3">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-terracotta font-script text-lg text-paper">
-            s
-          </span>
+          <LogoMark className="h-8 w-8" />
           <span className="text-paper/60">
             © {new Date().getFullYear()} Sai Nikhil
           </span>

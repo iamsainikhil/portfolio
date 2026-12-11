@@ -16,7 +16,6 @@ import {
  */
 
 export const HERO = {
-  eyebrowFallbackLocation: "India / everywhere",
   titleTop: "I build intelligent,",
   titleAccent: "expressive",
   titleScript: "digital systems.",

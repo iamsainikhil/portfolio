@@ -41,9 +41,6 @@ export default async function Home() {
     ]);
 
   const aboutCard = aboutCards[0];
-  const location =
-    [aboutCard?.city, aboutCard?.state].filter(Boolean).join(", ") ||
-    HERO.eyebrowFallbackLocation;
   const specialityTags = skills?.specialities?.slice(0, 3).map((s) => s.title) ?? [];
 
   interface TimelineItem {
@@ -99,7 +96,7 @@ export default async function Home() {
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-sage/20">
                 <span className="h-2 w-2 rounded-full bg-moss" />
               </span>
-              Software engineer &amp; designer · {location} / everywhere
+              Software engineer &amp; designer
             </div>
           </MotionReveal>
 
@@ -235,8 +232,8 @@ export default async function Home() {
           </div>
         ) : (
           <p className="rounded-3xl border border-dashed border-ink/20 bg-paper p-8 text-sm text-muted-foreground">
-            No projects to show yet — once Firebase is configured, projects
-            with `display: true` appear here.
+            No projects to show yet — no projects with `display: true` were
+            returned from Firestore.
           </p>
         )}
       </section>

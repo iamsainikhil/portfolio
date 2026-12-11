@@ -25,8 +25,6 @@ export interface AboutCard {
   company: string;
   education: string;
   university: string;
-  city: string;
-  state: string;
   avatar: string;
 }
 
@@ -123,10 +121,6 @@ export interface Comment {
   gender?: string;
   /** Firestore Timestamp, normalized to an ISO string by the data layer. */
   dateAdded?: string | null;
-  city?: string;
-  country?: string;
-  region?: string;
-  latlong?: string;
 }
 
 export interface ContactMessage {
@@ -135,12 +129,6 @@ export interface ContactMessage {
   email: string;
   message: string;
   dateAdded?: string | null;
-  city?: string;
-  country?: string;
-  region?: string;
-  latlong?: string;
-  ip?: string;
-  zipCode?: string;
 }
 
 export interface Subscriber {

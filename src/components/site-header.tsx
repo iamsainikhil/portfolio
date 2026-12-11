@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
+import { LogoMark } from "@/components/logo";
 import { CONTACT_HREF, NAV_ITEMS } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -46,9 +47,7 @@ export function SiteHeader() {
           style={{ viewTransitionName: "brand" }}
           aria-label="Sai Nikhil — home"
         >
-          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-terracotta font-script text-2xl text-paper">
-            s
-          </span>
+          <LogoMark className="h-11 w-11" />
           <span className="font-display text-lg font-bold tracking-tight text-ink">
             Sai Nikhil<span className="text-terracotta">.</span>
           </span>

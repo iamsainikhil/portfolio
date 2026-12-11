@@ -47,8 +47,8 @@ export default async function ProjectsPage() {
         </div>
       ) : (
         <p className="rounded-3xl border border-dashed border-ink/20 bg-paper p-8 text-sm text-muted-foreground">
-          No projects to show yet. If Firebase is configured, check the
-          `projects` collection has documents with `display: true`.
+          No projects to show yet. Check the `projects` collection has
+          documents with `display: true`.
         </p>
       )}
     </section>

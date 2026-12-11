@@ -6,7 +6,6 @@ import {
   Box,
   CodeXml,
   Mail,
-  MapPin,
   MonitorSmartphone,
   Server,
   Sparkles,
@@ -90,9 +89,6 @@ export default async function AboutPage() {
     getSkills(),
   ]);
   const aboutCard = aboutCards[0];
-  const location =
-    [aboutCard?.city, aboutCard?.state].filter(Boolean).join(", ") ||
-    "India · Remote worldwide";
 
   const gardenCards: GardenCard[] = [
     {
@@ -136,9 +132,9 @@ export default async function AboutPage() {
             <MotionReveal y={16}>
               <div className="mb-8 flex items-center gap-3 text-sm text-moss">
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-sage/20">
-                  <MapPin className="size-3.5" aria-hidden="true" />
+                  <Sparkles className="size-3.5" aria-hidden="true" />
                 </span>
-                About Sai Nikhil · {location} / everywhere
+                About Sai Nikhil
               </div>
             </MotionReveal>
 
@@ -215,18 +211,7 @@ export default async function AboutPage() {
 
       {/* ---------- Facts strip ---------- */}
       <section className="border-b border-ink/10 bg-paper">
-        <div className="mx-auto grid max-w-7xl gap-6 px-6 py-8 sm:grid-cols-3 lg:px-10">
-          <div className="flex items-center gap-4">
-            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-terracotta/15 text-terracotta">
-              <MapPin className="size-5" aria-hidden="true" />
-            </span>
-            <div>
-              <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                Based in
-              </div>
-              <div className="mt-1 font-semibold text-moss">{location}</div>
-            </div>
-          </div>
+        <div className="mx-auto grid max-w-7xl gap-6 px-6 py-8 sm:grid-cols-2 lg:px-10">
           <div className="flex items-center gap-4">
             <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gold/20 text-clay">
               <CodeXml className="size-5" aria-hidden="true" />

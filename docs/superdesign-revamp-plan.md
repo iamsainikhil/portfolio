@@ -316,7 +316,7 @@ here or on Resume (pick one home; don't duplicate).
 - Experience timeline — **blocked on §2 decision**; placeholder = Achievements list.
 - “Tools are seeds.” → `getSkills()` categories/specialities.
 - “Where the roots began.” → education from `AboutCard.education/university`
-  + `About.education`; location `AboutCard.city/state` (“India / everywhere” in draft).
+  + `About.education`.
 - Download CV buttons → Drive link via new env `NEXT_PUBLIC_RESUME_URL`
   (the old Angular resume page embedded a Drive URL; do not hardcode the
   old file ID — user supplies/rotates it via env). If unset, buttons

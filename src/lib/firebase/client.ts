@@ -6,6 +6,8 @@ import { getFirestore, type Firestore } from "firebase/firestore";
  * portfolio used (iamsainikhil.github.io/src/environments/environment.ts),
  * which had no appId/measurementId, so both are optional here.
  * Set the values in .env.local (see .env.example) and in Vercel.
+ * Without them the app runs unconfigured (empty data sections) rather
+ * than crashing — see `isFirebaseConfigured` below.
  */
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
