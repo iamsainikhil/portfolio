@@ -63,7 +63,7 @@ export default async function ResumePage() {
       <section className="relative overflow-hidden border-b border-ink/10">
         <div className="absolute -right-24 -top-20 h-96 w-96 rounded-full bg-gold/20 blur-3xl" aria-hidden="true" />
         <div className="absolute bottom-0 left-20 h-80 w-80 rounded-full bg-sage/20 blur-3xl" aria-hidden="true" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 pb-24 pt-28 lg:grid-cols-[1fr_.8fr] lg:px-10 lg:pb-32 lg:pt-36">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 pb-24 pt-12 lg:grid-cols-[1fr_.8fr] lg:px-10 lg:pb-32 lg:pt-20">
           <div className="relative z-10">
             <MotionReveal y={16}>
               <HeroEyebrow icon={Route}>The path so far</HeroEyebrow>

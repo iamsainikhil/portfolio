@@ -155,7 +155,7 @@ export default async function ProjectPage({
   };
 
   return (
-    <article className="mx-auto max-w-7xl px-6 pb-28 pt-24 lg:px-10 lg:pt-32">
+    <article className="mx-auto max-w-7xl px-6 pb-28 pt-12 lg:px-10 lg:pt-20">
       {/* Single centered column so header, artwork, story, and project
           navigation all share the same left/right edges. */}
       <div className="mx-auto max-w-4xl">

@@ -35,7 +35,7 @@ export default async function Home() {
       {/* ---------- Hero ---------- */}
       <section
         id="home"
-        className="relative mx-auto grid max-w-7xl items-center gap-10 px-6 pb-20 pt-28 lg:grid-cols-[1fr_.9fr] lg:px-10 lg:pb-24 lg:pt-36"
+        className="relative mx-auto grid max-w-7xl items-center gap-10 px-6 pb-20 pt-12 lg:grid-cols-[1fr_.9fr] lg:px-10 lg:pb-24 lg:pt-20"
       >
         <div className="relative z-10">
           <MotionReveal y={16}>

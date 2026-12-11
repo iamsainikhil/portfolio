@@ -106,7 +106,7 @@ export default async function ArticlePage({
   };
 
   return (
-    <article className="relative mx-auto max-w-7xl px-6 pb-28 pt-24 lg:px-10 lg:pt-32">
+    <article className="relative mx-auto max-w-7xl px-6 pb-28 pt-12 lg:px-10 lg:pt-20">
       <ReadingProgress>
       <Link
         href="/blog"

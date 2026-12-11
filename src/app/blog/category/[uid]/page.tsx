@@ -15,7 +15,7 @@ export default async function CategoryPage({
   const articles = await getArticlesByCategoryUID(uid);
 
   return (
-    <section className="mx-auto max-w-7xl px-6 pb-24 pt-28 lg:px-10 lg:pt-32">
+    <section className="mx-auto max-w-7xl px-6 pb-24 pt-12 lg:px-10 lg:pt-20">
       <MotionReveal>
         <HeroEyebrow icon={FolderOpen}>Notes · Category</HeroEyebrow>
         <h1 className="font-display text-5xl font-bold capitalize leading-none tracking-[-.055em] text-ink sm:text-6xl">

@@ -10,7 +10,7 @@ export default async function ProjectsPage() {
   const projects = await getProjects();
 
   return (
-    <section className="mx-auto max-w-7xl px-6 pb-24 pt-28 lg:px-10 lg:pb-28 lg:pt-32">
+    <section className="mx-auto max-w-7xl px-6 pb-24 pt-12 lg:px-10 lg:pb-28 lg:pt-20">
       <MotionReveal>
         <div className="mb-14 flex flex-col justify-between gap-7 md:flex-row md:items-end">
           <div>
