@@ -288,7 +288,10 @@ export default async function AboutPage() {
                   >
                     <Icon className="size-5" aria-hidden="true" />
                   </div>
-                  <h3 className="mt-8 font-display text-2xl font-bold text-ink">
+                  {/* Fixed title block height per breakpoint so every
+                      card's list starts on the same baseline, however
+                      many lines the title wraps to (1-3). */}
+                  <h3 className="mt-8 font-display text-2xl font-bold text-ink md:min-h-[4rem] lg:min-h-[6rem]">
                     {group.title}
                   </h3>
                   <ul className="mt-5 space-y-3">
