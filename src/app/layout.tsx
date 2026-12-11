@@ -3,6 +3,7 @@ import { Fira_Code } from "next/font/google";
 import { MotionConfig } from "motion/react";
 import { PrismicPreview } from "@prismicio/next";
 import { repositoryName } from "@/lib/prismic/client";
+import { SITE } from "@/lib/site";
 import { ConsoleEasterEgg } from "@/components/console-easter-egg";
 import { CustomCursor } from "@/components/custom-cursor";
 import { SiteHeader } from "@/components/site-header";
@@ -25,7 +26,7 @@ const firaCode = Fira_Code({
 export const metadata: Metadata = {
   title: "Sai Nikhil | Senior Software Engineer",
   description:
-    "Sai Nikhil, Senior Software Engineer with 8 years building high-performance, full-stack web applications. Architecture, experimentation, and AI developer tooling at Squarespace and QOMPLX.",
+    SITE.description,
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL || "https://iamsainikhil.com",
   ),
@@ -35,6 +36,7 @@ export const metadata: Metadata = {
   publisher: "Sai Nikhil",
   keywords: [
     "Sai Nikhil",
+    "Senior Software Engineer",
     "full-stack engineering",
     "React",
     "TypeScript",
@@ -62,7 +64,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Sai Nikhil | Senior Software Engineer",
     description:
-      "Sai Nikhil, Senior Software Engineer with 8 years building high-performance, full-stack web applications. Architecture, experimentation, and AI developer tooling at Squarespace and QOMPLX.",
+      SITE.description,
     url: "/",
     siteName: "Sai Nikhil",
     locale: "en_US",
@@ -82,7 +84,7 @@ export const metadata: Metadata = {
     creator: "@iamsainikhil",
     title: "Sai Nikhil | Senior Software Engineer",
     description:
-      "Sai Nikhil, Senior Software Engineer with 8 years building high-performance, full-stack web applications. Architecture, experimentation, and AI developer tooling at Squarespace and QOMPLX.",
+      SITE.description,
     images: ["/og-image.png"],
   },
 };

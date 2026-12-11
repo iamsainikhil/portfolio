@@ -5,6 +5,10 @@ export const SITE_URL = (
 export const SITE = {
   name: "Sai Nikhil",
   fullName: "Sai Nikhil Bheemanathini",
+  /** Default meta description: résumé summary without repeating the
+   * name/title already carried by the page title tags. */
+  description:
+    "8 years building high-performance, full-stack web applications that deliver measurable growth. Architecture leadership, experimentation, and AI developer tooling, from early-stage startup to enterprise scale.",
   email: "hello@iamsainikhil.com",
   archiveUrl: "https://iamsainikhil.github.io/",
   socials: [

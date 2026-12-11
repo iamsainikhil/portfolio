@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { SITE } from "@/lib/site";
 
 /**
  * Web app manifest: installable-site identity in the brand palette,
@@ -9,7 +10,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Sai Nikhil",
     short_name: "Sai Nikhil",
     description:
-      "Sai Nikhil, Senior Software Engineer with 8 years building high-performance, full-stack web applications. Architecture, experimentation, and AI developer tooling at Squarespace and QOMPLX.",
+      SITE.description,
     start_url: "/",
     display: "standalone",
     background_color: "#F5EFE5",
