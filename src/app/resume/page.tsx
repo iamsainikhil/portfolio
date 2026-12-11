@@ -31,8 +31,8 @@ export const metadata: Metadata = {
 
 const STATS = [
   { value: "8+", label: "Years of experience", className: "text-terracotta" },
-  { value: "+12%", label: "Trial-to-subscription lift", className: "text-moss" },
-  { value: "~40%", label: "Faster PR turnaround", className: "text-clay" },
+  { value: "11", label: "Product areas experimented in", className: "text-moss" },
+  { value: "14", label: "Engineers on my AI tooling kit", className: "text-clay" },
   { value: "63", label: "AI commands shipped", className: "text-terracotta" },
 ];
 
