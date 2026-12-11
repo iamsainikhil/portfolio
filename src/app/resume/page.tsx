@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { WindingTimeline } from "@/components/winding-timeline";
 import { getAboutCards } from "@/lib/data/firestore";
+import { getGithubStats } from "@/lib/github";
 import { AWARDS, EXPERIENCE } from "@/lib/content";
 import { StackPanels } from "@/components/stack-panels";
 import { SITE } from "@/lib/site";
@@ -29,15 +30,29 @@ export const metadata: Metadata = {
     "Resume of Sai Nikhil, Senior Software Engineer. Experience at Squarespace and QOMPLX, skills, education, and awards.",
 };
 
-const STATS = [
-  { value: "8+", label: "Years of experience", className: "text-terracotta" },
-  { value: "11", label: "Product areas experimented in", className: "text-moss" },
-  { value: "14", label: "Engineers on my AI tooling kit", className: "text-clay" },
-  { value: "63", label: "AI commands shipped", className: "text-terracotta" },
-];
-
 export default async function ResumePage() {
-  const aboutCards = await getAboutCards();
+  const [aboutCards, github] = await Promise.all([
+    getAboutCards(),
+    getGithubStats(),
+  ]);
+  // Job-agnostic, self-explaining numbers: career span, public
+  // products and stars from GitHub (live, daily-cached), and the
+  // AI tooling output count. Percentages tied to one employer live
+  // inside the Squarespace role bullets, where they have context.
+  const STATS = [
+    { value: "8+", label: "Years of experience", className: "text-terracotta" },
+    {
+      value: github.repos.toLocaleString("en-US"),
+      label: "Products built on GitHub",
+      className: "text-moss",
+    },
+    {
+      value: github.stars.toLocaleString("en-US"),
+      label: "GitHub stars earned",
+      className: "text-clay",
+    },
+    { value: "63", label: "AI commands shipped", className: "text-terracotta" },
+  ];
   const aboutCard = aboutCards[0];
   const resumeUrl = process.env.NEXT_PUBLIC_RESUME_URL || "";
   const cvHref = resumeUrl || "#resume-download";
