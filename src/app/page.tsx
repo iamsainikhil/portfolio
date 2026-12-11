@@ -214,7 +214,7 @@ export default async function Home() {
               <p className="mt-8 max-w-lg text-lg leading-8 text-paper/70">
                 Day to day, that means dashboard architecture at
                 Squarespace, experiments with real product questions, and
-                code my teammates can reason about. The rest of the time,
+                code, my teammates can reason about. The rest of the time,
                 I am automating something.
               </p>
               <p className="mt-5 max-w-lg text-lg leading-8 text-paper/70">

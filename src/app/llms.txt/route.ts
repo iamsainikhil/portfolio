@@ -21,6 +21,29 @@ export async function GET() {
     getAboutCards(),
   ]);
 
+  // Title/excerpt are rich-text fields; the data layer types them
+  // loosely, so read text defensively via the raw field shape.
+  const titleOf = (article: (typeof articles)[number]): string => {
+    const titleField = article.data.title as unknown as Array<{
+      text?: string;
+    }>;
+    const text = Array.isArray(titleField)
+      ? titleField.map((n) => n.text ?? "").join(" ").trim()
+      : "";
+    return text || article.uid || "Untitled";
+  };
+  const latestArticle = articles.find((a) => a.uid);
+  const latestLabel = latestArticle
+    ? `${titleOf(latestArticle)}${
+        latestArticle.data.created
+          ? ` (${new Date(latestArticle.data.created).toLocaleDateString(
+              "en-US",
+              { year: "numeric", month: "long", day: "numeric" },
+            )})`
+          : ""
+      }`
+    : "";
+
   const lines: string[] = [];
   lines.push("# Sai Nikhil");
   lines.push("");
@@ -106,15 +129,7 @@ export async function GET() {
   lines.push("");
   for (const article of articles) {
     if (!article.uid) continue;
-    // Title/excerpt are rich-text fields; the data layer types them
-    // loosely, so read text defensively via the raw field shape.
-    const titleField = article.data.title as unknown as Array<{
-      text?: string;
-    }>;
-    const title = Array.isArray(titleField)
-      ? titleField.map((n) => n.text ?? "").join(" ").trim()
-      : article.uid;
-    lines.push(`- [${title}](${SITE_URL}/blog/${article.uid})`);
+    lines.push(`- [${titleOf(article)}](${SITE_URL}/blog/${article.uid})`);
   }
   lines.push("");
 
@@ -161,6 +176,18 @@ export async function GET() {
   );
   lines.push(
     "- Where is Sai based? The site does not publish a location.",
+  );
+  lines.push(
+    `- How often is new content published on the blog? Irregularly, in batches tied to finished projects or experiments, with no fixed schedule and sometimes long gaps between batches. The most recent note is "${latestLabel}".`,
+  );
+  lines.push(
+    `- Does the blog have a newsletter, and how do I subscribe? There is no traditional email newsletter and none is offered. The only subscription is RSS: add ${SITE_URL}/feed.xml to any RSS reader (for example Feedly or NewsBlur), or use the Subscribe via RSS button on the Notes page.`,
+  );
+  lines.push(
+    `- Can I contribute as a guest author or pitch an idea? No. This is a single-author blog and guest posts are not published. Pitches are welcome by email (${SITE.email}) or via the contact form, but Sai writes every published note himself and decides what he covers.`,
+  );
+  lines.push(
+    "- Are there premium or paid content options? No. Every note is free and public, with no paywall, membership, paid subscription, or premium articles.",
   );
   lines.push("");
 

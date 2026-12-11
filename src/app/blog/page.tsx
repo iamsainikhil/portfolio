@@ -139,7 +139,7 @@ export default async function BlogPage() {
               </div>
               <p className="mt-1 text-sm text-muted-foreground">
                 New notes, occasionally. No noise, no tracking, straight
-                to your reader.
+                to your reader. Free to read, RSS only.
               </p>
             </div>
             <div className="w-full max-w-md shrink-0">
