@@ -37,17 +37,19 @@ export const metadata: Metadata = {
 };
 
 const STACK_ICONS = [MonitorSmartphone, Server, Database, FlaskConical];
-const STACK_CARD_STYLES = [
-  "border border-ink/10 bg-paper shadow-sm",
-  "border border-ink/10 bg-gold/20",
-  "border border-ink/10 bg-sage/20",
-  "border border-ink/10 bg-cream",
+/** Syntax accent per stack panel, light-editor friendly on paper. */
+const STACK_CODE_ACCENTS = [
+  "text-terracotta",
+  "text-clay",
+  "text-moss",
+  "text-[#8a6d2f]",
 ];
-const STACK_ICON_STYLES = [
-  "bg-terracotta/15 text-terracotta",
-  "bg-gold/25 text-clay",
-  "bg-sage/30 text-moss",
-  "bg-moss/10 text-moss",
+/** Short editor-tab filenames (full titles overflow the title bar). */
+const STACK_FILE_NAMES = [
+  "frontend.json",
+  "backend.json",
+  "data-devops.json",
+  "quality-ai.json",
 ];
 
 export default async function AboutPage() {
@@ -272,56 +274,89 @@ export default async function AboutPage() {
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           {STACK_GROUPS.map((group, index) => {
             const Icon = STACK_ICONS[index % STACK_ICONS.length];
+            const accent =
+              STACK_CODE_ACCENTS[index % STACK_CODE_ACCENTS.length];
+            const fileName =
+              STACK_FILE_NAMES[index % STACK_FILE_NAMES.length];
             return (
               <MotionReveal key={group.title} delay={index * 0.08}>
-                <div
-                  className={cn(
-                    "h-full rounded-[1.5rem] p-6 transition duration-300 hover:-translate-y-1 hover:shadow-lg",
-                    STACK_CARD_STYLES[index % STACK_CARD_STYLES.length],
-                  )}
-                >
-                  <div
-                    className={cn(
-                      "flex h-12 w-12 items-center justify-center rounded-full",
-                      STACK_ICON_STYLES[index % STACK_ICON_STYLES.length],
-                    )}
-                  >
-                    <Icon className="size-5" aria-hidden="true" />
+                {/* stack.json editor panel: all four files share the
+                    same title-bar and code-line structure, so content
+                    aligns across cards by construction. */}
+                <div className="flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-ink/10 bg-paper shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+                  <h3 className="sr-only">{group.title}</h3>
+                  <div className="flex items-center gap-2 border-b border-ink/10 bg-cream px-5 py-3">
+                    <span
+                      className="h-2.5 w-2.5 rounded-full bg-terracotta"
+                      aria-hidden="true"
+                    />
+                    <span
+                      className="h-2.5 w-2.5 rounded-full bg-gold"
+                      aria-hidden="true"
+                    />
+                    <span
+                      className="h-2.5 w-2.5 rounded-full bg-sage"
+                      aria-hidden="true"
+                    />
+                    <span className="ml-2 font-mono text-[11px] font-medium whitespace-nowrap tracking-wide text-ink/60">
+                      {fileName}
+                    </span>
+                    <Icon
+                      className="ml-auto size-4 text-ink/45"
+                      aria-hidden="true"
+                    />
                   </div>
-                  {/* Fixed title block height per breakpoint so every
-                      card's list starts on the same baseline, however
-                      many lines the title wraps to (1-3). */}
-                  <h3 className="mt-8 font-display text-2xl font-bold text-ink md:min-h-[4rem] lg:min-h-[6rem]">
-                    {group.title}
-                  </h3>
-                  <ul className="mt-5 space-y-3">
-                    {group.items.map((item) => {
-                      const slug = TECH_LOGO_SLUGS[item];
-                      return (
-                        <li
-                          key={item}
-                          className="group/item flex items-center gap-3 font-mono text-xs text-ink/80 transition duration-300 hover:translate-x-1 hover:text-ink"
-                        >
-                          <span className="flex h-[18px] w-[18px] shrink-0 items-center justify-center transition-transform duration-300 group-hover/item:scale-110">
-                            {slug ? (
-                              // eslint-disable-next-line @next/next/no-img-element
-                              <img
-                                src={simpleIconSrc(slug)}
-                                alt=""
-                                width={18}
-                                height={18}
-                                loading="lazy"
-                                className="h-[18px] w-[18px]"
-                              />
-                            ) : (
-                              <CodeXml className="size-4 text-terracotta" aria-hidden="true" />
-                            )}
-                          </span>
-                          <span className="font-medium">{item}</span>
-                        </li>
-                      );
-                    })}
-                  </ul>
+                  <div className="flex-1 p-5 font-mono text-[12px] leading-7">
+                    <div className="text-ink/35">{"{"}</div>
+                    {/* Reserve two lines on multi-column layouts so a
+                        wrapping key cannot push one panel's items down
+                        relative to its row neighbours. */}
+                    <div className="pl-4 md:min-h-[3.5rem]">
+                      <span className="text-ink/35">{"\""}</span>
+                      <span className={accent}>{group.title}</span>
+                      <span className="text-ink/35">{"\": ["}</span>
+                    </div>
+                    <ul className="pl-8">
+                      {group.items.map((item, itemIndex) => {
+                        const slug = TECH_LOGO_SLUGS[item];
+                        return (
+                          <li
+                            key={item}
+                            className="group/item flex items-center gap-2.5 transition duration-300 hover:translate-x-1"
+                          >
+                            <span className="flex h-4 w-4 shrink-0 items-center justify-center transition-transform duration-300 group-hover/item:scale-110">
+                              {slug ? (
+                                // eslint-disable-next-line @next/next/no-img-element
+                                <img
+                                  src={simpleIconSrc(slug)}
+                                  alt=""
+                                  width={16}
+                                  height={16}
+                                  loading="lazy"
+                                  className="h-4 w-4 object-contain"
+                                />
+                              ) : (
+                                <CodeXml
+                                  className="size-3.5 text-terracotta"
+                                  aria-hidden="true"
+                                />
+                              )}
+                            </span>
+                            <span>
+                              <span className="text-ink/35">{"\""}</span>
+                              <span className="text-ink/85">{item}</span>
+                              <span className="text-ink/35">
+                                {"\""}
+                                {itemIndex < group.items.length - 1 ? "," : ""}
+                              </span>
+                            </span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                    <div className="pl-4 text-ink/35">]</div>
+                    <div className="text-ink/35">{"}"}</div>
+                  </div>
                 </div>
               </MotionReveal>
             );
