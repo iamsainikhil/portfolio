@@ -115,7 +115,7 @@ export default async function Home() {
       </section>
 
       {/* ---------- Currently exploring strip ---------- */}
-      <section className="border-y border-ink/10 bg-paper">
+      <section className="hidden border-y border-ink/10 bg-paper sm:block">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 px-6 py-7 text-center sm:flex-row sm:text-left lg:px-10">
           <p className="font-mono text-[10px] uppercase tracking-[.22em] text-muted-foreground">
             Currently exploring
@@ -302,7 +302,7 @@ export default async function Home() {
       </section>
 
       {/* ---------- Winding path (real milestones) ---------- */}
-      <section id="resume" className="border-y border-ink/10 bg-gold/10">
+      <section id="resume" className="hidden border-y border-ink/10 bg-gold/10 md:block">
           <div className="mx-auto max-w-7xl px-6 py-28 lg:px-10">
             <MotionReveal>
               <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
