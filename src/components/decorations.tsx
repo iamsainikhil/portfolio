@@ -128,8 +128,17 @@ export function HeroVisual({
           <div className="organic-blob-reverse absolute inset-8 border border-paper/60 bg-cream/10" />
         </div>
 
-        <div className="float absolute -left-4 top-8 z-20 flex h-24 w-24 items-center justify-center rounded-full bg-gold px-3 text-center text-xs font-semibold leading-snug text-paper shadow-lg sm:-left-8">
-          {badgeText}
+        {/* Miniature of the hero blob's resting silhouette, so the
+            badge speaks the same shape language as the large blob it
+            overlaps. Static (the morph animation rotates, which would
+            spin the label); only the outer float bobbing remains. */}
+        <div className="float absolute -left-4 top-8 z-20 h-24 w-24 sm:-left-8">
+          <div
+            className="flex h-full w-full items-center justify-center bg-gold px-3 text-center text-xs font-semibold leading-snug text-paper shadow-lg"
+            style={{ borderRadius: "62% 38% 55% 45% / 42% 58% 42% 58%" }}
+          >
+            {badgeText}
+          </div>
         </div>
 
         <div className="float-delay absolute -right-3 bottom-6 z-20 max-w-[170px] rounded-[25px_25px_25px_5px] bg-paper p-4 text-sm leading-5 text-muted-foreground shadow-xl sm:-right-6">

@@ -197,10 +197,17 @@ export default async function ResumePage() {
                   with the judgment to keep systems simple, measurable, and
                   fast.
                 </p>
-                <div className="float hidden h-28 w-28 shrink-0 items-center justify-center rounded-full bg-gold px-3 text-center text-sm font-semibold leading-snug text-paper lg:flex">
-                  always
-                  <br />
-                  learning
+                <div className="float hidden h-28 w-28 shrink-0 lg:block">
+                  <div
+                    className="flex h-full w-full items-center justify-center bg-gold px-3 text-center text-sm font-semibold leading-snug text-paper"
+                    style={{
+                      borderRadius: "62% 38% 55% 45% / 42% 58% 42% 58%",
+                    }}
+                  >
+                    always
+                    <br />
+                    learning
+                  </div>
                 </div>
               </div>
             </div>
