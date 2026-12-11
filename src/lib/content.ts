@@ -73,7 +73,7 @@ export const ABOUT_INTRO =
   "At Squarespace I lead dashboard architecture and experimentation work. Before that, frontend systems at QOMPLX and a two-person startup called Pepulab taught me to ship with limited resources and measure everything.";
 
 export const ABOUT_INTRO_2 =
-  "I combine architecture leadership, RFCs, ADRs, and legacy migrations with experimentation that lifted trial-to-subscription conversions by 12% and scheduling funnel conversions by 8%. Mentoring junior engineers and interviewing candidates are part of how I give that back.";
+  "I combine architecture leadership, RFCs, ADRs, and legacy migrations with experimentation that moves conversion. Mentoring junior engineers and interviewing candidates are part of how I give that back.";
 
 export const ABOUT_INTRO_3 =
   "The best work, to me, is technically thoughtful and measurably useful, architecture that holds up, experiments that answer real questions, and products people trust every day.";

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import * as prismic from "@prismicio/client";
-import { ArrowDown, ArrowUpRight, NotebookPen } from "lucide-react";
+import { ArrowDown, NotebookPen } from "lucide-react";
 import { getArticles } from "@/lib/prismic/queries";
 import { BlogSearch, type BlogListItem } from "@/components/blog-search";
 import { RssSubscribe } from "@/components/rss-subscribe";
@@ -126,61 +126,26 @@ export default async function BlogPage() {
       {/* ---------- Search / featured / archive (client filtering) ---------- */}
       <BlogSearch items={items} />
 
-      {/* ---------- Newsletter ---------- */}
-      <section className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
+      {/* ---------- RSS (slim strip) ---------- */}
+      <section className="mx-auto max-w-7xl px-6 pb-10 pt-2 lg:px-10">
         <MotionReveal>
-          <div className="relative overflow-hidden rounded-[2rem] bg-paper p-8 sm:p-12">
-            <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-gold/20 blur-3xl" aria-hidden="true" />
-            <div className="relative z-10 grid items-center gap-10 md:grid-cols-[1fr_auto]">
-              <div>
-                <div className="mb-4 font-mono text-xs uppercase tracking-[.18em] text-terracotta">
-                  Stay curious
-                </div>
-                <h2 className="font-display text-4xl font-bold tracking-[-.05em] text-ink sm:text-5xl">
-                  New notes, occasionally.
-                </h2>
-                <p className="mt-4 max-w-xl text-sm leading-6 text-muted-foreground">
-                  No noise, no growth hacks, follow along in your
-                  favorite feed reader. New notes land there
-                  automatically; no email, no tracking.
-                </p>
+          <div className="flex flex-col items-start justify-between gap-4 rounded-[1.5rem] border border-ink/10 bg-paper px-6 py-5 sm:flex-row sm:items-center">
+            <div>
+              <div className="font-mono text-[11px] uppercase tracking-[.18em] text-terracotta">
+                Stay curious
               </div>
+              <p className="mt-1 text-sm text-muted-foreground">
+                New notes, occasionally. No noise, no tracking, straight
+                to your reader.
+              </p>
+            </div>
+            <div className="w-full max-w-md shrink-0">
               <RssSubscribe feedUrl={`${SITE_URL}/feed.xml`} />
             </div>
           </div>
         </MotionReveal>
       </section>
 
-      {/* ---------- About CTA ---------- */}
-      <section className="relative overflow-hidden bg-terracotta text-paper">
-        <div className="absolute -right-20 -top-32 h-96 w-96 rounded-full border border-paper/20" aria-hidden="true" />
-        <div className="mx-auto max-w-7xl px-6 py-28 lg:px-10">
-          <MotionReveal>
-            <div className="relative z-10 max-w-3xl">
-              <div className="mb-5 font-mono text-xs uppercase tracking-[.18em] text-paper/70">
-                Next stop
-              </div>
-              <h2 className="font-display text-6xl font-bold leading-[.9] tracking-[-.065em] sm:text-8xl">
-                Want to know
-                <br />
-                <span className="font-script font-normal tracking-normal text-sand">
-                  the person
-                </span>{" "}
-                behind
-                <br />
-                the notes?
-              </h2>
-              <Link
-                href="/about"
-                className="mt-10 inline-flex items-center gap-4 border-b-2 border-gold pb-3 text-lg text-paper transition hover:text-sand"
-              >
-                More about me
-                <ArrowUpRight className="size-5" />
-              </Link>
-            </div>
-          </MotionReveal>
-        </div>
-      </section>
     </>
   );
 }

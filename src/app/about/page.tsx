@@ -6,7 +6,6 @@ import {
   CodeXml,
   Sparkles,
 } from "lucide-react";
-import { getAboutCards } from "@/lib/data/firestore";
 import {
   ABOUT_INTRO,
   ABOUT_INTRO_2,
@@ -27,9 +26,7 @@ export const metadata: Metadata = {
     "About Sai Nikhil, Senior Software Engineer at Squarespace. Architecture leadership, experimentation, and AI developer tooling.",
 };
 
-export default async function AboutPage() {
-  const aboutCards = await getAboutCards();
-  const aboutCard = aboutCards[0];
+export default function AboutPage() {
 
   return (
     <>
@@ -144,7 +141,7 @@ export default async function AboutPage() {
 
       {/* ---------- The short version ---------- */}
       <section className="mx-auto max-w-7xl px-6 py-28 lg:px-10">
-        <div className="grid gap-16 lg:grid-cols-[.8fr_1.2fr]">
+        <div className="max-w-3xl">
           <MotionReveal>
             <div>
               <div className="mb-5 font-mono text-xs uppercase tracking-[.18em] text-terracotta">
@@ -157,31 +154,14 @@ export default async function AboutPage() {
                 </span>{" "}
                 software.
               </h2>
-              {aboutCard ? (
-                <div className="mt-10 rounded-[1.5rem] border border-ink/10 bg-paper p-6">
-                  <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                    {aboutCard.jobTitle}
-                  </div>
-                  <div className="mt-2 font-display text-xl font-bold text-ink">
-                    {aboutCard.company}
-                  </div>
-                  <p className="mt-2 text-sm text-muted-foreground">
-                    {aboutCard.education}
-                    <br />
-                    {aboutCard.university}
-                  </p>
-                </div>
-              ) : null}
             </div>
           </MotionReveal>
 
-          <MotionReveal delay={0.12}>
-            <div className="max-w-2xl text-lg leading-8 text-muted-foreground">
+            <div className="mt-8 max-w-2xl text-lg leading-8 text-muted-foreground">
               <p>{ABOUT_INTRO}</p>
               <p className="mt-6">{ABOUT_INTRO_2}</p>
               <p className="mt-6">{ABOUT_INTRO_3}</p>
             </div>
-          </MotionReveal>
         </div>
       </section>
 
@@ -228,66 +208,6 @@ export default async function AboutPage() {
       {/* ---------- Off the clock: tinkering marquee ---------- */}
       <TinkerStrip />
 
-      {/* ---------- CTA ---------- */}
-      <section className="relative overflow-hidden bg-terracotta text-paper">
-        <div className="absolute -right-24 -top-32 h-96 w-96 rounded-full border border-paper/20" aria-hidden="true" />
-        <div className="absolute -bottom-44 left-24 h-96 w-96 rounded-full border border-paper/10" aria-hidden="true" />
-        <div className="relative mx-auto max-w-7xl px-6 py-32 lg:px-10">
-          <MotionReveal>
-            <div className="max-w-4xl">
-              <div className="mb-6 font-mono text-xs uppercase tracking-[.18em] text-paper/70">
-                Keep exploring
-              </div>
-              <h2 className="font-display text-6xl font-bold leading-[.9] tracking-[-.065em] sm:text-8xl">
-                Curious about
-                <br />
-                the{" "}
-                <span className="font-script font-normal tracking-normal text-sand">
-                  details?
-                </span>
-              </h2>
-              <p className="mt-8 max-w-xl text-lg leading-8 text-paper/75">
-                Explore the work, read the notes, or follow the winding
-                path of my experience.
-              </p>
-              <div className="mt-10 flex flex-wrap gap-4">
-                <Link
-                  href="/projects"
-                  className={buttonVariants({
-                    className:
-                      "min-h-12 gap-3 rounded-full bg-paper px-6 text-sm font-semibold text-terracotta hover:bg-gold hover:text-paper",
-                  })}
-                >
-                  Projects
-                  <ArrowUpRight className="size-4" />
-                </Link>
-                <Link
-                  href="/blog"
-                  className={buttonVariants({
-                    variant: "outline",
-                    className:
-                      "min-h-12 gap-3 rounded-full border-paper/50 bg-transparent px-6 text-sm text-paper hover:border-paper hover:bg-paper/10 hover:text-paper",
-                  })}
-                >
-                  Read my notes
-                  <ArrowUpRight className="size-4" />
-                </Link>
-                <Link
-                  href="/#contact"
-                  className={buttonVariants({
-                    variant: "outline",
-                    className:
-                      "min-h-12 gap-3 rounded-full border-paper/60 bg-transparent px-6 text-sm text-paper hover:border-paper hover:bg-paper hover:text-terracotta",
-                  })}
-                >
-                  Get in touch
-                  <ArrowUpRight className="size-4" />
-                </Link>
-              </div>
-            </div>
-          </MotionReveal>
-        </div>
-      </section>
     </>
   );
 }

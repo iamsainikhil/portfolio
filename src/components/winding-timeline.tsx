@@ -233,45 +233,41 @@ export function WindingTimeline({ items, variant }: WindingTimelineProps) {
                   </div>
                 )}
 
+                {/* Resume carries the full text (summary + tags); the
+                    Home variant is a compact teaser with just the
+                    winding path, period, role and company above. */}
                 {variant === "resume" ? (
-                  <p
-                    className={cn(
-                      "mt-5 max-w-3xl leading-7",
-                      highlight ? "text-paper/70" : "text-muted-foreground",
-                    )}
-                  >
-                    {entry.summary}
-                  </p>
-                ) : null}
-
-                {variant === "home" ? (
-                  entry.story ? (
-                    <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
-                      {entry.story}
+                  <>
+                    <p
+                      className={cn(
+                        "mt-5 max-w-3xl leading-7",
+                        highlight ? "text-paper/70" : "text-muted-foreground",
+                      )}
+                    >
+                      {entry.summary}
                     </p>
-                  ) : null
-                ) : (
-                  <div
-                    className={cn(
-                      "mt-6 flex flex-wrap gap-2 text-xs",
-                      highlight ? "text-paper/75" : "text-moss",
-                    )}
-                  >
-                    {entry.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className={cn(
-                          "rounded-full px-3 py-1.5",
-                          highlight
-                            ? "border border-paper/20"
-                            : "border border-moss/20",
-                        )}
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                )}
+                    <div
+                      className={cn(
+                        "mt-6 flex flex-wrap gap-2 text-xs",
+                        highlight ? "text-paper/75" : "text-moss",
+                      )}
+                    >
+                      {entry.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className={cn(
+                            "rounded-full px-3 py-1.5",
+                            highlight
+                              ? "border border-paper/20"
+                              : "border border-moss/20",
+                          )}
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </>
+                ) : null}
               </motion.div>
             </motion.article>
           );
