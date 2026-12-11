@@ -15,7 +15,6 @@ import {
   ABOUT_INTRO,
   ABOUT_INTRO_2,
   ABOUT_INTRO_3,
-  ABOUT_VALUES,
   CAPABILITIES,
   STACK_GROUPS,
   TECH_LOGO_SLUGS,
@@ -26,7 +25,6 @@ import { HeroWebGL } from "@/components/hero-webgl";
 import { HeroEyebrow, HeroVisual, Squiggle } from "@/components/decorations";
 import { MotionReveal } from "@/components/motion-reveal";
 import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
 export const revalidate = 60;
 
@@ -373,52 +371,7 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* ---------- More than output (values) ---------- */}
-      <section className="border-y border-ink/10 bg-gold/10">
-        <div className="mx-auto max-w-7xl px-6 py-28 lg:px-10">
-          <MotionReveal>
-            <div className="mb-14">
-              <div className="mb-5 font-mono text-xs uppercase tracking-[.18em] text-terracotta">
-                What I bring
-              </div>
-              <h2 className="font-display text-5xl font-bold leading-none tracking-[-.055em] text-ink sm:text-6xl">
-                More than{" "}
-                <span className="font-script font-normal tracking-normal text-moss">
-                  output.
-                </span>
-              </h2>
-            </div>
-          </MotionReveal>
-
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {ABOUT_VALUES.map((value, index) => {
-              const Icon = value.icon;
-              return (
-                <MotionReveal key={value.title} delay={index * 0.08}>
-                  <div className="h-full rounded-[1.5rem] bg-paper p-7 transition hover:-translate-y-1 hover:shadow-lg">
-                    <Icon
-                      className={cn(
-                        "size-8",
-                        index === 0 && "text-terracotta",
-                        index === 1 && "text-clay",
-                        index === 2 && "text-moss",
-                        index === 3 && "text-moss",
-                      )}
-                      aria-hidden="true"
-                    />
-                    <h3 className="mt-10 font-display text-2xl font-bold text-ink">
-                      {value.title}
-                    </h3>
-                    <p className="mt-4 text-sm leading-6 text-muted-foreground">{value.copy}</p>
-                  </div>
-                </MotionReveal>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ---------- Off the clock: tinkering marquee (after More than output) ---------- */}
+      {/* ---------- Off the clock: tinkering marquee (after the working stack) ---------- */}
       <TinkerStrip />
 
       {/* ---------- CTA ---------- */}

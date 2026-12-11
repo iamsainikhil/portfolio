@@ -1,7 +1,5 @@
 import {
   Bot,
-  Compass,
-  FlaskConical,
   Gauge,
   HeartHandshake,
   Leaf,
@@ -67,30 +65,6 @@ export const HOME_VALUES: ValueCard[] = [
   {
     title: "Care",
     copy: "Performance budgets, accessibility, tests, and documentation. The unglamorous details that keep systems trustworthy.",
-    icon: Leaf,
-  },
-];
-
-/** About “More than output.” cards (Superdesign about). */
-export const ABOUT_VALUES: ValueCard[] = [
-  {
-    title: "Direction",
-    copy: "RFCs, ADRs, and clear migration plans that help teams move through ambiguous product and technical problems.",
-    icon: Compass,
-  },
-  {
-    title: "Empathy",
-    copy: "I listen closely, communicate openly, and build software with the people who run it every day.",
-    icon: HeartHandshake,
-  },
-  {
-    title: "Experimentation",
-    copy: "I prototype early and measure honestly, experiments across 11 product areas turned guesses into decisions.",
-    icon: FlaskConical,
-  },
-  {
-    title: "Care",
-    copy: "I sweat the details that make software fast, resilient, and worth returning to, Core Web Vitals to code review.",
     icon: Leaf,
   },
 ];
