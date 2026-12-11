@@ -12,7 +12,8 @@ import {
 } from "lucide-react";
 import { WindingTimeline } from "@/components/winding-timeline";
 import { getAboutCards } from "@/lib/data/firestore";
-import { AWARDS, EXPERIENCE, SKILL_GROUPS, TECH_LOGO_SLUGS, simpleIconSrc } from "@/lib/content";
+import { AWARDS, EXPERIENCE } from "@/lib/content";
+import { StackPanels } from "@/components/stack-panels";
 import { SITE } from "@/lib/site";
 import { HeroEyebrow, HeroVisual, Squiggle } from "@/components/decorations";
 import { HeroWebGL } from "@/components/hero-webgl";
@@ -174,68 +175,38 @@ export default async function ResumePage() {
 
       {/* ---------- Tools are seeds (skills taxonomy) ---------- */}
       <section id="skills" className="border-y border-ink/10 bg-moss text-paper">
-        <div className="mx-auto grid max-w-7xl gap-16 px-6 py-28 lg:grid-cols-[.8fr_1.2fr] lg:px-10">
+        <div className="mx-auto max-w-7xl px-6 py-28 lg:px-10">
           <MotionReveal>
-            <div>
-              <div className="mb-6 font-mono text-xs uppercase tracking-[.18em] text-sand">
-                Skills &amp; tools
+            <div className="mb-14 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+              <div>
+                <div className="mb-6 font-mono text-xs uppercase tracking-[.18em] text-sand">
+                  Skills &amp; tools
+                </div>
+                <h2 className="font-display text-5xl font-bold leading-none tracking-[-.06em] sm:text-6xl">
+                  Tools are
+                  <br />
+                  <span className="font-script font-normal tracking-normal text-sand">
+                    seeds.
+                  </span>
+                </h2>
               </div>
-              <h2 className="font-display text-5xl font-bold leading-none tracking-[-.06em] sm:text-6xl">
-                Tools are
-                <br />
-                <span className="font-script font-normal tracking-normal text-sand">
-                  seeds.
-                </span>
-              </h2>
-              <p className="mt-8 max-w-lg text-lg leading-8 text-paper/70">
-                I choose tools based on the problem, engineering rigor
-                across architecture, experimentation, and observability,
-                with the judgment to keep systems simple, measurable, and
-                fast.
-              </p>
-              <div className="float mt-10 flex h-32 w-32 items-center justify-center rounded-[45%_55%_60%_40%] bg-gold text-center text-sm font-semibold text-paper">
-                always
-                <br />
-                learning
+              <div className="flex items-center gap-8">
+                <p className="max-w-md text-lg leading-8 text-paper/70">
+                  I choose tools based on the problem, engineering rigor
+                  across architecture, experimentation, and observability,
+                  with the judgment to keep systems simple, measurable, and
+                  fast.
+                </p>
+                <div className="float hidden h-28 w-28 shrink-0 items-center justify-center rounded-[45%_55%_60%_40%] bg-gold text-center text-sm font-semibold text-paper lg:flex">
+                  always
+                  <br />
+                  learning
+                </div>
               </div>
             </div>
           </MotionReveal>
 
-          <MotionReveal delay={0.12}>
-            <div className="space-y-7">
-              {SKILL_GROUPS.map((group) => (
-                <div key={group.label}>
-                  <div className="mb-3 font-mono text-[11px] uppercase tracking-[.18em] text-sand">
-                    {group.label}
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {group.items.map((item) => {
-                      const slug = TECH_LOGO_SLUGS[item];
-                      return (
-                        <span
-                          key={item}
-                          className="inline-flex items-center gap-1.5 rounded-full border border-paper/20 bg-paper/5 px-3 py-1.5 text-xs text-paper/80"
-                        >
-                          {slug ? (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img
-                              src={simpleIconSrc(slug)}
-                              alt=""
-                              width={14}
-                              height={14}
-                              loading="lazy"
-                              className="h-3.5 w-3.5"
-                            />
-                          ) : null}
-                          {item}
-                        </span>
-                      );
-                    })}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </MotionReveal>
+          <StackPanels />
         </div>
       </section>
 

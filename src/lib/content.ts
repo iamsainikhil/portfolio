@@ -109,50 +109,11 @@ export const CAPABILITIES: Capability[] = [
 ];
 
 /** Full skills taxonomy from the resume (used on the resume page). */
-interface SkillGroup {
-  label: string;
-  items: string[];
-}
-
-export const SKILL_GROUPS: SkillGroup[] = [
-  {
-    label: "Programming Languages",
-    items: ["JavaScript", "TypeScript", "Python", "SQL"],
-  },
-  {
-    label: "Front-End Frameworks & Libraries",
-    items: ["React", "Next.js", "Vue.js", "Redux", "Angular", "Webpack", "HTML", "CSS", "SCSS"],
-  },
-  {
-    label: "Back-End & Architecture",
-    items: ["Node.js", "PHP", "Laravel", "GraphQL", "REST APIs", "Microservices"],
-  },
-  {
-    label: "Databases & Data Management",
-    items: ["PostgreSQL", "MySQL", "MongoDB", "Firebase"],
-  },
-  {
-    label: "DevOps, Cloud & Infrastructure",
-    items: ["AWS", "Google Cloud Platform", "Docker", "Terraform", "CI/CD", "Jenkins", "GitHub", "Vercel"],
-  },
-  {
-    label: "Observability & Experimentation",
-    items: ["Datadog", "New Relic", "Sentry", "Statsig", "Amplitude", "Google Analytics", "A/B Testing"],
-  },
-  {
-    label: "Testing & Performance",
-    items: ["Cypress", "Jest", "React Testing Library", "Playwright", "Lighthouse", "Core Web Vitals"],
-  },
-  {
-    label: "AI & Developer Tooling",
-    items: ["Agentic coding workflows", "Multi-agent orchestration", "Developer tooling"],
-  },
-];
-
 /**
- * Stack panels for the About page, rendered as nested stack.json
- * objects. Subsections mirror the resume skill groups (SKILL_GROUPS)
- * so every resume skill appears exactly once, nested by kind.
+ * The working stack as nested stack.json objects, rendered by
+ * StackPanels in the Resume skills section. Subsections mirror the
+ * resume skill taxonomy so every resume skill appears exactly once,
+ * nested by kind.
  */
 interface StackGroupSection {
   label: string;

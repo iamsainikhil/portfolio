@@ -4,10 +4,6 @@ import {
   ArrowDownRight,
   ArrowUpRight,
   CodeXml,
-  Database,
-  FlaskConical,
-  MonitorSmartphone,
-  Server,
   Sparkles,
 } from "lucide-react";
 import { getAboutCards } from "@/lib/data/firestore";
@@ -16,9 +12,6 @@ import {
   ABOUT_INTRO_2,
   ABOUT_INTRO_3,
   CAPABILITIES,
-  STACK_GROUPS,
-  TECH_LOGO_SLUGS,
-  simpleIconSrc,
 } from "@/lib/content";
 import { TinkerStrip } from "@/components/tinker-strip";
 import { HeroWebGL } from "@/components/hero-webgl";
@@ -33,22 +26,6 @@ export const metadata: Metadata = {
   description:
     "About Sai Nikhil, Senior Software Engineer at Squarespace. Architecture leadership, experimentation, and AI developer tooling.",
 };
-
-const STACK_ICONS = [MonitorSmartphone, Server, Database, FlaskConical];
-/** Syntax accent per stack panel, light-editor friendly on paper. */
-const STACK_CODE_ACCENTS = [
-  "text-terracotta",
-  "text-clay",
-  "text-moss",
-  "text-[#8a6d2f]",
-];
-/** Short editor-tab filenames (full titles overflow the title bar). */
-const STACK_FILE_NAMES = [
-  "frontend.json",
-  "backend.json",
-  "data-devops.json",
-  "quality-ai.json",
-];
 
 export default async function AboutPage() {
   const aboutCards = await getAboutCards();
@@ -248,130 +225,7 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* ---------- Working stack ---------- */}
-      <section className="mx-auto max-w-7xl px-6 py-28 lg:px-10">
-        <MotionReveal>
-          <div className="mb-14 flex items-end justify-between gap-6">
-            <div>
-              <div className="mb-5 font-mono text-xs uppercase tracking-[.18em] text-terracotta">
-                Tools of the trade
-              </div>
-              <h2 className="font-display text-5xl font-bold leading-none tracking-[-.055em] text-ink sm:text-6xl">
-                My working{" "}
-                <span className="font-script font-normal tracking-normal text-moss">
-                  stack.
-                </span>
-              </h2>
-            </div>
-          </div>
-        </MotionReveal>
-
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {STACK_GROUPS.map((group, index) => {
-            const Icon = STACK_ICONS[index % STACK_ICONS.length];
-            const accent =
-              STACK_CODE_ACCENTS[index % STACK_CODE_ACCENTS.length];
-            const fileName =
-              STACK_FILE_NAMES[index % STACK_FILE_NAMES.length];
-            return (
-              <MotionReveal key={group.title} delay={index * 0.08}>
-                {/* stack.json editor panel: all four files share the
-                    same title-bar and code-line structure, so content
-                    aligns across cards by construction. */}
-                <div className="flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-ink/10 bg-paper shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
-                  <h3 className="sr-only">{group.title}</h3>
-                  <div className="flex items-center gap-2 border-b border-ink/10 bg-cream px-5 py-3">
-                    <span
-                      className="h-2.5 w-2.5 rounded-full bg-terracotta"
-                      aria-hidden="true"
-                    />
-                    <span
-                      className="h-2.5 w-2.5 rounded-full bg-gold"
-                      aria-hidden="true"
-                    />
-                    <span
-                      className="h-2.5 w-2.5 rounded-full bg-sage"
-                      aria-hidden="true"
-                    />
-                    <span className="ml-2 font-mono text-[11px] font-medium whitespace-nowrap tracking-wide text-ink/60">
-                      {fileName}
-                    </span>
-                    <Icon
-                      className="ml-auto size-4 text-ink/45"
-                      aria-hidden="true"
-                    />
-                  </div>
-                  <div className="flex-1 p-5 font-mono text-[10.5px] leading-6">
-                    <div className="text-ink/35">{"{"}</div>
-                    <div className="pl-4">
-                      <span className="text-ink/35">{"\""}</span>
-                      <span className={accent}>{group.title}</span>
-                      <span className="text-ink/35">{"\": {"}</span>
-                    </div>
-                    {group.sections.map((section, sectionIndex) => (
-                      <div key={section.label}>
-                        <div className="pl-8">
-                          <span className="text-ink/35">{"\""}</span>
-                          <span className="text-ink/70">{section.label}</span>
-                          <span className="text-ink/35">{"\": ["}</span>
-                        </div>
-                        <ul className="pl-10">
-                          {section.items.map((item, itemIndex) => {
-                            const slug = TECH_LOGO_SLUGS[item];
-                            return (
-                              <li
-                                key={item}
-                                className="group/item flex items-center gap-2.5 transition duration-300 hover:translate-x-1"
-                              >
-                                <span className="flex h-4 w-4 shrink-0 items-center justify-center transition-transform duration-300 group-hover/item:scale-110">
-                                  {slug ? (
-                                    // eslint-disable-next-line @next/next/no-img-element
-                                    <img
-                                      src={simpleIconSrc(slug)}
-                                      alt=""
-                                      width={16}
-                                      height={16}
-                                      loading="lazy"
-                                      className="h-4 w-4 object-contain"
-                                    />
-                                  ) : (
-                                    <CodeXml
-                                      className="size-3.5 text-terracotta"
-                                      aria-hidden="true"
-                                    />
-                                  )}
-                                </span>
-                                <span>
-                                  <span className="text-ink/35">{"\""}</span>
-                                  <span className="text-ink/85">{item}</span>
-                                  <span className="text-ink/35">
-                                    {"\""}
-                                    {itemIndex < section.items.length - 1
-                                      ? ","
-                                      : ""}
-                                  </span>
-                                </span>
-                              </li>
-                            );
-                          })}
-                        </ul>
-                        <div className="pl-8 text-ink/35">
-                          ]
-                          {sectionIndex < group.sections.length - 1 ? "," : ""}
-                        </div>
-                      </div>
-                    ))}
-                    <div className="pl-4 text-ink/35">{"}"}</div>
-                    <div className="text-ink/35">{"}"}</div>
-                  </div>
-                </div>
-              </MotionReveal>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* ---------- Off the clock: tinkering marquee (after the working stack) ---------- */}
+      {/* ---------- Off the clock: tinkering marquee ---------- */}
       <TinkerStrip />
 
       {/* ---------- CTA ---------- */}
