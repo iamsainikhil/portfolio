@@ -78,12 +78,14 @@ function themeForElement(element: Element): CursorTheme {
 }
 
 /**
- * Custom dynamic pointer cursor:
- * - a dot that tracks the pointer instantly,
- * - a ring that trails it on a spring,
+ * Custom dynamic pointer cursor (no persistent dot: the trailing
+ * ring alone marks the pointer, and it fades when idle):
+ * - a ring that trails the pointer on a tight spring,
  * - the ring expands (interactive), shows a label pill on elements
- *   with `data-cursor="View"`/`"Read"` etc., and compresses on press.
- * - colours adapt to the surface under the pointer (see themeForElement).
+ *   with `data-cursor="View"`/`"Read"` etc., compresses on press,
+ *   and emits a ripple ring on click,
+ * - colours adapt to the surface under the pointer (see themeForElement),
+ *   and to per-element `data-cursor-accent` colours when present.
  *
  * Active only on fine-pointer devices without reduced-motion;
  * everywhere else (touch, reduced motion) it renders nothing and the
@@ -102,12 +104,21 @@ export function CustomCursor() {
   const [accent, setAccent] = useState<{ hex: string; darkText: boolean } | null>(
     null,
   );
+  const [idle, setIdle] = useState(false);
+  const [ripples, setRipples] = useState<
+    Array<{ id: number; x: number; y: number; color: string }>
+  >([]);
   const lastThemeElementRef = useRef<Element | null>(null);
+  const idleTimerRef = useRef<number | null>(null);
+  const accentRef = useRef(accent);
+  const themeRef = useRef(theme);
+  accentRef.current = accent;
+  themeRef.current = theme;
 
   const x = useMotionValue(-100);
   const y = useMotionValue(-100);
-  const ringX = useSpring(x, { stiffness: 260, damping: 24, mass: 0.6 });
-  const ringY = useSpring(y, { stiffness: 260, damping: 24, mass: 0.6 });
+  const ringX = useSpring(x, { stiffness: 400, damping: 28, mass: 0.6 });
+  const ringY = useSpring(y, { stiffness: 400, damping: 28, mass: 0.6 });
 
   useEffect(() => {
     const finePointer = window.matchMedia("(pointer: fine)").matches;
@@ -123,6 +134,9 @@ export function CustomCursor() {
       x.set(event.clientX);
       y.set(event.clientY);
       setVisible(true);
+      setIdle(false);
+      if (idleTimerRef.current) window.clearTimeout(idleTimerRef.current);
+      idleTimerRef.current = window.setTimeout(() => setIdle(true), 2500);
 
       const target = event.target as Element | null;
       if (target && target !== lastThemeElementRef.current) {
@@ -160,7 +174,19 @@ export function CustomCursor() {
       setVariant(interactive ? "interactive" : "default");
     };
 
-    const onPointerDown = () => setVariant((v) => (v === "label" ? v : "pressed"));
+    const onPointerDown = (event: PointerEvent) => {
+      setVariant((v) => (v === "label" ? v : "pressed"));
+      const color =
+        accentRef.current?.hex ??
+        (themeRef.current === "paper" ? "#EFD9A7" : "#C96F52");
+      const id = Date.now() + Math.random();
+      const { clientX, clientY } = event;
+      setRipples((prev) => [...prev, { id, x: clientX, y: clientY, color }]);
+      window.setTimeout(
+        () => setRipples((prev) => prev.filter((r) => r.id !== id)),
+        650,
+      );
+    };
     const onPointerUp = () => setVariant("default");
     const onPointerLeave = () => setVisible(false);
     const onVisibility = () => {
@@ -175,6 +201,7 @@ export function CustomCursor() {
     document.addEventListener("visibilitychange", onVisibility);
 
     return () => {
+      if (idleTimerRef.current) window.clearTimeout(idleTimerRef.current);
       document.documentElement.classList.remove("custom-cursor-active");
       window.removeEventListener("pointermove", onPointerMove);
       document.removeEventListener("pointerover", onPointerOver);
@@ -196,7 +223,9 @@ export function CustomCursor() {
         aria-hidden="true"
         className="pointer-events-none fixed left-0 top-0 z-[70]"
         style={{ x: ringX, y: ringY }}
-        animate={{ opacity: visible ? 1 : 0 }}
+        animate={{
+          opacity: visible ? (idle && variant !== "label" ? 0.3 : 1) : 0,
+        }}
         transition={{ duration: 0.2 }}
       >
         <motion.div
@@ -204,7 +233,12 @@ export function CustomCursor() {
           animate={{
             width: variant === "label" ? "auto" : variant === "interactive" ? 56 : 36,
             height: variant === "label" ? 36 : variant === "interactive" ? 56 : 36,
-            scale: variant === "pressed" ? 0.85 : 1,
+            scale:
+              variant === "pressed"
+                ? 0.85
+                : idle && variant !== "label"
+                  ? 0.8
+                  : 1,
             backgroundColor:
               variant === "label"
                 ? (accent?.hex ??
@@ -242,23 +276,25 @@ export function CustomCursor() {
         </motion.div>
       </motion.div>
 
-      {/* Instant dot (hidden while the label pill is showing) */}
-      <motion.div
-        aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[71]"
-        style={{ x, y }}
-      >
-        <motion.div
-          className="-translate-x-1/2 -translate-y-1/2 rounded-full"
-          animate={{
-            width: variant === "label" ? 0 : 12,
-            height: variant === "label" ? 0 : 12,
-            opacity: visible ? 1 : 0,
-            backgroundColor: accent?.hex ?? (onDark ? "#FBF8F1" : "#C96F52"),
+      {/* Click ripples: a brief expanding ring at each pointerdown.
+          There is deliberately no persistent dot: the trailing ring
+          alone marks the pointer, fading when idle. */}
+      {ripples.map((ripple) => (
+        <motion.span
+          key={ripple.id}
+          aria-hidden="true"
+          className="pointer-events-none fixed left-0 top-0 z-[69] h-10 w-10 rounded-full border-2"
+          style={{
+            left: ripple.x,
+            top: ripple.y,
+            borderColor: ripple.color,
+            translate: "-50% -50%",
           }}
-          transition={{ duration: 0.15 }}
+          initial={{ scale: 0.3, opacity: 0.8 }}
+          animate={{ scale: 2.6, opacity: 0 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
         />
-      </motion.div>
+      ))}
     </>
   );
 }

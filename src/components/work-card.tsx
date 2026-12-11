@@ -57,6 +57,15 @@ export function WorkCard({
       data-cursor-accent={accent.cursor}
       className="project-card group relative flex h-full flex-col overflow-hidden rounded-[2rem] border border-ink/10 bg-paper p-7 text-ink shadow-sm transition duration-500 hover:-translate-y-1 hover:shadow-xl lg:p-9"
     >
+      {/* Stretched overlay link: the whole card (including the
+          description text) opens the project. The title link below
+          remains the accessible name for this destination. */}
+      <Link
+        href={href}
+        aria-hidden="true"
+        tabIndex={-1}
+        className="absolute inset-0"
+      />
       <Link
         href={href}
         className="relative z-10 mb-8 mt-2 block"
@@ -94,7 +103,9 @@ export function WorkCard({
           </Link>
         </h3>
         <p className="mt-3 line-clamp-3 min-h-[4.5rem] max-w-lg text-sm leading-6 text-muted-foreground">
-          {project.shortInfo}
+          <Link href={href} className="block">
+            {project.shortInfo}
+          </Link>
         </p>
         {splitTags(project.tags).length ? (
           <div className="mt-4 flex flex-wrap gap-1.5">
@@ -127,7 +138,7 @@ export function WorkCard({
         <Link
           href={href}
           className={cn(
-            "project-link mt-auto inline-flex items-center gap-2 pt-7 text-sm font-semibold transition hover:text-clay",
+            "project-link relative z-10 mt-auto inline-flex items-center gap-2 pt-7 text-sm font-semibold transition hover:text-clay",
             accent.link,
           )}
         >

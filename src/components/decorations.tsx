@@ -89,13 +89,29 @@ export function HeroVisual({
       <div className="absolute right-0 top-0 h-80 w-80 rounded-full bg-gold/20 blur-3xl" />
       <div className="absolute bottom-4 left-8 h-72 w-72 rounded-full bg-sage/25 blur-3xl" />
 
+      {/* Blob wrapper sized to the blob itself, so the gold badge and
+          paper note anchor onto the blob's edges (like the bottom-right
+          note) instead of floating detached in the hero column. */}
       <div
         className={cn(
-          "organic-blob relative z-10 flex items-center justify-center bg-sage/70 shadow-[20px_30px_0_rgba(82,107,83,.12)]",
+          "relative",
           isHome ? "h-[370px] w-[340px] sm:h-[450px] sm:w-[410px]" : "h-[350px] w-[320px] sm:h-[410px] sm:w-[380px]",
         )}
       >
-        <div className="organic-blob-reverse absolute inset-8 border border-paper/60 bg-cream/10" />
+        <LeafSprig className="-left-10 bottom-2 z-0 h-32 w-40" />
+        <div className="organic-blob absolute inset-0 z-10 bg-sage/70 shadow-[20px_30px_0_rgba(82,107,83,.12)]">
+          <div className="organic-blob-reverse absolute inset-8 border border-paper/60 bg-cream/10" />
+        </div>
+
+        <div className="float absolute -left-4 top-8 z-20 flex h-24 w-24 items-center justify-center rounded-[45%_55%_60%_40%] bg-gold text-center text-xs font-semibold text-paper shadow-lg sm:-left-8">
+          {badgeText}
+        </div>
+
+        <div className="float-delay absolute -right-3 bottom-6 z-20 max-w-[170px] rounded-[25px_25px_25px_5px] bg-paper p-4 text-sm leading-5 text-muted-foreground shadow-xl sm:-right-6">
+          <span className="font-script text-2xl text-terracotta">{noteScript}</span>
+          <br />
+          {noteText}
+        </div>
       </div>
 
       {children}
@@ -113,18 +129,6 @@ export function HeroVisual({
           <div className="mt-1 font-script text-5xl">{centerScript}</div>
         </div>
       </div>
-
-      <div className="float absolute left-2 top-10 z-20 flex h-24 w-24 items-center justify-center rounded-[45%_55%_60%_40%] bg-gold text-center text-xs font-semibold text-paper shadow-lg">
-        {badgeText}
-      </div>
-
-      <div className="float-delay absolute bottom-6 right-0 z-20 max-w-[170px] rounded-[25px_25px_25px_5px] bg-paper p-4 text-sm leading-5 text-muted-foreground shadow-xl">
-        <span className="font-script text-2xl text-terracotta">{noteScript}</span>
-        <br />
-        {noteText}
-      </div>
-
-      <LeafSprig />
     </div>
   );
 }

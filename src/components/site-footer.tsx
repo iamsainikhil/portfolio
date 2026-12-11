@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUp } from "lucide-react";
+import { ArrowUp, Rss } from "lucide-react";
 import { LogoMark } from "@/components/logo";
 import { SITE } from "@/lib/site";
 
@@ -21,13 +21,30 @@ export function SiteFooter() {
               href={social.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition hover:text-gold"
+              aria-label={social.label}
+              title={social.label}
+              className="transition hover:opacity-100"
             >
-              {social.label}
+              {/* Brand glyphs via Simple Icons (pinned v11 still ships
+                  LinkedIn); forced cream silhouette for the ink footer. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={`https://cdn.jsdelivr.net/npm/simple-icons@11/icons/${social.slug}.svg`}
+                alt=""
+                width={18}
+                height={18}
+                loading="lazy"
+                className="h-[18px] w-[18px] brightness-0 invert opacity-70 transition hover:opacity-100"
+              />
             </a>
           ))}
-          <a href="/feed.xml" className="transition hover:text-gold">
-            RSS
+          <a
+            href="/feed.xml"
+            aria-label="RSS feed"
+            title="RSS feed"
+            className="text-paper/60 transition hover:text-gold"
+          >
+            <Rss className="size-[18px]" aria-hidden="true" />
           </a>
           <a
             href={SITE.archiveUrl}

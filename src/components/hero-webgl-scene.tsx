@@ -27,24 +27,25 @@ const vertexShader = /* glsl */ `
 `;
 
 const fragmentShader = /* glsl */ `
-  uniform vec3 uTerracotta;
+  uniform vec3 uLight;
   uniform vec3 uSage;
   uniform vec3 uGold;
   uniform vec3 uMoss;
-  uniform float uTime;
   varying vec3 vNormalView;
   varying vec3 vViewDir;
   varying vec3 vLocalPos;
 
   void main() {
     float upMix = clamp(vLocalPos.y * 0.45 + 0.5, 0.0, 1.0);
-    float patchMix = sin(vLocalPos.x * 2.0 + uTime * 0.25) * sin(vLocalPos.z * 2.4 - uTime * 0.2);
 
-    vec3 color = mix(uSage, uMoss, upMix * 0.55);
-    color = mix(color, uTerracotta, smoothstep(0.15, 0.85, patchMix * 0.5 + 0.5) * 0.45);
+    // Same sage palette as the flat DOM blob on the Notes/Resume
+    // heroes, so the WebGL layer reads as tonal depth in the same
+    // colours instead of a darker olive/brown rim.
+    vec3 color = mix(uLight, uSage, upMix);
+    color = mix(color, uMoss, smoothstep(0.65, 1.0, upMix) * 0.35);
 
     float fresnel = pow(1.0 - abs(dot(normalize(vNormalView), normalize(vViewDir))), 2.2);
-    color = mix(color, uGold, fresnel * 0.55);
+    color = mix(color, uGold, fresnel * 0.25);
 
     gl_FragColor = vec4(color, 0.92);
   }
@@ -60,7 +61,7 @@ function Blob({ active }: { active: boolean }) {
         fragmentShader,
         uniforms: {
           uTime: { value: 0 },
-          uTerracotta: { value: new THREE.Color("#c96f52") },
+          uLight: { value: new THREE.Color("#b7c8ae") },
           uSage: { value: new THREE.Color("#91a889") },
           uGold: { value: new THREE.Color("#c39a4a") },
           uMoss: { value: new THREE.Color("#526b53") },

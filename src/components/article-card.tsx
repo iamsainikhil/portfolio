@@ -89,8 +89,15 @@ export function ArticleCard({
   return (
     <article
       data-cursor="Read"
-      className={cn("group flex h-full flex-col border-t-2 pt-6", accent.border)}
+      className={cn("group relative flex h-full flex-col border-t-2 pt-6", accent.border)}
     >
+      <PrismicNextLink
+        document={article}
+        linkResolver={linkResolver}
+        aria-hidden="true"
+        tabIndex={-1}
+        className="absolute inset-0"
+      />
       <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
         {articleMeta(article)}
       </div>
@@ -105,12 +112,20 @@ export function ArticleCard({
         </PrismicNextLink>
       </h3>
       {excerpt ? (
-        <p className="mt-5 line-clamp-3 min-h-[4.5rem] text-sm leading-6 text-muted-foreground">{excerpt}</p>
+        <p className="mt-5 line-clamp-3 min-h-[4.5rem] text-sm leading-6 text-muted-foreground">
+          <PrismicNextLink
+            document={article}
+            linkResolver={linkResolver}
+            className="block"
+          >
+            {excerpt}
+          </PrismicNextLink>
+        </p>
       ) : null}
       <PrismicNextLink
         document={article}
         linkResolver={linkResolver}
-        className="mt-auto inline-flex items-center gap-2 pt-8 text-sm font-semibold text-moss transition hover:text-terracotta"
+        className="relative z-10 mt-auto inline-flex items-center gap-2 pt-8 text-sm font-semibold text-moss transition hover:text-terracotta"
       >
         Read note
         <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5" />

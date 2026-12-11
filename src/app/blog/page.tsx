@@ -7,6 +7,7 @@ import { BlogSearch, type BlogListItem } from "@/components/blog-search";
 import { RssSubscribe } from "@/components/rss-subscribe";
 import { SITE_URL } from "@/lib/site";
 import { HeroVisual } from "@/components/decorations";
+import { HeroWebGL } from "@/components/hero-webgl";
 import { MotionReveal } from "@/components/motion-reveal";
 import { buttonVariants } from "@/components/ui/button";
 
@@ -117,7 +118,9 @@ export default async function BlogPage() {
               }
               noteScript="read"
               noteText="slowly, think deeply."
-            />
+            >
+              <HeroWebGL />
+            </HeroVisual>
           </MotionReveal>
         </div>
       </section>

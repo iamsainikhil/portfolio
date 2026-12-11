@@ -8,9 +8,21 @@ export const SITE = {
   email: "hello@iamsainikhil.com",
   archiveUrl: "https://iamsainikhil.github.io/",
   socials: [
-    { label: "Twitter", href: "https://twitter.com/iamsainikhil" },
-    { label: "LinkedIn", href: "https://linkedin.com/in/iamsainikhil" },
-    { label: "GitHub", href: "https://github.com/iamsainikhil" },
+    {
+      label: "Twitter",
+      href: "https://twitter.com/iamsainikhil",
+      slug: "x",
+    },
+    {
+      label: "LinkedIn",
+      href: "https://linkedin.com/in/iamsainikhil",
+      slug: "linkedin",
+    },
+    {
+      label: "GitHub",
+      href: "https://github.com/iamsainikhil",
+      slug: "github",
+    },
   ],
 } as const;
 
@@ -27,8 +39,8 @@ export interface NavItem {
  * /projects, ...), bare `#contact` breaks there.
  */
 export const NAV_ITEMS: NavItem[] = [
-  { label: "Projects", href: "/projects", activePrefixes: ["/projects"] },
   { label: "About", href: "/about", activePrefixes: ["/about"] },
+  { label: "Projects", href: "/projects", activePrefixes: ["/projects"] },
   { label: "Notes", href: "/blog", activePrefixes: ["/blog"] },
   { label: "Resume", href: "/resume", activePrefixes: ["/resume"] },
 ];

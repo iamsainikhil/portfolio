@@ -1,7 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { addDoc, collection, serverTimestamp } from "firebase/firestore";
+import {
+  doc,
+  getDoc,
+  serverTimestamp,
+  setDoc,
+} from "firebase/firestore";
 import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -9,10 +14,29 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { db, isFirebaseConfigured } from "@/lib/firebase/client";
 
+const MONTH_NAMES = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
 /**
  * Writes to the same `contact` collection the Angular contact service
- * used. Unlike the old service, this does not enrich submissions with
- * ipinfo.io location data (privacy + no extra third-party call).
+ * used, including its document-id format: `Month-Day-Year-Hours-Minutes`
+ * (e.g. `December-10-2026-20-12`) via setDoc, instead of addDoc's
+ * random auto-generated ids. A `-2`/`-3` suffix guards against two
+ * messages in the same minute overwriting each other. Unlike the old
+ * service, this does not enrich submissions with ipinfo.io location
+ * data (privacy + no extra third-party call).
  * Rendered inside the paper card on the terracotta contact section.
  */
 export function ContactForm() {
@@ -23,17 +47,36 @@ export function ContactForm() {
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!db) return;
-    const formData = new FormData(event.currentTarget);
+    // Capture the form element before the await: React clears
+    // event.currentTarget once the synchronous handler yields, so
+    // reading it afterwards (e.g. .reset()) throws and previously
+    // turned successful writes into a false error state.
+    const form = event.currentTarget;
+    const formData = new FormData(form);
     setStatus("sending");
     try {
-      await addDoc(collection(db, "contact"), {
+      const now = new Date();
+      const baseId = `${MONTH_NAMES[now.getMonth()]}-${now.getDate()}-${now.getFullYear()}-${now.getHours()}-${now.getMinutes()}`;
+      let docId = baseId;
+      try {
+        let suffix = 2;
+        while ((await getDoc(doc(db, "contact", docId))).exists()) {
+          docId = `${baseId}-${suffix}`;
+          suffix += 1;
+        }
+      } catch {
+        // Existence check best-effort only (rules may deny reads on
+        // this collection); fall through with the base id.
+        docId = baseId;
+      }
+      await setDoc(doc(db, "contact", docId), {
         name: String(formData.get("name") ?? ""),
         email: String(formData.get("email") ?? ""),
         message: String(formData.get("message") ?? ""),
         dateAdded: serverTimestamp(),
       });
       setStatus("sent");
-      event.currentTarget.reset();
+      form.reset();
     } catch (error) {
       console.error("[contact] submit failed:", error);
       setStatus("error");
@@ -98,7 +141,7 @@ export function ContactForm() {
       </Button>
       {status === "sent" ? (
         <p className="text-sm font-medium text-moss">
-          Message sent, thank you, I’ll be in touch.
+          Message sent. Thank you, I’ll be in touch.
         </p>
       ) : null}
       {status === "error" ? (

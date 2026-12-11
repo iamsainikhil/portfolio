@@ -27,8 +27,14 @@ function ArchiveCard({ item }: { item: BlogListItem }) {
   return (
     <article
       data-cursor="Read"
-      className="article-card group flex h-full flex-col overflow-hidden rounded-[2rem] border border-ink/10 bg-paper p-7 text-ink shadow-sm transition duration-500 hover:-translate-y-1 hover:shadow-xl"
+      className="article-card group relative flex h-full flex-col overflow-hidden rounded-[2rem] border border-ink/10 bg-paper p-7 text-ink shadow-sm transition duration-500 hover:-translate-y-1 hover:shadow-xl"
     >
+      <Link
+        href={`/blog/${item.uid}`}
+        aria-hidden="true"
+        tabIndex={-1}
+        className="absolute inset-0"
+      />
       <div className="flex items-center justify-between gap-3">
         <span className="rounded-full bg-terracotta/10 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-terracotta">
           {item.categoryLabel}
@@ -69,12 +75,14 @@ function ArchiveCard({ item }: { item: BlogListItem }) {
       </h3>
       {item.excerpt ? (
         <p className="mt-4 line-clamp-3 min-h-[4.5rem] text-sm leading-6 text-muted-foreground">
-          {item.excerpt}
+          <Link href={`/blog/${item.uid}`} className="block">
+            {item.excerpt}
+          </Link>
         </p>
       ) : null}
       <Link
         href={`/blog/${item.uid}`}
-        className="read-link mt-auto inline-flex items-center gap-2 pt-7 text-sm font-semibold text-moss transition hover:text-terracotta"
+        className="read-link relative z-10 mt-auto inline-flex items-center gap-2 pt-7 text-sm font-semibold text-moss transition hover:text-terracotta"
       >
         Read note
         <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5" />
@@ -88,8 +96,14 @@ function FeaturedCard({ item, total }: { item: BlogListItem; total: number }) {
   return (
     <article
       data-cursor="Read"
-      className="group overflow-hidden rounded-[2rem] border border-ink/10 bg-paper text-ink shadow-sm transition hover:shadow-xl"
+      className="group relative overflow-hidden rounded-[2rem] border border-ink/10 bg-paper text-ink shadow-sm transition hover:shadow-xl"
     >
+      <Link
+        href={`/blog/${item.uid}`}
+        aria-hidden="true"
+        tabIndex={-1}
+        className="absolute inset-0"
+      />
       <div className="grid items-center gap-8 p-7 lg:grid-cols-[1.05fr_.95fr] lg:gap-12 lg:p-10">
         <div>
           <div className="flex flex-wrap items-center gap-3">
@@ -107,12 +121,14 @@ function FeaturedCard({ item, total }: { item: BlogListItem; total: number }) {
           </h3>
           {item.excerpt ? (
             <p className="mt-5 max-w-xl text-base leading-7 text-muted-foreground">
-              {item.excerpt}
+              <Link href={`/blog/${item.uid}`} className="block">
+                {item.excerpt}
+              </Link>
             </p>
           ) : null}
           <Link
             href={`/blog/${item.uid}`}
-            className="mt-8 inline-flex items-center gap-3 border-b-2 border-gold pb-2 text-sm font-semibold text-moss transition hover:text-terracotta"
+            className="relative z-10 mt-8 inline-flex items-center gap-3 border-b-2 border-gold pb-2 text-sm font-semibold text-moss transition hover:text-terracotta"
           >
             Read the full note
             <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5" />

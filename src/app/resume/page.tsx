@@ -14,6 +14,7 @@ import { getAboutCards } from "@/lib/data/firestore";
 import { AWARDS, EXPERIENCE, SKILL_GROUPS, TECH_LOGO_SLUGS } from "@/lib/content";
 import { SITE } from "@/lib/site";
 import { HeroVisual } from "@/components/decorations";
+import { HeroWebGL } from "@/components/hero-webgl";
 import { MotionReveal } from "@/components/motion-reveal";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -116,7 +117,9 @@ export default async function ResumePage() {
               }
               noteScript="keep"
               noteText="growing gently."
-            />
+            >
+              <HeroWebGL />
+            </HeroVisual>
           </MotionReveal>
         </div>
       </section>
