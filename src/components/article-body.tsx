@@ -41,7 +41,7 @@ function RichTextField({ field }: { field: unknown }) {
           </h5>
         ),
         preformatted: ({ text }) => (
-          <pre className="my-6 overflow-x-auto rounded-2xl bg-ink p-5 text-sm leading-relaxed text-paper">
+          <pre className="my-6 overflow-x-auto rounded-2xl bg-ink p-5 font-mono text-sm leading-relaxed text-paper">
             <code>{text}</code>
           </pre>
         ),

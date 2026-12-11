@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Fira_Code } from "next/font/google";
 import { MotionConfig } from "motion/react";
 import { PrismicPreview } from "@prismicio/next";
 import { repositoryName } from "@/lib/prismic/client";
@@ -7,6 +8,19 @@ import { CustomCursor } from "@/components/custom-cursor";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import "./globals.css";
+
+/**
+ * Mono family, self-hosted at build time via next/font (Fira Code is
+ * not on Fontshare): used for every mono role site-wide (labels,
+ * chips, cursor) and for code/shell text in notes. Exposed as
+ * --font-fira-code, consumed by the --font-mono token in globals.css.
+ */
+const firaCode = Fira_Code({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-fira-code",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Sai Nikhil | Senior Software Engineer",
@@ -79,13 +93,13 @@ export const viewport: Viewport = {
 };
 
 const FONTSHARE_CSS =
-  "https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700&f[]=cabinet-grotesk@500,700,800&f[]=brittney@400&f[]=jetbrains-mono@400,500&display=swap";
+  "https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700&f[]=cabinet-grotesk@500,700,800&f[]=brittney@400&display=swap";
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={firaCode.variable}>
       <head>
         <link rel="preconnect" href="https://api.fontshare.com" />
         <link rel="stylesheet" href={FONTSHARE_CSS} />

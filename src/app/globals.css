@@ -24,7 +24,9 @@
   --font-display: "Cabinet Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Satoshi", ui-sans-serif, system-ui, sans-serif;
   --font-script: "Brittney", cursive;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  /* Fira Code is self-hosted via next/font/google (layout.tsx), which
+     exposes it as --font-fira-code; the literal stack is the fallback. */
+  --font-mono: var(--font-fira-code), "Fira Code", ui-monospace, monospace;
 }
 
 @theme inline {
@@ -122,6 +124,17 @@
 
   body {
     @apply bg-background font-body text-foreground;
+  }
+
+  /* Code and shell text in notes (and anywhere <code>/<pre> appears)
+     always uses the site mono with ligatures on (Fira Code =>, ->,
+     ==>, ::, /> and friends render as single glyphs). */
+  code,
+  pre {
+    font-family: var(--font-mono);
+    font-feature-settings:
+      "liga" 1,
+      "calt" 1;
   }
 
   ::selection {
