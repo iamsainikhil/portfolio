@@ -73,7 +73,10 @@ export default async function BlogPage() {
               <p className="mt-9 max-w-xl text-lg leading-8 text-muted-foreground">
                 Field notes on full-stack engineering, experimentation,
                 architecture, and AI developer tooling, what shipped,
-                what the data said, and what I’d do differently.
+                what the data said, and what I’d do differently. I write
+                these alone and occasionally, when a project or
+                experiment teaches something worth keeping, for other
+                developers building for the web.
               </p>
             </MotionReveal>
             <MotionReveal delay={0.3}>

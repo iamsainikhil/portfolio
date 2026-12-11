@@ -11,6 +11,7 @@ import {
   getArticleUIDs,
   getArticles,
 } from "@/lib/prismic/queries";
+import { SITE, SITE_URL } from "@/lib/site";
 import { ArticleBody } from "@/components/article-body";
 import { ReadingProgress } from "@/components/reading-progress";
 import { linkResolver } from "@/lib/prismic/client";
@@ -77,6 +78,32 @@ export default async function ArticlePage({
         day: "numeric",
       })
     : "";
+
+  const articleLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: title,
+    description: prismic.asText(article.data.excerpt),
+    ...(prismic.isFilled.image(image) && image.url
+      ? { image: [image.url] }
+      : {}),
+    author: {
+      "@type": "Person",
+      name: author?.data.name ?? SITE.name,
+      url: SITE_URL,
+    },
+    ...(article.data.created
+      ? { datePublished: article.data.created }
+      : {}),
+    ...(article.data.modified || article.data.created
+      ? { dateModified: article.data.modified || article.data.created }
+      : {}),
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/blog/${uid}`,
+    },
+    publisher: { "@type": "Person", name: SITE.name, url: SITE_URL },
+  };
 
   return (
     <article className="relative mx-auto max-w-7xl px-6 pb-28 pt-24 lg:px-10 lg:pt-32">
@@ -242,6 +269,11 @@ export default async function ArticlePage({
           ) : null}
         </nav>
       ) : null}
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }}
+      />
       </ReadingProgress>
     </article>
   );

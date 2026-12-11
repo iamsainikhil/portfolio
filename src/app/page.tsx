@@ -10,6 +10,7 @@ import { getProjects } from "@/lib/data/firestore";
 import { getArticles } from "@/lib/prismic/queries";
 import { isFirebaseConfigured, missingFirebaseEnv } from "@/lib/firebase/client";
 import { EXPERIENCE, HERO, HOME_VALUES, simpleIconSrc } from "@/lib/content";
+import { SITE } from "@/lib/site";
 import { ArticleCard } from "@/components/article-card";
 import { ContactForm } from "@/components/contact-form";
 import { HeroWebGL } from "@/components/hero-webgl";
@@ -357,6 +358,15 @@ export default async function Home() {
                 Have an interesting engineering problem, a legacy system to
                 modernize, or an experiment worth running? I’d love to hear
                 about it.
+              </p>
+              <p className="mt-6 text-base text-paper/75">
+                Prefer email?{" "}
+                <a
+                  href={`mailto:${SITE.email}`}
+                  className="font-medium text-sand underline decoration-paper/40 underline-offset-4 transition hover:text-paper"
+                >
+                  {SITE.email}
+                </a>
               </p>
             </div>
           </MotionReveal>

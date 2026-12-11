@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { LikeButton } from "@/components/like-button";
 import { simpleIconSrc, splitTags, techLogoSlug } from "@/lib/content";
+import { SITE, SITE_URL } from "@/lib/site";
 import {
   getApprovedProjectComments,
   getProject,
@@ -141,6 +142,17 @@ export default async function ProjectPage({
       ? allProjects[currentIndex + 1]
       : undefined;
   const timeline = story[0]?.timeline;
+
+  const projectLd = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: project.title,
+    description: project.shortInfo,
+    url: `${SITE_URL}/projects/${project.id ?? id}`,
+    author: { "@type": "Person", name: SITE.name, url: SITE_URL },
+    ...(project.tags?.length ? { keywords: project.tags.join(", ") } : {}),
+    ...(project.imageUrl ? { image: project.imageUrl } : {}),
+  };
 
   return (
     <article className="mx-auto max-w-7xl px-6 pb-28 pt-24 lg:px-10 lg:pt-32">
@@ -368,6 +380,10 @@ export default async function ProjectPage({
         </nav>
       ) : null}
       </div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectLd) }}
+      />
       <CompletionConfetti />
     </article>
   );

@@ -12,7 +12,7 @@ import {
 
 /**
  * Static copy and structured content sourced from Sai Nikhil's resume
- * (Senior Software Engineer, 8 years, Squarespace, QOMPLX, Pepulab).
+ * (Senior Software Engineer, 8+ years, Squarespace, QOMPLX, Pepulab).
  * Anything data-backed (projects, articles, about-card education/role)
  * is fetched from Firestore/Prismic instead, see
  * docs/superdesign-revamp-plan.md §2/§3.

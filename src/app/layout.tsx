@@ -3,7 +3,8 @@ import { Fira_Code } from "next/font/google";
 import { MotionConfig } from "motion/react";
 import { PrismicPreview } from "@prismicio/next";
 import { repositoryName } from "@/lib/prismic/client";
-import { SITE } from "@/lib/site";
+import { STACK_GROUPS } from "@/lib/content";
+import { SITE, SITE_URL } from "@/lib/site";
 import { ConsoleEasterEgg } from "@/components/console-easter-egg";
 import { CustomCursor } from "@/components/custom-cursor";
 import { SiteHeader } from "@/components/site-header";
@@ -59,6 +60,9 @@ export const metadata: Metadata = {
       "application/rss+xml": [
         { url: "/feed.xml", title: "Sai Nikhil | Notes (RSS)" },
       ],
+      "text/plain": [
+        { url: "/llms.txt", title: "Sai Nikhil - LLM-readable summary" },
+      ],
     },
   },
   openGraph: {
@@ -94,6 +98,62 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
+/**
+ * Site-wide structured data (schema.org): a Person profile and the
+ * WebSite, so AI agents and search engines can answer who Sai is,
+ * what he does, where he works/studied, and where else he is found
+ * without having to infer it from prose. Article/Project pages add
+ * their own BlogPosting/CreativeWork graphs referencing #person.
+ */
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: SITE.name,
+      alternateName: SITE.fullName,
+      url: SITE_URL,
+      image: `${SITE_URL}/avatar.png`,
+      email: `mailto:${SITE.email}`,
+      jobTitle: "Senior Software Engineer",
+      description: SITE.description,
+      worksFor: {
+        "@type": "Organization",
+        name: "Squarespace",
+        url: "https://www.squarespace.com",
+      },
+      alumniOf: [
+        {
+          "@type": "EducationalOrganization",
+          name: "University of Cincinnati",
+        },
+        {
+          "@type": "EducationalOrganization",
+          name: "Jawaharlal Nehru Technological University",
+        },
+      ],
+      knowsAbout: STACK_GROUPS.flatMap((group) =>
+        group.sections.flatMap((section) => section.items),
+      ),
+      sameAs: [
+        ...SITE.socials.map((social) => social.href),
+        "https://soundcloud.com/iamsainikhil",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: SITE.name,
+      description: SITE.description,
+      inLanguage: "en-US",
+      author: { "@id": `${SITE_URL}/#person` },
+      publisher: { "@id": `${SITE_URL}/#person` },
+    },
+  ],
+};
+
 const FONTSHARE_CSS =
   "https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700&f[]=cabinet-grotesk@500,700,800&f[]=brittney@400&display=swap";
 
@@ -117,6 +177,10 @@ export default function RootLayout({
             <SiteFooter />
           </div>
         </MotionConfig>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
         <PrismicPreview repositoryName={repositoryName} />
       </body>
     </html>
