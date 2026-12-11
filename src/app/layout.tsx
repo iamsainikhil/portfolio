@@ -1,7 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { MotionConfig } from "motion/react";
 import { PrismicPreview } from "@prismicio/next";
 import { repositoryName } from "@/lib/prismic/client";
+import { ConsoleEasterEgg } from "@/components/console-easter-egg";
 import { CustomCursor } from "@/components/custom-cursor";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -14,6 +15,29 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL || "https://iamsainikhil.com",
   ),
+  applicationName: "Sai Nikhil",
+  authors: [{ name: "Sai Nikhil", url: "https://github.com/iamsainikhil" }],
+  creator: "Sai Nikhil",
+  publisher: "Sai Nikhil",
+  keywords: [
+    "Sai Nikhil",
+    "full-stack engineering",
+    "React",
+    "TypeScript",
+    "Next.js",
+    "web architecture",
+    "experimentation",
+    "AI developer tooling",
+  ],
+  robots: { index: true, follow: true },
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+    shortcut: "/favicon.ico",
+  },
   alternates: {
     types: {
       "application/rss+xml": [
@@ -27,6 +51,7 @@ export const metadata: Metadata = {
       "Sai Nikhil, Senior Software Engineer with 8 years building high-performance, full-stack web applications. Architecture, experimentation, and AI developer tooling at Squarespace and QOMPLX.",
     url: "/",
     siteName: "Sai Nikhil",
+    locale: "en_US",
     images: [
       {
         url: "/og-image.png",
@@ -39,11 +64,18 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: "@iamsainikhil",
+    creator: "@iamsainikhil",
     title: "Sai Nikhil | Senior Software Engineer",
     description:
       "Sai Nikhil, Senior Software Engineer with 8 years building high-performance, full-stack web applications. Architecture, experimentation, and AI developer tooling at Squarespace and QOMPLX.",
     images: ["/og-image.png"],
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#F5EFE5",
+  colorScheme: "light",
 };
 
 const FONTSHARE_CSS =
@@ -60,6 +92,7 @@ export default function RootLayout({
       </head>
       <body className="bg-cream font-body text-ink antialiased">
         <MotionConfig reducedMotion="user">
+          <ConsoleEasterEgg />
           <CustomCursor />
           <div className="min-h-screen overflow-x-clip bg-cream">
             <div className="grain pointer-events-none fixed inset-0 z-50" aria-hidden="true" />
