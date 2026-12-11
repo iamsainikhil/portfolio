@@ -36,7 +36,6 @@ const STATS = [
 export default async function ResumePage() {
   const aboutCards = await getAboutCards();
   const aboutCard = aboutCards[0];
-  const year = new Date().getFullYear();
   const resumeUrl = process.env.NEXT_PUBLIC_RESUME_URL || "";
   const cvHref = resumeUrl || "#resume-download";
 
@@ -67,9 +66,10 @@ export default async function ResumePage() {
             </MotionReveal>
             <MotionReveal delay={0.2}>
               <p className="mt-10 max-w-xl text-lg leading-8 text-muted-foreground">
-                Senior Software Engineer with 8 years of experience
-                building high-performance, full-stack web applications
-                that deliver measurable growth.
+                Eight years building high-performance, full-stack web
+                applications. Architecture leadership and experimentation
+                that turn into measurable growth, from startup scale to
+                enterprise scale.
               </p>
             </MotionReveal>
             <MotionReveal delay={0.3}>
@@ -105,13 +105,13 @@ export default async function ResumePage() {
           <MotionReveal delay={0.25} y={32}>
             <HeroVisual
               size="about"
-              centerTop={`cv / ${year}`}
-              centerScript="hello"
+              centerTop="career path"
+              centerScript="journey"
               badgeText={
                 <>
-                  curious
+                  data over
                   <br />
-                  by nature
+                  opinions
                 </>
               }
               noteScript="keep"
@@ -160,8 +160,9 @@ export default async function ResumePage() {
               </h2>
             </div>
             <p className="max-w-sm text-base leading-7 text-muted-foreground">
-              From a two-person startup frontend to enterprise-scale
-              platforms at Squarespace, here’s the path.
+              From building a web application for an early-stage,
+              two-person startup to shipping at enterprise scale for
+              Squarespace, here is the path so far.
             </p>
           </div>
         </MotionReveal>
@@ -253,7 +254,7 @@ export default async function ResumePage() {
           </div>
         </MotionReveal>
 
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid gap-6 lg:grid-cols-3">
           <MotionReveal>
             <article className="h-full rounded-[1.75rem] bg-paper p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-terracotta/10 text-terracotta">
@@ -262,7 +263,7 @@ export default async function ResumePage() {
               <div className="mt-8 font-mono text-xs uppercase tracking-widest text-muted-foreground">
                 Education
               </div>
-              <h3 className="mt-3 font-display text-2xl font-bold text-ink">
+              <h3 className="mt-3 min-h-[6rem] font-display text-2xl font-bold text-ink">
                 {aboutCard?.university || "Computer Science"}
               </h3>
               <p className="mt-3 text-sm leading-6 text-muted-foreground">
@@ -272,15 +273,33 @@ export default async function ResumePage() {
             </article>
           </MotionReveal>
 
+          <MotionReveal delay={0.04}>
+            <article className="h-full rounded-[1.75rem] border border-ink/10 bg-paper p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-moss/10 text-moss">
+                <GraduationCap className="size-6" aria-hidden="true" />
+              </div>
+              <div className="mt-8 font-mono text-xs uppercase tracking-widest text-muted-foreground">
+                Education
+              </div>
+              <h3 className="mt-3 min-h-[6rem] font-display text-2xl font-bold text-ink">
+                Jawaharlal Nehru Technological University
+              </h3>
+              <p className="mt-3 text-sm leading-6 text-muted-foreground">
+                Bachelor of Technology (B.Tech.), Electronics and
+                Communications Engineering
+              </p>
+            </article>
+          </MotionReveal>
+
           <MotionReveal delay={0.08}>
-            <article className="h-full rounded-[1.75rem] border border-ink/10 bg-cream p-7 transition hover:-translate-y-1 hover:border-gold hover:shadow-lg">
+            <article className="h-full rounded-[1.75rem] border border-ink/10 bg-paper p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gold/15 text-clay">
                 <BadgeCheck className="size-6" aria-hidden="true" />
               </div>
               <div className="mt-8 font-mono text-xs uppercase tracking-widest text-muted-foreground">
                 Practice
               </div>
-              <h3 className="mt-3 font-display text-2xl font-bold text-ink">
+              <h3 className="mt-3 min-h-[6rem] font-display text-2xl font-bold text-ink">
                 Continuous learning
               </h3>
               <p className="mt-3 text-sm leading-6 text-muted-foreground">
@@ -340,36 +359,36 @@ export default async function ResumePage() {
             </MotionReveal>
 
             <MotionReveal delay={0.08}>
-              <article className="h-full rounded-[1.75rem] bg-moss p-7 text-paper shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+              <article className="h-full rounded-[1.75rem] border border-ink/10 bg-paper p-7 text-ink shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
                 <div className="mb-10 flex items-center justify-between">
-                  <span className="font-mono text-xs text-[#efd9a7]">02</span>
-                  <Trophy className="size-6 text-[#efd9a7]" aria-hidden="true" />
+                  <span className="font-mono text-xs text-clay">02</span>
+                  <Trophy className="size-6 text-[#8c6a2f]" aria-hidden="true" />
                 </div>
-                <div className="font-mono text-[10px] uppercase tracking-widest text-[#efd9a7]">
+                <div className="font-mono text-[10px] uppercase tracking-widest text-terracotta">
                   {AWARDS[1].meta}
                 </div>
                 <h3 className="mt-3 font-display text-2xl font-bold">
                   {AWARDS[1].title}
                 </h3>
-                <p className="mt-4 text-sm leading-6 text-paper/70">
+                <p className="mt-4 text-sm leading-6 text-muted-foreground">
                   {AWARDS[1].copy}
                 </p>
               </article>
             </MotionReveal>
 
             <MotionReveal delay={0.16}>
-              <article className="h-full rounded-[1.75rem] bg-terracotta p-7 text-paper shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+              <article className="h-full rounded-[1.75rem] border border-ink/10 bg-paper p-7 text-ink shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
                 <div className="mb-10 flex items-center justify-between">
-                  <span className="font-mono text-xs text-paper/80">03</span>
-                  <Bot className="size-6 text-[#efd9a7]" aria-hidden="true" />
+                  <span className="font-mono text-xs text-terracotta">03</span>
+                  <Bot className="size-6 text-terracotta" aria-hidden="true" />
                 </div>
-                <div className="font-mono text-[10px] uppercase tracking-widest text-paper/80">
+                <div className="font-mono text-[10px] uppercase tracking-widest text-terracotta">
                   Squarespace · AI tooling
                 </div>
                 <h3 className="mt-3 font-display text-2xl font-bold">
                   Adopted by 14 engineers
                 </h3>
-                <p className="mt-4 text-sm leading-6 text-paper/75">
+                <p className="mt-4 text-sm leading-6 text-muted-foreground">
                   63 custom commands, 26 agent skills, and 5 MCP
                   integrations across 3 teams, median PR turnaround down
                   by roughly 40%.

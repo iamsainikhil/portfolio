@@ -88,10 +88,10 @@ export const ABOUT_VALUES: ValueCard[] = [
 ];
 
 export const ABOUT_INTRO =
-  "Senior Software Engineer at Squarespace with 8 years of experience building high-performance, full-stack web applications that deliver measurable growth, from an early-stage startup to an enterprise platform.";
+  "At Squarespace I lead dashboard architecture and experimentation work. Before that, frontend systems at QOMPLX and a two-person startup called Pepulab taught me to ship with limited resources and measure everything.";
 
 export const ABOUT_INTRO_2 =
-  "I combine architecture leadership, RFCs, ADRs, and legacy migrations, with experimentation that lifted trial-to-subscription conversions by 12% and scheduling funnel conversions by 8%. At QOMPLX I unified 40 UI components into a shared Storybook platform; at Squarespace I mentor junior engineers and take part in hiring.";
+  "I combine architecture leadership, RFCs, ADRs, and legacy migrations with experimentation that lifted trial-to-subscription conversions by 12% and scheduling funnel conversions by 8%. Mentoring junior engineers and interviewing candidates are part of how I give that back.";
 
 export const ABOUT_INTRO_3 =
   "The best work, to me, is technically thoughtful and measurably useful, architecture that holds up, experiments that answer real questions, and products people trust every day.";
@@ -237,7 +237,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
     role: "Front-End Engineer",
     summary:
       "Optimized QOMPLX:OS interfaces and account management for enterprise users (+15% interaction speed and design consistency). Unified 40 UI components into a centralized Storybook platform, saving $700/month, created frontend interview questions and take-home exercises, evaluated 30 candidates, and published a UI starter template that onboarded 8 new hires.",
-      story: "I grew up as an engineer here, among other ways by unifying scattered UI pieces into one Storybook and helping hire the next frontend engineers.",
+      story: "I grew up as an engineer here, unifying scattered UI pieces into one Storybook and helping hire the next frontend engineers.",
     tags: ["Storybook", "Design Systems", "Mentoring"],
   },
   {
@@ -313,3 +313,42 @@ export const TECH_LOGO_SLUGS: Record<string, string> = {
   "New Relic": "newrelic",
   "Google Cloud Platform": "googlecloud",
 };
+
+const EXTRA_TECH_SLUGS: Record<string, string> = {
+  SHADCN: "shadcnui",
+  TAILWIND: "tailwindcss",
+  TAILWINDCSS: "tailwindcss",
+  NEXTJS: "nextdotjs",
+  JS: "javascript",
+  TS: "typescript",
+  SUPABASE: "supabase",
+};
+
+const NORMALIZED_TECH_SLUGS: Record<string, string> = Object.fromEntries(
+  Object.entries(TECH_LOGO_SLUGS).map(([name, slug]) => [
+    name.toUpperCase().replace(/[^A-Z0-9]/g, ""),
+    slug,
+  ]),
+);
+
+/** Simple Icons slug for a free-form tech tag (Firestore tags vary in casing/spacing). */
+export function techLogoSlug(tag: string): string | undefined {
+  const key = tag.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+  return EXTRA_TECH_SLUGS[key] ?? NORMALIZED_TECH_SLUGS[key];
+}
+
+/** Firestore tags sometimes pack several techs in one string ("SHADCN | TAILWIND CSS"). */
+export function splitTags(tags?: string[] | null): string[] {
+  if (!tags) return [];
+  const seen = new Set<string>();
+  const result: string[] = [];
+  for (const tag of tags.flatMap((entry) => entry.split("|"))) {
+    const trimmed = tag.trim();
+    const key = trimmed.toUpperCase();
+    if (trimmed && !seen.has(key)) {
+      seen.add(key);
+      result.push(trimmed);
+    }
+  }
+  return result;
+}

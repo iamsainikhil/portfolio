@@ -83,9 +83,10 @@ export default async function AboutPage() {
 
             <MotionReveal delay={0.2}>
               <p className="mt-10 max-w-xl text-lg leading-8 text-muted-foreground">
-                Senior Software Engineer with 8 years of experience
-                building high-performance, full-stack web applications
-                that deliver measurable growth.
+                Full-stack engineer focused on architecture,
+                experimentation, and developer tooling. Eight years in,
+                the work still feels like a craft: plan carefully,
+                measure honestly, ship, learn, repeat.
               </p>
             </MotionReveal>
 
@@ -123,9 +124,9 @@ export default async function AboutPage() {
               centerScript="with care"
               badgeText={
                 <>
-                  curious
+                  ship · learn ·
                   <br />
-                  by nature
+                  repeat
                 </>
               }
               noteScript="code"

@@ -265,9 +265,6 @@ export function BlogSearch({ items }: { items: BlogListItem[] }) {
                   Start here.
                 </h2>
               </div>
-              <span className="hidden font-mono text-xs text-muted-foreground sm:block">
-                01 / {String(items.length).padStart(2, "0")}
-              </span>
             </div>
             <FeaturedCard item={items[0]} total={items.length} />
           </section>

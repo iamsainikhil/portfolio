@@ -16,6 +16,7 @@
     "@prismicio/next": "^3.0.0",
     "@prismicio/react": "^3.5.1",
     "@react-three/fiber": "^9.8.2",
+    "canvas-confetti": "^1.9.4",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "firebase": "^12.19.0",
@@ -30,6 +31,7 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
+    "@types/canvas-confetti": "^1.9.0",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",

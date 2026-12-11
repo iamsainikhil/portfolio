@@ -110,9 +110,9 @@ export default async function BlogPage() {
               centerScript="wondering"
               badgeText={
                 <>
-                  curious
+                  notes worth
                   <br />
-                  by nature
+                  keeping
                 </>
               }
               noteScript="read"

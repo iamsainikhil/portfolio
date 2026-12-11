@@ -1,13 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MacbookScreenshot } from "@/components/macbook-screenshot";
+import { CompletionConfetti } from "@/components/completion-confetti";
 import { notFound } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
-  Heart,
+  BookOpen,
+  Clapperboard,
+  Laugh,
 } from "lucide-react";
+import { LikeButton } from "@/components/like-button";
+import { splitTags, techLogoSlug } from "@/lib/content";
 import {
   getApprovedProjectComments,
   getProject,
@@ -57,6 +62,58 @@ function formatDate(value?: string | null): string {
       });
 }
 
+/**
+ * Story section heading with a full hover performance: the icon
+ * badge flips and fills, a halo glows behind the title, letters
+ * wave upward in stagger, a gradient underline sweeps across with
+ * a travelling dot, and the whole title tilts slightly. Global
+ * reduced-motion CSS collapses the transitions when requested.
+ */
+function StoryTitle({ title }: { title: string }) {
+  const Icon = /behind/i.test(title)
+    ? Clapperboard
+    : /fun/i.test(title)
+      ? Laugh
+      : BookOpen;
+  return (
+    <h2 className="group/title relative flex items-center gap-3 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-4 top-1/2 h-20 w-56 -translate-y-1/2 scale-75 rounded-full bg-terracotta/20 opacity-0 blur-2xl transition duration-500 group-hover/title:scale-125 group-hover/title:opacity-100"
+      />
+      <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-terracotta/10 text-terracotta shadow-sm transition-all duration-300 group-hover/title:-rotate-12 group-hover/title:scale-125 group-hover/title:bg-terracotta group-hover/title:text-paper group-hover/title:shadow-lg">
+        <Icon
+          className="size-5 transition-transform duration-300 group-hover/title:rotate-12 group-hover/title:scale-110"
+          aria-hidden="true"
+        />
+        <span
+          aria-hidden="true"
+          className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-gold opacity-0 group-hover/title:animate-ping group-hover/title:opacity-100"
+        />
+      </span>
+      <span className="relative inline-block origin-left transition-all duration-300 group-hover/title:-rotate-1 group-hover/title:text-terracotta">
+        {title.split("").map((char, index) => (
+          <span
+            key={index}
+            className="inline-block transition-transform duration-300 group-hover/title:-translate-y-1.5"
+            style={{ transitionDelay: `${index * 24}ms` }}
+          >
+            {char === " " ? "\u00A0" : char}
+          </span>
+        ))}
+        <span
+          aria-hidden="true"
+          className="absolute -bottom-1 left-0 h-[4px] w-full origin-left scale-x-0 rounded-full bg-gradient-to-r from-terracotta via-gold to-moss transition-transform duration-500 group-hover/title:scale-x-100"
+        />
+        <span
+          aria-hidden="true"
+          className="absolute -bottom-[3px] left-0 h-2.5 w-2.5 rounded-full bg-terracotta opacity-0 shadow transition-all duration-500 group-hover/title:left-full group-hover/title:opacity-100"
+        />
+      </span>
+    </h2>
+  );
+}
+
 export default async function ProjectPage({
   params,
 }: {
@@ -102,15 +159,29 @@ export default async function ProjectPage({
         <MotionReveal>
           <div className="mt-10">
           <div className="flex flex-wrap items-center gap-2">
-            {(project.tags ?? []).map((tag) => (
-              <Badge
-                key={tag}
-                variant="outline"
-                className="h-auto rounded-full border-ink/20 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-moss"
-              >
-                {tag}
-              </Badge>
-            ))}
+            {splitTags(project.tags).map((tag) => {
+              const slug = techLogoSlug(tag);
+              return (
+                <Badge
+                  key={tag}
+                  variant="outline"
+                  className="h-auto gap-1.5 rounded-full border-ink/20 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-moss"
+                >
+                  {slug ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={`https://cdn.simpleicons.org/${slug}`}
+                      alt=""
+                      width={14}
+                      height={14}
+                      loading="lazy"
+                      className="h-3.5 w-3.5"
+                    />
+                  ) : null}
+                  {tag}
+                </Badge>
+              );
+            })}
             {year && !Number.isNaN(year) ? (
               <Badge
                 variant="outline"
@@ -158,10 +229,11 @@ export default async function ProjectPage({
                 <ArrowUpRight className="size-4" />
               </a>
             ) : null}
-            <span className="inline-flex items-center gap-2 rounded-full border border-ink/15 bg-paper px-4 py-2 text-sm text-muted-foreground">
-              <Heart className="size-4 text-terracotta" aria-hidden="true" />
-              {likeTotal} {likeTotal === 1 ? "like" : "likes"}
-            </span>
+            <LikeButton
+              projectId={id}
+              likeDocId={likes[0]?.id ?? null}
+              initialCount={likeTotal}
+            />
           </div>
         </div>
       </MotionReveal>
@@ -185,9 +257,7 @@ export default async function ProjectPage({
             <section key={entry.id} className="mt-16">
               {entry.data.map((section) => (
                 <div key={section.title} className="mb-12">
-                  <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                    {section.title}
-                  </h2>
+                  <StoryTitle title={section.title} />
                   <div
                     className="mt-4 leading-8 text-ink/80 [&_p]:mb-4"
                     // First-party Firestore HTML from the Angular site.
@@ -299,6 +369,7 @@ export default async function ProjectPage({
         </nav>
       ) : null}
       </div>
+      <CompletionConfetti />
     </article>
   );
 }

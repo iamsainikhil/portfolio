@@ -2,6 +2,7 @@ import Link from "next/link";
 import { MacbookScreenshot } from "@/components/macbook-screenshot";
 import { ArrowUpRight, Sparkles } from "lucide-react";
 import type { Project } from "@/lib/firebase/types";
+import { splitTags, techLogoSlug } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 /**
@@ -23,8 +24,8 @@ const ACCENTS = [
   {
     link: "text-clay",
     hoverTitle: "group-hover:text-clay",
-    art: "bg-gold/20",
-    cursor: "#C39A4A",
+    art: "bg-clay/10",
+    cursor: "#A84F3B",
   },
   {
     link: "text-moss",
@@ -33,10 +34,10 @@ const ACCENTS = [
     cursor: "#526B53",
   },
   {
-    link: "text-clay",
-    hoverTitle: "group-hover:text-clay",
-    art: "bg-clay/10",
-    cursor: "#A84F3B",
+    link: "text-[#8c6a2f]",
+    hoverTitle: "group-hover:text-[#8c6a2f]",
+    art: "bg-gold/20",
+    cursor: "#8C6A2F",
   },
 ] as const;
 
@@ -87,7 +88,7 @@ export function WorkCard({
         <h3 className="line-clamp-2 min-h-[4.5rem] font-display text-3xl font-bold leading-[1.125] tracking-tight">
           <Link
             href={href}
-            className={cn("transition", accent.hoverTitle)}
+            className={cn("transition group-hover:underline", accent.link)}
           >
             {project.title}
           </Link>
@@ -95,12 +96,33 @@ export function WorkCard({
         <p className="mt-3 line-clamp-3 min-h-[4.5rem] max-w-lg text-sm leading-6 text-muted-foreground">
           {project.shortInfo}
         </p>
-        {project.tags && project.tags.length ? (
-          <p className="mt-3 truncate font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
-            {project.tags.join(" · ")}
-          </p>
+        {splitTags(project.tags).length ? (
+          <div className="mt-4 flex flex-wrap gap-1.5">
+            {splitTags(project.tags).map((tag) => {
+              const slug = techLogoSlug(tag);
+              return (
+                <span
+                  key={tag}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-ink/15 bg-cream px-2.5 py-1 font-mono text-[10px] uppercase tracking-wide text-ink/70"
+                >
+                  {slug ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={`https://cdn.simpleicons.org/${slug}`}
+                      alt=""
+                      width={14}
+                      height={14}
+                      loading="lazy"
+                      className="h-3.5 w-3.5"
+                    />
+                  ) : null}
+                  {tag}
+                </span>
+              );
+            })}
+          </div>
         ) : (
-          <p className="mt-3 min-h-[1.25rem]" aria-hidden="true" />
+          <p className="mt-4 min-h-[1.75rem]" aria-hidden="true" />
         )}
         <Link
           href={href}

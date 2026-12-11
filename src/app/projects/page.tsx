@@ -24,8 +24,8 @@ export default async function ProjectsPage() {
             </h1>
           </div>
           <p className="max-w-sm text-base leading-7 text-muted-foreground">
-            A selection of web apps, starter templates, and utilities I’ve
-            designed, built, and shipped.
+            Everything here is live. Open a project to read its story, or
+            jump straight to the app.
           </p>
         </div>
       </MotionReveal>

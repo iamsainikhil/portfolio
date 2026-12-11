@@ -11,6 +11,7 @@ import {
   getArticleUIDs,
 } from "@/lib/prismic/queries";
 import { ArticleBody } from "@/components/article-body";
+import { ReadingProgress } from "@/components/reading-progress";
 import { linkResolver } from "@/lib/prismic/client";
 import type { ArticleSlice } from "@/lib/prismic/types";
 import { Badge } from "@/components/ui/badge";
@@ -69,6 +70,7 @@ export default async function ArticlePage({
 
   return (
     <article className="relative mx-auto max-w-7xl px-6 pb-28 pt-24 lg:px-10 lg:pt-32">
+      <ReadingProgress>
       <Link
         href="/blog"
         className="inline-flex items-center gap-2 text-sm font-medium text-moss transition hover:text-terracotta"
@@ -191,6 +193,7 @@ export default async function ArticlePage({
           ) : null}
         </div>
       ) : null}
+      </ReadingProgress>
     </article>
   );
 }

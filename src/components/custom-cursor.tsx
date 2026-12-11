@@ -137,7 +137,11 @@ export function CustomCursor() {
 
       const labelled = target.closest<HTMLElement>("[data-cursor]");
       const labelText = labelled?.dataset.cursor?.trim();
-      const accentHex = labelled?.dataset.cursorAccent?.trim();
+      // Accent may live on an ancestor card (e.g. the MacBook screen
+      // inside a project card carries data-cursor="Scroll" itself).
+      const accentHex =
+        target.closest<HTMLElement>("[data-cursor-accent]")?.dataset
+          .cursorAccent?.trim() || labelled?.dataset.cursorAccent?.trim();
       const accentLum = accentHex ? hexLuminance(accentHex) : null;
       setAccent(
         accentHex && accentLum !== null
@@ -247,8 +251,8 @@ export function CustomCursor() {
         <motion.div
           className="-translate-x-1/2 -translate-y-1/2 rounded-full"
           animate={{
-            width: variant === "label" ? 0 : 8,
-            height: variant === "label" ? 0 : 8,
+            width: variant === "label" ? 0 : 12,
+            height: variant === "label" ? 0 : 12,
             opacity: visible ? 1 : 0,
             backgroundColor: accent?.hex ?? (onDark ? "#FBF8F1" : "#C96F52"),
           }}

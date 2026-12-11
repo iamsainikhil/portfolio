@@ -197,10 +197,10 @@ export default async function Home() {
                 </span>
               </h2>
               <p className="mt-8 max-w-lg text-lg leading-8 text-paper/70">
-                Senior Software Engineer at Squarespace. For the past 8
-                years I’ve built full-stack products from an early-stage
-                startup to an enterprise platform, leading architecture
-                work and shipping developer tooling along the way.
+                Day to day, that means dashboard architecture at
+                Squarespace, experiments with real product questions, and
+                code my teammates can reason about. The rest of the time,
+                I am automating something.
               </p>
               <p className="mt-5 max-w-lg text-lg leading-8 text-paper/70">
                 I believe the best systems are the ones teams can reason

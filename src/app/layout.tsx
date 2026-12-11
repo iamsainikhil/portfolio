@@ -31,8 +31,10 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <link rel="preconnect" href="https://api.fontshare.com" />
-      <link rel="stylesheet" href={FONTSHARE_CSS} />
+      <head>
+        <link rel="preconnect" href="https://api.fontshare.com" />
+        <link rel="stylesheet" href={FONTSHARE_CSS} />
+      </head>
       <body className="bg-cream font-body text-ink antialiased">
         <MotionConfig reducedMotion="user">
           <CustomCursor />
