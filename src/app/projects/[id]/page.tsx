@@ -87,17 +87,20 @@ export default async function ProjectPage({
   const timeline = story[0]?.timeline;
 
   return (
-    <article className="mx-auto max-w-7xl px-6 pb-28 pt-16 lg:px-10 lg:pt-24">
-      <Link
-        href="/projects"
-        className="inline-flex items-center gap-2 text-sm font-medium text-moss transition hover:text-terracotta"
-      >
-        <ArrowLeft className="size-4" />
-        All projects
-      </Link>
+    <article className="mx-auto max-w-7xl px-6 pb-28 pt-24 lg:px-10 lg:pt-32">
+      {/* Single centered column so header, artwork, story, and project
+          navigation all share the same left/right edges. */}
+      <div className="mx-auto max-w-4xl">
+        <Link
+          href="/projects"
+          className="inline-flex items-center gap-2 text-sm font-medium text-moss transition hover:text-terracotta"
+        >
+          <ArrowLeft className="size-4" />
+          All projects
+        </Link>
 
-      <MotionReveal>
-        <div className="mt-10 max-w-3xl">
+        <MotionReveal>
+          <div className="mt-10">
           <div className="flex flex-wrap items-center gap-2">
             {(project.tags ?? []).map((tag) => (
               <Badge
@@ -121,7 +124,7 @@ export default async function ProjectPage({
           <h1 className="mt-6 font-display text-5xl font-bold leading-[.95] tracking-[-.055em] text-ink sm:text-6xl lg:text-7xl">
             {project.title}
           </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">
+          <p className="mt-6 text-lg leading-8 text-muted-foreground">
             {project.shortInfo}
           </p>
 
@@ -170,13 +173,13 @@ export default async function ProjectPage({
               src={project.imageUrl}
               alt={`${project.title} screenshot`}
               priority
-              className="max-w-[860px]"
+              className="max-w-4xl"
             />
           </div>
         </MotionReveal>
       ) : null}
 
-      <div className="mx-auto max-w-3xl">
+      <div>
         {story.map((entry) =>
           entry.data?.length ? (
             <section key={entry.id} className="mt-16">
@@ -260,7 +263,7 @@ export default async function ProjectPage({
       {(prevProject || nextProject) ? (
         <nav
           aria-label="More projects"
-          className="mx-auto mt-20 grid max-w-3xl gap-4 sm:grid-cols-2"
+          className="mt-20 grid gap-4 sm:grid-cols-2"
         >
           {prevProject ? (
             <Link
@@ -295,6 +298,7 @@ export default async function ProjectPage({
           ) : null}
         </nav>
       ) : null}
+      </div>
     </article>
   );
 }

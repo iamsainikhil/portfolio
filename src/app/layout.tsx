@@ -10,7 +10,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Sai Nikhil | Senior Software Engineer",
   description:
-    "Sai Nikhil | Senior Software Engineer with 8 years building high-performance, full-stack web applications. Architecture, experimentation, and AI developer tooling at Squarespace and QOMPLX.",
+    "Sai Nikhil, Senior Software Engineer with 8 years building high-performance, full-stack web applications. Architecture, experimentation, and AI developer tooling at Squarespace and QOMPLX.",
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL || "https://iamsainikhil.com",
   ),

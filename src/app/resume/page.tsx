@@ -5,18 +5,13 @@ import {
   Award,
   BadgeCheck,
   Bot,
-  Compass,
   Download,
   GraduationCap,
-  Layers,
-  PenTool,
-  Rocket,
-  Sparkles,
   Trophy,
-  type LucideIcon,
 } from "lucide-react";
+import { WindingTimeline } from "@/components/winding-timeline";
 import { getAboutCards } from "@/lib/data/firestore";
-import { AWARDS, EXPERIENCE, SKILL_GROUPS } from "@/lib/content";
+import { AWARDS, EXPERIENCE, SKILL_GROUPS, TECH_LOGO_SLUGS } from "@/lib/content";
 import { SITE } from "@/lib/site";
 import { HeroVisual } from "@/components/decorations";
 import { MotionReveal } from "@/components/motion-reveal";
@@ -28,7 +23,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Resume | Sai Nikhil",
   description:
-    "Resume of Sai Nikhil | Senior Software Engineer. Experience at Squarespace and QOMPLX, skills, education, and awards.",
+    "Resume of Sai Nikhil, Senior Software Engineer. Experience at Squarespace and QOMPLX, skills, education, and awards.",
 };
 
 const STATS = [
@@ -36,15 +31,6 @@ const STATS = [
   { value: "+12%", label: "Trial-to-subscription lift", className: "text-moss" },
   { value: "~40%", label: "Faster PR turnaround", className: "text-clay" },
   { value: "63", label: "AI commands shipped", className: "text-terracotta" },
-];
-
-const EXPERIENCE_ICONS: LucideIcon[] = [Sparkles, Layers, PenTool, Compass, Rocket];
-const DOT_CLASSES = [
-  "border-gold",
-  "border-sage",
-  "border-terracotta",
-  "border-moss",
-  "border-clay",
 ];
 
 export default async function ResumePage() {
@@ -60,7 +46,7 @@ export default async function ResumePage() {
       <section className="relative overflow-hidden border-b border-ink/10">
         <div className="absolute -right-24 -top-20 h-96 w-96 rounded-full bg-gold/20 blur-3xl" aria-hidden="true" />
         <div className="absolute bottom-0 left-20 h-80 w-80 rounded-full bg-sage/20 blur-3xl" aria-hidden="true" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-24 lg:grid-cols-[1fr_.8fr] lg:px-10 lg:py-32">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 pb-24 pt-28 lg:grid-cols-[1fr_.8fr] lg:px-10 lg:pb-32 lg:pt-36">
           <div className="relative z-10">
             <MotionReveal y={16}>
               <div className="mb-7 flex items-center gap-3 font-mono text-xs uppercase tracking-[.18em] text-terracotta">
@@ -81,9 +67,9 @@ export default async function ResumePage() {
             </MotionReveal>
             <MotionReveal delay={0.2}>
               <p className="mt-10 max-w-xl text-lg leading-8 text-muted-foreground">
-                I’m Sai Nikhil | a Senior Software Engineer with 8 years of
-                experience building high-performance, full-stack web
-                applications that deliver measurable growth.
+                Senior Software Engineer with 8 years of experience
+                building high-performance, full-stack web applications
+                that deliver measurable growth.
               </p>
             </MotionReveal>
             <MotionReveal delay={0.3}>
@@ -101,8 +87,8 @@ export default async function ResumePage() {
                   Download CV
                   <Download className="size-4" />
                 </a>
-                <a
-                  href={`mailto:${SITE.email}`}
+                <Link
+                  href="/#contact"
                   className={buttonVariants({
                     variant: "outline",
                     className:
@@ -111,7 +97,7 @@ export default async function ResumePage() {
                 >
                   Work together
                   <ArrowUpRight className="size-4" />
-                </a>
+                </Link>
               </div>
             </MotionReveal>
           </div>
@@ -158,7 +144,7 @@ export default async function ResumePage() {
       </section>
 
       {/* ---------- Experience ---------- */}
-      <section id="experience" className="mx-auto max-w-7xl scroll-mt-28 px-6 py-28 lg:px-10">
+      <section id="experience" className="mx-auto max-w-7xl px-6 py-28 lg:px-10">
         <MotionReveal>
           <div className="mb-16 flex flex-col justify-between gap-7 md:flex-row md:items-end">
             <div>
@@ -180,134 +166,16 @@ export default async function ResumePage() {
           </div>
         </MotionReveal>
 
-        <div className="relative">
-          <svg
-            aria-hidden="true"
-            className="absolute left-[23px] top-8 hidden h-[calc(100%-64px)] w-28 md:block"
-            viewBox="0 0 96 700"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            preserveAspectRatio="none"
-          >
-            <path
-              d="M26 0C75 75 16 131 55 196C88 252 16 309 47 370C79 431 15 496 51 700"
-              stroke="#91A889"
-              strokeWidth="3"
-              strokeLinecap="round"
-              className="line-draw"
-            />
-          </svg>
-
-          <div className="relative space-y-6 md:space-y-0">
-            {EXPERIENCE.map((entry, index) => {
-              const Icon = EXPERIENCE_ICONS[index % EXPERIENCE_ICONS.length];
-              const highlight = index === 0;
-              return (
-                <MotionReveal key={`${entry.company}-${entry.role}`} delay={0.05}>
-                  <article
-                    className={cn(
-                      "grid gap-5 pt-6 md:grid-cols-[170px_1fr] md:items-start md:pl-40",
-                      index === 0 ? "pt-0 md:pt-0" : "md:pt-16",
-                    )}
-                  >
-                    <div
-                      className={cn(
-                        "pt-2 font-mono text-xs",
-                        highlight ? "text-terracotta" : "text-muted-foreground",
-                      )}
-                    >
-                      {entry.period}
-                    </div>
-                    <div
-                      className={cn(
-                        "relative rounded-[1.75rem] p-8 transition hover:-translate-y-1 hover:shadow-xl",
-                        highlight
-                          ? "bg-moss text-paper shadow-sm"
-                          : index % 2 === 1
-                            ? "border border-ink/10 bg-paper"
-                            : "border border-ink/10 bg-cream",
-                      )}
-                    >
-                      <span
-                        aria-hidden="true"
-                        className={cn(
-                          "absolute -left-[132px] top-9 hidden h-5 w-5 rounded-full border-4 bg-cream md:block",
-                          DOT_CLASSES[index % DOT_CLASSES.length],
-                        )}
-                      />
-                      <div className="flex flex-wrap items-start justify-between gap-4">
-                        <div>
-                          <div
-                            className={cn(
-                              "mb-3 font-mono text-[10px] uppercase tracking-widest",
-                              highlight ? "text-[#efd9a7]" : "text-muted-foreground",
-                            )}
-                          >
-                            {entry.company}
-                          </div>
-                          <h3
-                            className={cn(
-                              "font-display text-3xl font-bold",
-                              !highlight && "text-ink",
-                            )}
-                          >
-                            {entry.role}
-                          </h3>
-                        </div>
-                        <Icon
-                          className={cn(
-                            "size-6",
-                            highlight
-                              ? "text-[#efd9a7]"
-                              : index % 2 === 1
-                                ? "text-moss"
-                                : "text-terracotta",
-                          )}
-                          aria-hidden="true"
-                        />
-                      </div>
-                      <p
-                        className={cn(
-                          "mt-5 max-w-3xl leading-7",
-                          highlight ? "text-paper/70" : "text-muted-foreground",
-                        )}
-                      >
-                        {entry.summary}
-                      </p>
-                      <div
-                        className={cn(
-                          "mt-6 flex flex-wrap gap-2 text-xs",
-                          highlight ? "text-paper/75" : "text-moss",
-                        )}
-                      >
-                        {entry.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className={cn(
-                              "rounded-full px-3 py-1.5",
-                              highlight ? "border border-paper/20" : "border border-moss/20",
-                            )}
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </article>
-                </MotionReveal>
-              );
-            })}
-          </div>
-        </div>
+        <WindingTimeline items={EXPERIENCE} variant="resume" />
       </section>
 
       {/* ---------- Tools are seeds (skills taxonomy) ---------- */}
-      <section id="skills" className="scroll-mt-28 border-y border-ink/10 bg-moss text-paper">
+      <section id="skills" className="border-y border-ink/10 bg-moss text-paper">
         <div className="mx-auto grid max-w-7xl gap-16 px-6 py-28 lg:grid-cols-[.8fr_1.2fr] lg:px-10">
           <MotionReveal>
             <div>
               <div className="mb-6 font-mono text-xs uppercase tracking-[.18em] text-[#efd9a7]">
-                02 · Skill garden
+                02 · Skills &amp; tools
               </div>
               <h2 className="font-display text-5xl font-bold leading-none tracking-[-.06em] sm:text-6xl">
                 Tools are
@@ -338,14 +206,28 @@ export default async function ResumePage() {
                     {group.label}
                   </div>
                   <div className="flex flex-wrap gap-2">
-                    {group.items.map((item) => (
-                      <span
-                        key={item}
-                        className="rounded-full border border-paper/20 bg-paper/5 px-3 py-1.5 text-xs text-paper/80"
-                      >
-                        {item}
-                      </span>
-                    ))}
+                    {group.items.map((item) => {
+                      const slug = TECH_LOGO_SLUGS[item];
+                      return (
+                        <span
+                          key={item}
+                          className="inline-flex items-center gap-1.5 rounded-full border border-paper/20 bg-paper/5 px-3 py-1.5 text-xs text-paper/80"
+                        >
+                          {slug ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img
+                              src={`https://cdn.simpleicons.org/${slug}`}
+                              alt=""
+                              width={14}
+                              height={14}
+                              loading="lazy"
+                              className="h-3.5 w-3.5"
+                            />
+                          ) : null}
+                          {item}
+                        </span>
+                      );
+                    })}
                   </div>
                 </div>
               ))}
@@ -355,7 +237,7 @@ export default async function ResumePage() {
       </section>
 
       {/* ---------- Roots / education ---------- */}
-      <section id="education" className="mx-auto max-w-7xl scroll-mt-28 px-6 py-28 lg:px-10">
+      <section id="education" className="mx-auto max-w-7xl px-6 py-28 lg:px-10">
         <MotionReveal>
           <div className="mb-14">
             <div className="mb-5 font-mono text-xs uppercase tracking-[.18em] text-terracotta">
@@ -412,7 +294,7 @@ export default async function ResumePage() {
       </section>
 
       {/* ---------- Awards & notable signals ---------- */}
-      <section id="achievements" className="scroll-mt-28 border-y border-ink/10 bg-gold/10">
+      <section id="achievements" className="border-y border-ink/10 bg-gold/10">
         <div className="mx-auto max-w-7xl px-6 py-28 lg:px-10">
           <MotionReveal>
             <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -429,10 +311,10 @@ export default async function ResumePage() {
                 </h2>
               </div>
               <Link
-                href="/#work"
+                href="/projects"
                 className="inline-flex items-center gap-2 text-sm text-terracotta transition hover:text-clay"
               >
-                See selected work
+                See projects
                 <ArrowUpRight className="size-4" />
               </Link>
             </div>
@@ -499,7 +381,7 @@ export default async function ResumePage() {
       </section>
 
       {/* ---------- Download CTA ---------- */}
-      <section id="resume-download" className="relative scroll-mt-28 overflow-hidden bg-terracotta text-paper">
+      <section id="resume-download" className="relative overflow-hidden bg-terracotta text-paper">
         <div className="absolute -right-24 -top-32 h-96 w-96 rounded-full border border-paper/20" aria-hidden="true" />
         <div className="absolute -bottom-44 left-20 h-96 w-96 rounded-full border border-paper/10" aria-hidden="true" />
         <div className="relative mx-auto max-w-7xl px-6 py-28 lg:px-10">
@@ -531,20 +413,20 @@ export default async function ResumePage() {
                       "min-h-12 gap-4 rounded-full bg-paper px-6 text-sm font-semibold text-terracotta hover:bg-gold hover:text-paper",
                   })}
                 >
-                  Download Sai Nikhil CV
+                  Download CV
                   <Download className="size-4" />
                 </a>
-                <a
-                  href={`mailto:${SITE.email}`}
+                <Link
+                  href="/#contact"
                   className={buttonVariants({
                     variant: "outline",
                     className:
                       "min-h-12 gap-3 rounded-full border-paper/40 bg-transparent px-6 text-sm text-paper hover:border-paper hover:bg-paper/10 hover:text-paper",
                   })}
                 >
-                  {SITE.email}
+                  Send a note
                   <ArrowUpRight className="size-4" />
-                </a>
+                </Link>
               </div>
               {!resumeUrl ? (
                 <p className="mt-5 text-sm text-paper/70">

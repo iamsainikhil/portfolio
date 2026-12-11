@@ -6,7 +6,6 @@ import {
   CodeXml,
   Database,
   FlaskConical,
-  Mail,
   MonitorSmartphone,
   Server,
   Sparkles,
@@ -18,8 +17,10 @@ import {
   ABOUT_INTRO_3,
   ABOUT_VALUES,
   CAPABILITIES,
-  GARDEN_GROUPS,
+  STACK_GROUPS,
+  TECH_LOGO_SLUGS,
 } from "@/lib/content";
+import { TinkerStrip } from "@/components/tinker-strip";
 import { SITE } from "@/lib/site";
 import { HeroWebGL } from "@/components/hero-webgl";
 import { HeroVisual, Squiggle } from "@/components/decorations";
@@ -32,17 +33,17 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "About | Sai Nikhil",
   description:
-    "About Sai Nikhil | Senior Software Engineer at Squarespace. Architecture leadership, experimentation, and AI developer tooling.",
+    "About Sai Nikhil, Senior Software Engineer at Squarespace. Architecture leadership, experimentation, and AI developer tooling.",
 };
 
-const GARDEN_ICONS = [MonitorSmartphone, Server, Database, FlaskConical];
-const GARDEN_CARD_STYLES = [
+const STACK_ICONS = [MonitorSmartphone, Server, Database, FlaskConical];
+const STACK_CARD_STYLES = [
   "bg-paper shadow-sm",
   "bg-gold/20",
   "bg-sage/20",
   "border border-ink/10 bg-cream",
 ];
-const GARDEN_ICON_STYLES = [
+const STACK_ICON_STYLES = [
   "bg-terracotta/15 text-terracotta",
   "bg-gold/25 text-clay",
   "bg-sage/30 text-moss",
@@ -57,37 +58,34 @@ export default async function AboutPage() {
     <>
       {/* ---------- Hero ---------- */}
       <section className="relative overflow-hidden">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-20 lg:grid-cols-[1fr_.9fr] lg:px-10 lg:py-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 pb-20 pt-28 lg:grid-cols-[1fr_.9fr] lg:px-10 lg:pb-24 lg:pt-36">
           <div className="relative z-10">
             <MotionReveal y={16}>
               <div className="mb-8 flex items-center gap-3 text-sm text-moss">
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-sage/20">
                   <Sparkles className="size-3.5" aria-hidden="true" />
                 </span>
-                About Sai Nikhil
+                About
               </div>
             </MotionReveal>
 
             <MotionReveal delay={0.1}>
               <h1 className="max-w-4xl font-display text-6xl font-bold leading-[.92] tracking-[-.065em] text-ink sm:text-7xl lg:text-[7rem]">
-                Who is{" "}
-                <span className="relative inline-block text-terracotta">
-                  Sai?
+                Engineer by{" "}
+                <span className="relative inline-block font-script font-normal tracking-normal text-moss">
+                  trade,
                   <Squiggle path="M4 14C52 4 128 4 214 11" />
                 </span>
                 <br />
-                <span className="font-script font-normal tracking-normal text-moss">
-                  Engineer.
-                </span>{" "}
-                Architect.
+                tinkerer at heart.
               </h1>
             </MotionReveal>
 
             <MotionReveal delay={0.2}>
               <p className="mt-10 max-w-xl text-lg leading-8 text-muted-foreground">
-                I’m Sai Nikhil | a Senior Software Engineer with 8 years of
-                experience building high-performance, full-stack web
-                applications that deliver measurable growth.
+                Senior Software Engineer with 8 years of experience
+                building high-performance, full-stack web applications
+                that deliver measurable growth.
               </p>
             </MotionReveal>
 
@@ -256,7 +254,10 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* ---------- Working garden ---------- */}
+      {/* ---------- Off the clock: tinkering marquee ---------- */}
+      <TinkerStrip />
+
+      {/* ---------- Working stack ---------- */}
       <section className="mx-auto max-w-7xl px-6 py-28 lg:px-10">
         <MotionReveal>
           <div className="mb-14 flex items-end justify-between gap-6">
@@ -267,7 +268,7 @@ export default async function AboutPage() {
               <h2 className="font-display text-5xl font-bold leading-none tracking-[-.055em] text-ink sm:text-6xl">
                 My working{" "}
                 <span className="font-script font-normal tracking-normal text-moss">
-                  garden.
+                  stack.
                 </span>
               </h2>
             </div>
@@ -278,20 +279,20 @@ export default async function AboutPage() {
         </MotionReveal>
 
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {GARDEN_GROUPS.map((group, index) => {
-            const Icon = GARDEN_ICONS[index % GARDEN_ICONS.length];
+          {STACK_GROUPS.map((group, index) => {
+            const Icon = STACK_ICONS[index % STACK_ICONS.length];
             return (
               <MotionReveal key={group.title} delay={index * 0.08}>
                 <div
                   className={cn(
                     "h-full rounded-[1.5rem] p-6 transition hover:-translate-y-1",
-                    GARDEN_CARD_STYLES[index % GARDEN_CARD_STYLES.length],
+                    STACK_CARD_STYLES[index % STACK_CARD_STYLES.length],
                   )}
                 >
                   <div
                     className={cn(
                       "flex h-12 w-12 items-center justify-center rounded-full",
-                      GARDEN_ICON_STYLES[index % GARDEN_ICON_STYLES.length],
+                      STACK_ICON_STYLES[index % STACK_ICON_STYLES.length],
                     )}
                   >
                     <Icon className="size-5" aria-hidden="true" />
@@ -300,18 +301,36 @@ export default async function AboutPage() {
                     {group.title}
                   </h3>
                   <ul className="mt-5 space-y-3">
-                    {group.items.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-center justify-between gap-3 font-mono text-xs text-muted-foreground"
-                      >
-                        {item}
-                        <span
-                          className="h-1.5 w-1.5 shrink-0 rounded-full bg-sage"
-                          aria-hidden="true"
-                        />
-                      </li>
-                    ))}
+                    {group.items.map((item) => {
+                      const slug = TECH_LOGO_SLUGS[item];
+                      return (
+                        <li
+                          key={item}
+                          className="flex items-center gap-3 font-mono text-xs text-ink/80"
+                        >
+                          <span className="flex h-[18px] w-[18px] shrink-0 items-center justify-center">
+                            {slug ? (
+                              // eslint-disable-next-line @next/next/no-img-element
+                              <img
+                                src={`https://cdn.simpleicons.org/${slug}`}
+                                alt=""
+                                width={18}
+                                height={18}
+                                loading="lazy"
+                                className="h-[18px] w-[18px]"
+                              />
+                            ) : (
+                              <CodeXml className="size-4 text-terracotta" aria-hidden="true" />
+                            )}
+                          </span>
+                          <span className="font-medium">{item}</span>
+                          <span
+                            className="ml-auto h-1.5 w-1.5 shrink-0 rounded-full bg-sage"
+                            aria-hidden="true"
+                          />
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               </MotionReveal>
@@ -389,13 +408,13 @@ export default async function AboutPage() {
               </p>
               <div className="mt-10 flex flex-wrap gap-4">
                 <Link
-                  href="/#work"
+                  href="/projects"
                   className={buttonVariants({
                     className:
                       "min-h-12 gap-3 rounded-full bg-paper px-6 text-sm font-semibold text-terracotta hover:bg-gold hover:text-paper",
                   })}
                 >
-                  Selected work
+                  Projects
                   <ArrowUpRight className="size-4" />
                 </Link>
                 <Link
@@ -409,8 +428,8 @@ export default async function AboutPage() {
                   Read my notes
                   <ArrowUpRight className="size-4" />
                 </Link>
-                <a
-                  href={`mailto:${SITE.email}`}
+                <Link
+                  href="/#contact"
                   className={buttonVariants({
                     variant: "outline",
                     className:
@@ -418,8 +437,8 @@ export default async function AboutPage() {
                   })}
                 >
                   Get in touch
-                  <Mail className="size-4" />
-                </a>
+                  <ArrowUpRight className="size-4" />
+                </Link>
               </div>
             </div>
           </MotionReveal>

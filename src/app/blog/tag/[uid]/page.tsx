@@ -13,7 +13,7 @@ export default async function TagPage({
   const articles = await getArticlesByTag(uid);
 
   return (
-    <section className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
+    <section className="mx-auto max-w-7xl px-6 pb-24 pt-28 lg:px-10 lg:pt-32">
       <MotionReveal>
         <div className="mb-5 font-mono text-xs uppercase tracking-[.18em] text-terracotta">
           Notes · Tag

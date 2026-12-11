@@ -25,11 +25,11 @@ export const HERO = {
   titleAccent: "expressive",
   titleScript: "digital systems.",
   subcopy:
-    "Senior Software Engineer with 8 years building high-performance, full-stack web applications, architecture leadership and experimentation that deliver measurable growth.",
+    "Software engineer by trade, tinkerer by nature. I build fast, thoughtful web products, run experiments to make them better, and automate the boring parts with AI along the way.",
   exploring: [
-    { label: "AI developer tooling", dotClass: "bg-terracotta" },
-    { label: "Experimentation at scale", dotClass: "bg-gold" },
-    { label: "Architecture & migrations", dotClass: "bg-sage" },
+    { label: "Home Assistant & smart home", dotClass: "bg-terracotta" },
+    { label: "AI agents & automation", dotClass: "bg-gold" },
+    { label: "Local AI on my NAS", dotClass: "bg-sage" },
   ],
 };
 
@@ -39,26 +39,26 @@ export interface ValueCard {
   icon: LucideIcon;
 }
 
-/** Home “Tech with tenderness.” cards (Superdesign connected-home). */
+/** Home values cards (Superdesign connected-home, rewritten). */
 export const HOME_VALUES: ValueCard[] = [
   {
     title: "Curiosity",
-    copy: "Digging into legacy systems and new platforms alike, always looking for the more interesting question.",
+    copy: "Legacy systems, new platforms, unfamiliar stacks. I start by asking how it actually works, then make it work better.",
     icon: Sparkles,
   },
   {
     title: "Empathy",
-    copy: "Building with the people who use, maintain, and inherit the software, rather than for them.",
+    copy: "Software succeeds when it fits the people who use, operate, and maintain it. I build for all three.",
     icon: HeartHandshake,
   },
   {
     title: "Experimentation",
-    copy: "Shipping experiments that answer real questions, from Statsig A/B tests to AI-assisted workflows.",
+    copy: "If it can be measured, it should be. Experiments at Squarespace turned roadmap guesses into decisions backed by data.",
     icon: Orbit,
   },
   {
     title: "Care",
-    copy: "Performance budgets, accessibility, and code the next engineer can read at 2 a.m.",
+    copy: "Performance budgets, accessibility, tests, and documentation. The unglamorous details that keep systems trustworthy.",
     icon: Leaf,
   },
 ];
@@ -105,23 +105,23 @@ export interface Capability {
 
 export const CAPABILITIES: Capability[] = [
   {
-    title: "Architecture leadership",
-    copy: "RFCs and ADRs that modernize legacy systems, Client Emails rebuilt on React cut component complexity by 59%.",
+    title: "Planning big systems",
+    copy: "Planning the hard parts before building: migrations, redesigns, and systems that stay simple as they grow.",
     icon: Network,
   },
   {
-    title: "Experimentation & growth",
-    copy: "A/B and multivariate experiments across 11 product areas: +12% trial-to-subscription, +8% scheduling funnel.",
+    title: "Testing ideas with real users",
+    copy: "Running experiments and letting the results decide what ships, instead of guessing.",
     icon: TrendingUp,
   },
   {
-    title: "AI developer tooling",
-    copy: "63 custom commands and 26 agent skills adopted by 14 engineers across 3 teams, median PR turnaround down ~40%.",
+    title: "AI that saves real time",
+    copy: "Custom AI tools and shortcuts engineers use daily to review code and ship faster.",
     icon: Bot,
   },
   {
-    title: "Performance & quality",
-    copy: "Bundle and load-time optimization (−65% bundle, −75% load at Pepulab) with Cypress, Playwright, and Lighthouse in the loop.",
+    title: "Fast, reliable products",
+    copy: "Pages that load quickly and keep working, tested the way people actually use them.",
     icon: Gauge,
   },
 ];
@@ -167,13 +167,13 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
 ];
 
-/** Condensed garden cards for the About page (curated from SKILL_GROUPS). */
-export interface GardenGroup {
+/** Condensed stack cards for the About page (curated from SKILL_GROUPS). */
+export interface StackGroup {
   title: string;
   items: string[];
 }
 
-export const GARDEN_GROUPS: GardenGroup[] = [
+export const STACK_GROUPS: StackGroup[] = [
   {
     title: "Frontend",
     items: ["JavaScript", "TypeScript", "React", "Next.js", "Vue.js", "Angular"],
@@ -197,10 +197,12 @@ export interface ExperienceEntry {
   company: string;
   role: string;
   summary: string;
+  /** One or two human sentences about the role (Home timeline). */
+  story?: string;
   tags: string[];
 }
 
-/** Work history from the resume, newest first. Home shows the first four; Resume shows all five. */
+/** Work history from the resume, newest first. Home and Resume both show all five. */
 export const EXPERIENCE: ExperienceEntry[] = [
   {
     period: "Aug 2023 to Present",
@@ -208,6 +210,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
     role: "Senior Software Engineer",
     summary:
       "Leading architectural overhauls of core dashboard UI and high-traffic pages (+12% trial-to-subscription conversions). Authored the RFCs and ADR modernizing legacy Client Emails on React (−59% component complexity, +30% API performance), and shipped an AI developer-tooling kit, 63 custom commands, 26 agent skills, 5 MCP integrations, adopted by 14 engineers across 3 teams, cutting median PR turnaround by ~40%. Mentoring 4 junior engineers; 10+ technical interviews.",
+      story: "I lead dashboard architecture work and the Client Emails modernization, and I built the AI tooling kit my teams now use every day. Mentoring engineers and writing RFCs turned out to be my favorite part of the job.",
     tags: ["React", "RFCs & ADRs", "AI Tooling", "Experimentation"],
   },
   {
@@ -216,6 +219,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
     role: "Software Engineer",
     summary:
       "Built and launched A/B and multivariate experiments across 11 product areas (+8% scheduling funnel conversion). Consolidated 23 legacy flags into 14 Statsig experiments (−20% technical debt), and spearheaded the Acuity client scheduling page revamp across 3 teams, modular customization now used by 45% of customers.",
+      story: "This is where I learned to let data make the call. Running experiments across eleven product areas taught me that a well-run test is worth a hundred opinions.",
     tags: ["Statsig", "A/B Testing", "Experimentation"],
   },
   {
@@ -224,6 +228,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
     role: "Senior Front-End Engineer",
     summary:
       "Migrated 6 Keycloak IAM authentication templates (login, signup, password reset, OAuth, 2FA, email/password update) from FTL to Vue, enabling code splitting and reusable components while improving web performance by 35%.",
+      story: "A short, intense chapter. I rebuilt our authentication screens in Vue in a few months, faster and built from reusable pieces.",
     tags: ["Vue.js", "Keycloak IAM", "Web Performance"],
   },
   {
@@ -232,6 +237,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
     role: "Front-End Engineer",
     summary:
       "Optimized QOMPLX:OS interfaces and account management for enterprise users (+15% interaction speed and design consistency). Unified 40 UI components into a centralized Storybook platform, saving $700/month, created frontend interview questions and take-home exercises, evaluated 30 candidates, and published a UI starter template that onboarded 8 new hires.",
+      story: "I grew up as an engineer here, among other ways by unifying scattered UI pieces into one Storybook and helping hire the next frontend engineers.",
     tags: ["Storybook", "Design Systems", "Mentoring"],
   },
   {
@@ -240,6 +246,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
     role: "Front-End Engineer",
     summary:
       "One of two engineers building a job-posting platform frontend, homepage, authentication pages, and an employer-facing PWA. Cut bundle size by 65% and load times by 75% with lazy loading, caching, and minification, and used RxJS to process data asynchronously in the employer PWA (+17% session performance).",
+      story: "My first engineering job, and still the best seat in the house: one of two engineers shipping a whole job platform, frontend and all.",
     tags: ["PWA", "RxJS", "Performance"],
   },
 ];
@@ -263,3 +270,46 @@ export const AWARDS: AwardEntry[] = [
     copy: "Adapted to 5 team environments and delivered frontend work for 4 products ahead of deadlines.",
   },
 ];
+
+/**
+ * Simple Icons slugs (cdn.simpleicons.org/{slug}) for watershed tech
+ * logos in the stack lists. Verified live at implementation time;
+ * names absent here (AWS, Statsig, Amplitude, Playwright, REST APIs,
+ * microservices) render with a generic icon instead.
+ */
+export const TECH_LOGO_SLUGS: Record<string, string> = {
+  JavaScript: "javascript",
+  TypeScript: "typescript",
+  React: "react",
+  "Next.js": "nextdotjs",
+  "Vue.js": "vuedotjs",
+  Redux: "redux",
+  Angular: "angular",
+  Webpack: "webpack",
+  HTML: "html5",
+  CSS: "css",
+  SCSS: "sass",
+  "Node.js": "nodedotjs",
+  Python: "python",
+  PHP: "php",
+  Laravel: "laravel",
+  GraphQL: "graphql",
+  PostgreSQL: "postgresql",
+  MySQL: "mysql",
+  MongoDB: "mongodb",
+  Firebase: "firebase",
+  Docker: "docker",
+  Terraform: "terraform",
+  "CI/CD": "githubactions",
+  Jenkins: "jenkins",
+  GitHub: "github",
+  Vercel: "vercel",
+  Datadog: "datadog",
+  Sentry: "sentry",
+  Cypress: "cypress",
+  Jest: "jest",
+  "React Testing Library": "testinglibrary",
+  "Google Analytics": "googleanalytics",
+  "New Relic": "newrelic",
+  "Google Cloud Platform": "googlecloud",
+};

@@ -32,6 +32,18 @@ export function SiteHeader() {
     setOpen(false);
   }, [pathname]);
 
+  // Same-page header clicks (e.g. the logo while already home, scrolled
+  // down) do not trigger Next's scroll-to-top, which would leave the
+  // visitor below the hero. Scroll to the top explicitly in that case.
+  const handleTopClick = (hrefPath: string) =>
+    (event: React.MouseEvent) => {
+      if (pathname === hrefPath) {
+        event.preventDefault();
+        setOpen(false);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    };
+
   return (
     <header
       className={cn(
@@ -43,6 +55,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-24 max-w-7xl items-center justify-between px-6 lg:px-10">
         <Link
           href="/"
+          onClick={handleTopClick("/")}
           className="flex items-center gap-3"
           style={{ viewTransitionName: "brand" }}
           aria-label="Sai Nikhil home"
@@ -63,6 +76,7 @@ export function SiteHeader() {
               <Link
                 key={item.label}
                 href={item.href}
+                onClick={handleTopClick(item.href)}
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "group relative transition hover:text-terracotta",
@@ -121,6 +135,7 @@ export function SiteHeader() {
                 <Link
                   key={item.label}
                   href={item.href}
+                  onClick={handleTopClick(item.href)}
                   className={cn(
                     "rounded-full px-4 py-3 font-display text-lg font-semibold text-ink transition hover:bg-terracotta/10 hover:text-terracotta",
                     isActive(pathname, item.activePrefixes) &&

@@ -64,11 +64,11 @@ function ArchiveCard({ item }: { item: BlogListItem }) {
         {item.readLabel || "Note"}
         {item.dateLabel ? ` · ${item.dateLabel}` : ""}
       </div>
-      <h3 className="mt-4 font-display text-3xl font-bold leading-tight tracking-tight text-ink transition group-hover:text-terracotta">
+      <h3 className="mt-4 line-clamp-2 min-h-[4.5rem] font-display text-3xl font-bold leading-tight tracking-tight text-ink transition group-hover:text-terracotta">
         <Link href={`/blog/${item.uid}`}>{item.title}</Link>
       </h3>
       {item.excerpt ? (
-        <p className="mt-4 line-clamp-3 text-sm leading-6 text-muted-foreground">
+        <p className="mt-4 line-clamp-3 min-h-[4.5rem] text-sm leading-6 text-muted-foreground">
           {item.excerpt}
         </p>
       ) : null}
@@ -255,7 +255,7 @@ export function BlogSearch({ items }: { items: BlogListItem[] }) {
         </section>
       ) : items.length ? (
         <>
-          <section id="featured-note" className="mx-auto max-w-7xl scroll-mt-28 px-6 py-24 lg:px-10">
+          <section id="featured-note" className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
             <div className="mb-10 flex items-center justify-between gap-4">
               <div>
                 <div className="mb-4 font-mono text-xs uppercase tracking-[.18em] text-terracotta">
@@ -272,7 +272,7 @@ export function BlogSearch({ items }: { items: BlogListItem[] }) {
             <FeaturedCard item={items[0]} total={items.length} />
           </section>
 
-          <section id="all-notes" className="scroll-mt-28 border-y border-ink/10 bg-gold/10">
+          <section id="all-notes" className="border-y border-ink/10 bg-gold/10">
             <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
               <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
                 <div>

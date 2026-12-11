@@ -68,7 +68,7 @@ export default async function ArticlePage({
     : "";
 
   return (
-    <article className="relative mx-auto max-w-7xl px-6 pb-28 pt-16 lg:px-10 lg:pt-24">
+    <article className="relative mx-auto max-w-7xl px-6 pb-28 pt-24 lg:px-10 lg:pt-32">
       <Link
         href="/blog"
         className="inline-flex items-center gap-2 text-sm font-medium text-moss transition hover:text-terracotta"

@@ -15,12 +15,6 @@ export function SiteFooter() {
         </div>
 
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-paper/60">
-          <a
-            href={`mailto:${SITE.email}`}
-            className="transition hover:text-gold"
-          >
-            {SITE.email}
-          </a>
           {SITE.socials.map((social) => (
             <a
               key={social.label}

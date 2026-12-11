@@ -1,22 +1,19 @@
 import { getProjects } from "@/lib/data/firestore";
 import { MotionReveal } from "@/components/motion-reveal";
 import { WorkCard } from "@/components/work-card";
-import { cn } from "@/lib/utils";
 
 export const revalidate = 60;
-
-const SPANS = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7"];
 
 export default async function ProjectsPage() {
   const projects = await getProjects();
 
   return (
-    <section className="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-28">
+    <section className="mx-auto max-w-7xl px-6 pb-24 pt-28 lg:px-10 lg:pb-28 lg:pt-32">
       <MotionReveal>
         <div className="mb-14 flex flex-col justify-between gap-7 md:flex-row md:items-end">
           <div>
             <div className="mb-5 font-mono text-xs uppercase tracking-[.18em] text-terracotta">
-              01 · Selected work
+              01 · Projects
             </div>
             <h1 className="font-display text-5xl font-bold leading-none tracking-[-.055em] text-ink sm:text-6xl lg:text-7xl">
               Work I’ve
@@ -27,19 +24,18 @@ export default async function ProjectsPage() {
             </h1>
           </div>
           <p className="max-w-sm text-base leading-7 text-muted-foreground">
-            A selection of products, platforms, and developer tools I’ve
+            A selection of web apps, starter templates, and utilities I’ve
             designed, built, and shipped.
           </p>
         </div>
       </MotionReveal>
 
       {projects.length ? (
-        <div className="grid gap-6 lg:grid-cols-12">
+        <div className="grid gap-6 md:grid-cols-2">
           {projects.map((project, index) => (
             <MotionReveal
               key={project.id ?? project.title}
-              delay={(index % 4) * 0.08}
-              className={cn(SPANS[index % SPANS.length])}
+              delay={(index % 2) * 0.08}
             >
               <WorkCard project={project} index={index} />
             </MotionReveal>

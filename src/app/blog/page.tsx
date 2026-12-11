@@ -173,7 +173,7 @@ export default async function BlogPage() {
                 href="/about"
                 className="mt-10 inline-flex items-center gap-4 border-b-2 border-gold pb-3 text-lg text-paper transition hover:text-[#efd9a7]"
               >
-                Meet Sai Nikhil
+                More about me
                 <ArrowUpRight className="size-5" />
               </Link>
             </div>

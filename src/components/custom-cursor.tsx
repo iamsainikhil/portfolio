@@ -37,6 +37,14 @@ function contrastRatio(l1: number, l2: number): number {
 const TERRA_LUM = relativeLuminance(TERRA_RGB);
 const PAPER_LUM = relativeLuminance(PAPER_RGB);
 
+/** Luminance of a #RRGGBB accent (for label text colour choice). */
+function hexLuminance(hex: string): number | null {
+  const match = hex.match(/^#([0-9a-f]{6})$/i);
+  if (!match) return null;
+  const int = Number.parseInt(match[1], 16);
+  return relativeLuminance([(int >> 16) & 255, (int >> 8) & 255, int & 255]);
+}
+
 /**
  * Effective background colour under an element: composites translucent
  * ancestor backgrounds over the cream page base, then picks whichever
@@ -89,6 +97,11 @@ export function CustomCursor() {
   const [variant, setVariant] = useState<CursorVariant>("default");
   const [label, setLabel] = useState("");
   const [theme, setTheme] = useState<CursorTheme>("brand");
+  // Per-element accent from `data-cursor-accent` (e.g. project cards):
+  // recolours the label pill as the pointer crosses cards.
+  const [accent, setAccent] = useState<{ hex: string; darkText: boolean } | null>(
+    null,
+  );
   const lastThemeElementRef = useRef<Element | null>(null);
 
   const x = useMotionValue(-100);
@@ -124,6 +137,13 @@ export function CustomCursor() {
 
       const labelled = target.closest<HTMLElement>("[data-cursor]");
       const labelText = labelled?.dataset.cursor?.trim();
+      const accentHex = labelled?.dataset.cursorAccent?.trim();
+      const accentLum = accentHex ? hexLuminance(accentHex) : null;
+      setAccent(
+        accentHex && accentLum !== null
+          ? { hex: accentHex, darkText: accentLum > 0.35 }
+          : null,
+      );
       if (labelText) {
         setVariant("label");
         setLabel(labelText);
@@ -183,9 +203,10 @@ export function CustomCursor() {
             scale: variant === "pressed" ? 0.85 : 1,
             backgroundColor:
               variant === "label"
-                ? onDark
-                  ? "rgba(251, 248, 241, 0.96)"
-                  : "rgba(168, 75, 59, 0.95)"
+                ? (accent?.hex ??
+                  (onDark
+                    ? "rgba(251, 248, 241, 0.96)"
+                    : "rgba(168, 75, 59, 0.95)"))
                 : variant === "interactive"
                   ? onDark
                     ? "rgba(239, 217, 167, 0.18)"
@@ -208,7 +229,7 @@ export function CustomCursor() {
           <span
             className={cn(
               "whitespace-nowrap px-3 font-mono text-[10px] font-medium uppercase tracking-[.2em] transition-opacity duration-150",
-              onDark ? "text-ink" : "text-paper",
+              accent ? (accent.darkText ? "text-ink" : "text-paper") : onDark ? "text-ink" : "text-paper",
               variant === "label" ? "opacity-100" : "opacity-0",
             )}
           >
@@ -229,7 +250,7 @@ export function CustomCursor() {
             width: variant === "label" ? 0 : 8,
             height: variant === "label" ? 0 : 8,
             opacity: visible ? 1 : 0,
-            backgroundColor: onDark ? "#FBF8F1" : "#C96F52",
+            backgroundColor: accent?.hex ?? (onDark ? "#FBF8F1" : "#C96F52"),
           }}
           transition={{ duration: 0.15 }}
         />

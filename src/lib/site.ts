@@ -22,12 +22,12 @@ export interface NavItem {
 }
 
 /**
- * Matches the Superdesign navigation. Note the absolute anchors:
- * `/#work` and `/#contact` must stay absolute so they work from
- * subpages (/blog, /projects, ...), bare `#contact` breaks there.
+ * Matches the Superdesign navigation. Note the absolute anchor:
+ * `/#contact` must stay absolute so it works from subpages (/blog,
+ * /projects, ...), bare `#contact` breaks there.
  */
 export const NAV_ITEMS: NavItem[] = [
-  { label: "Selected work", href: "/#work", activePrefixes: ["/projects"] },
+  { label: "Projects", href: "/projects", activePrefixes: ["/projects"] },
   { label: "About", href: "/about", activePrefixes: ["/about"] },
   { label: "Notes", href: "/blog", activePrefixes: ["/blog"] },
   { label: "Resume", href: "/resume", activePrefixes: ["/resume"] },

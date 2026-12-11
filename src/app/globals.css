@@ -108,7 +108,13 @@
   }
 
   html {
-    scroll-behavior: smooth;
+    /* No global smooth scrolling: it makes Next's scroll-to-top on
+       page navigation animate through the new page (landing deep
+       below the hero, then flying up). Page navigation lands at the
+       top instantly; same-page header clicks request smooth
+       explicitly. Single offset mechanism for anchor landings
+       (96px sticky header + 16px breathing room). */
+    scroll-padding-top: 7rem;
     background: var(--color-cream);
   }
 
@@ -310,7 +316,7 @@
 }
 
 .project-card:hover .project-art {
-  transform: scale(1.04) rotate(1deg);
+  transform: scale(1.02);
 }
 
 /* Thin branded scrollbar for the scrollable MacBook screens. */
@@ -334,6 +340,27 @@
 
 .project-card:hover .project-link {
   transform: translateX(5px);
+}
+
+/* Infinite marquee (About page tinkering strip). */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 32s linear infinite;
+}
+
+.marquee-hover:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
 }
 
 /* Custom cursor active: hide the native pointer except on form fields

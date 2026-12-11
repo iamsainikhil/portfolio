@@ -17,36 +17,16 @@ import { HeroVisual, Squiggle } from "@/components/decorations";
 import { MotionReveal } from "@/components/motion-reveal";
 import { WorkCard } from "@/components/work-card";
 import { buttonVariants } from "@/components/ui/button";
+import { WindingTimeline } from "@/components/winding-timeline";
 import { cn } from "@/lib/utils";
 
 export const revalidate = 60;
-
-const DOT_CLASSES = ["border-gold", "border-sage", "border-terracotta", "border-moss"];
 
 export default async function Home() {
   const [projects, articles] = await Promise.all([
     getProjects(),
     getArticles(3),
   ]);
-
-  interface TimelineItem {
-    meta: string;
-    title: string;
-    copy: string;
-    href?: string;
-    current?: boolean;
-    tags?: string[];
-  }
-
-  const timeline: TimelineItem[] = EXPERIENCE.slice(0, 4).map(
-    (entry, index) => ({
-      meta: entry.period,
-      title: `${entry.role} · ${entry.company}`,
-      copy: entry.summary,
-      current: index === 0,
-      tags: entry.tags,
-    }),
-  );
 
   const resumeHref = process.env.NEXT_PUBLIC_RESUME_URL || "/resume";
 
@@ -55,7 +35,7 @@ export default async function Home() {
       {/* ---------- Hero ---------- */}
       <section
         id="home"
-        className="relative mx-auto grid min-h-[760px] max-w-7xl items-center gap-10 px-6 py-20 lg:grid-cols-[1fr_.9fr] lg:px-10 lg:py-24"
+        className="relative mx-auto grid min-h-[760px] max-w-7xl items-center gap-10 px-6 pb-20 pt-28 lg:grid-cols-[1fr_.9fr] lg:px-10 lg:pb-24 lg:pt-36"
       >
         <div className="relative z-10">
           <MotionReveal y={16}>
@@ -157,13 +137,13 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ---------- Selected work ---------- */}
-      <section id="work" className="mx-auto max-w-7xl scroll-mt-28 px-6 py-28 lg:px-10">
+      {/* ---------- Projects ---------- */}
+      <section id="work" className="mx-auto max-w-7xl px-6 py-28 lg:px-10">
         <MotionReveal>
           <div className="mb-14 flex flex-col justify-between gap-7 md:flex-row md:items-end">
             <div>
               <div className="mb-5 font-mono text-xs uppercase tracking-[.18em] text-terracotta">
-                01 · Selected work
+                01 · Projects
               </div>
               <h2 className="font-display text-5xl font-bold leading-none tracking-[-.055em] text-ink sm:text-6xl lg:text-7xl">
                 Work I’ve
@@ -174,24 +154,18 @@ export default async function Home() {
               </h2>
             </div>
             <p className="max-w-sm text-base leading-7 text-muted-foreground">
-              A selection of products, platforms, and developer tools I’ve
-              designed, built, and shipped.
+              A selection of web apps, starter templates, and utilities
+              I’ve designed, built, and shipped.
             </p>
           </div>
         </MotionReveal>
 
         {projects.length ? (
-          <div className="grid gap-6 lg:grid-cols-12">
+          <div className="grid gap-6 md:grid-cols-2">
             {projects.slice(0, 4).map((project, index) => (
               <MotionReveal
                 key={project.id ?? project.title}
                 delay={index * 0.08}
-                className={cn(
-                  index === 0 && "lg:col-span-7",
-                  index === 1 && "lg:col-span-5",
-                  index === 2 && "lg:col-span-5",
-                  index === 3 && "lg:col-span-7",
-                )}
               >
                 <WorkCard project={project} index={index} />
               </MotionReveal>
@@ -205,30 +179,34 @@ export default async function Home() {
         )}
       </section>
 
-      {/* ---------- Values (Tech with tenderness) ---------- */}
-      <section id="about" className="relative scroll-mt-28 overflow-hidden bg-moss text-paper">
+      {/* ---------- Values (How I work) ---------- */}
+      <section id="about" className="relative overflow-hidden bg-moss text-paper">
         <div className="absolute -right-24 top-10 h-96 w-96 rounded-full bg-sage/20 blur-3xl" aria-hidden="true" />
         <div className="relative mx-auto grid max-w-7xl gap-16 px-6 py-28 lg:grid-cols-[.9fr_1.1fr] lg:px-10">
           <MotionReveal>
             <div>
               <div className="mb-6 font-mono text-xs uppercase tracking-[.18em] text-[#efd9a7]">
-                02 · About the practice
+                02 · How I work
               </div>
               <h2 className="font-display text-5xl font-bold leading-none tracking-[-.055em] sm:text-6xl">
-                Tech with
+                Engineering
                 <br />
+                with{" "}
                 <span className="font-script font-normal tracking-normal text-[#efd9a7]">
-                  tenderness.
+                  rigor.
                 </span>
               </h2>
               <p className="mt-8 max-w-lg text-lg leading-8 text-paper/70">
-                I’m Sai, a senior software engineer interested in the space
-                between systems and the people who use them.
+                Senior Software Engineer at Squarespace. For the past 8
+                years I’ve built full-stack products from an early-stage
+                startup to an enterprise platform, leading architecture
+                work and shipping developer tooling along the way.
               </p>
               <p className="mt-5 max-w-lg text-lg leading-8 text-paper/70">
-                My work is guided by a simple belief: the most powerful
-                software doesn’t ask people to become more machine-like. It
-                helps them get more done, with clarity.
+                I believe the best systems are the ones teams can reason
+                about: clear RFCs and ADRs up front, measured experiments
+                instead of opinions, and code written for the next
+                engineer who inherits it.
               </p>
               <Link
                 href="/#contact"
@@ -267,12 +245,12 @@ export default async function Home() {
       </section>
 
       {/* ---------- Notes preview ---------- */}
-      <section id="notes" className="mx-auto max-w-7xl scroll-mt-28 px-6 py-28 lg:px-10">
+      <section id="notes" className="mx-auto max-w-7xl px-6 py-28 lg:px-10">
         <MotionReveal>
           <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <div className="mb-5 font-mono text-xs uppercase tracking-[.18em] text-terracotta">
-                03 · Notes from the garden
+                03 · Notes &amp; writing
               </div>
               <h2 className="font-display text-5xl font-bold leading-none tracking-[-.055em] text-ink sm:text-6xl">
                 Thoughts in
@@ -308,8 +286,7 @@ export default async function Home() {
       </section>
 
       {/* ---------- Winding path (real milestones) ---------- */}
-      {timeline.length ? (
-        <section id="resume" className="scroll-mt-28 border-y border-ink/10 bg-gold/10">
+      <section id="resume" className="border-y border-ink/10 bg-gold/10">
           <div className="mx-auto max-w-7xl px-6 py-28 lg:px-10">
             <MotionReveal>
               <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -338,97 +315,12 @@ export default async function Home() {
               </div>
             </MotionReveal>
 
-            <div className="relative">
-              <svg
-                aria-hidden="true"
-                className="absolute left-[22px] top-5 hidden h-[calc(100%-40px)] w-24 md:block"
-                viewBox="0 0 96 600"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                preserveAspectRatio="none"
-              >
-                <path
-                  d="M26 0C75 75 16 131 55 196C88 252 16 309 47 370C79 431 15 496 51 600"
-                  stroke="#91A889"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                />
-              </svg>
-
-              <div className="relative space-y-10 md:space-y-0">
-                {timeline.map((item, index) => (
-                  <MotionReveal key={`${item.title}-${index}`} delay={index * 0.05}>
-                    <div
-                      className={cn(
-                        "grid gap-5 md:grid-cols-[150px_1fr] md:items-start md:pl-36",
-                        index > 0 && "md:pt-16",
-                      )}
-                    >
-                      <div
-                        className={cn(
-                          "pt-1 font-mono text-xs",
-                          item.current ? "text-terracotta" : "text-muted-foreground",
-                        )}
-                      >
-                        {item.meta}
-                      </div>
-                      <div
-                        className={cn(
-                          "relative rounded-[1.5rem] p-7",
-                          item.current
-                            ? "bg-paper shadow-sm"
-                            : "border border-ink/10 bg-cream",
-                        )}
-                      >
-                        <span
-                          aria-hidden="true"
-                          className={cn(
-                            "absolute -left-[121px] top-1/2 hidden h-5 w-5 -translate-y-1/2 rounded-full border-4 bg-cream md:block",
-                            DOT_CLASSES[index % DOT_CLASSES.length],
-                          )}
-                        />
-                        <h3 className="font-display text-2xl font-bold text-ink">
-                          {item.href ? (
-                            <a
-                              href={item.href}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 transition hover:text-terracotta"
-                            >
-                              {item.title}
-                              <ArrowUpRight className="size-5 text-terracotta" />
-                            </a>
-                          ) : (
-                            item.title
-                          )}
-                        </h3>
-                        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
-                          {item.copy}
-                        </p>
-                        {item.tags?.length ? (
-                          <div className="mt-6 flex flex-wrap gap-2 text-xs text-moss">
-                            {item.tags.map((tag) => (
-                              <span
-                                key={tag}
-                                className="rounded-full border border-moss/20 px-3 py-1.5"
-                              >
-                                {tag}
-                              </span>
-                            ))}
-                          </div>
-                        ) : null}
-                      </div>
-                    </div>
-                  </MotionReveal>
-                ))}
-              </div>
-            </div>
+            <WindingTimeline items={EXPERIENCE} variant="home" />
           </div>
-        </section>
-      ) : null}
+      </section>
 
       {/* ---------- Contact ---------- */}
-      <section id="contact" className="relative scroll-mt-28 overflow-hidden bg-terracotta text-paper">
+      <section id="contact" className="relative overflow-hidden bg-terracotta text-paper">
         <div className="absolute -right-20 -top-32 h-96 w-96 rounded-full border border-paper/20" aria-hidden="true" />
         <div className="absolute -bottom-44 left-20 h-96 w-96 rounded-full border border-paper/10" aria-hidden="true" />
         <div className="relative mx-auto grid max-w-7xl gap-14 px-6 py-32 lg:grid-cols-[1.1fr_.9fr] lg:px-10">
@@ -450,13 +342,6 @@ export default async function Home() {
                 modernize, or an experiment worth running? I’d love to hear
                 about it.
               </p>
-              <a
-                href={`mailto:${SITE.email}`}
-                className="mt-10 inline-flex items-center gap-4 border-b-2 border-gold pb-3 text-xl text-paper transition hover:text-[#efd9a7]"
-              >
-                {SITE.email}
-                <ArrowUpRight className="size-5" />
-              </a>
             </div>
           </MotionReveal>
 
