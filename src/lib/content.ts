@@ -175,28 +175,64 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
 ];
 
-/** Condensed stack cards for the About page (curated from SKILL_GROUPS). */
+/**
+ * Stack panels for the About page, rendered as nested stack.json
+ * objects. Subsections mirror the resume skill groups (SKILL_GROUPS)
+ * so every resume skill appears exactly once, nested by kind.
+ */
+interface StackGroupSection {
+  label: string;
+  items: string[];
+}
+
 interface StackGroup {
   title: string;
-  items: string[];
+  sections: StackGroupSection[];
 }
 
 export const STACK_GROUPS: StackGroup[] = [
   {
     title: "Frontend",
-    items: ["JavaScript", "TypeScript", "React", "Next.js", "Vue.js", "Angular"],
+    sections: [
+      { label: "Languages", items: ["JavaScript", "TypeScript"] },
+      {
+        label: "Frameworks & Libraries",
+        items: ["React", "Next.js", "Vue.js", "Redux", "Angular", "Webpack", "HTML", "CSS", "SCSS"],
+      },
+    ],
   },
   {
     title: "Backend & Architecture",
-    items: ["Node.js", "Python", "PHP", "GraphQL", "REST APIs", "Microservices"],
+    sections: [
+      { label: "Languages", items: ["Python", "PHP", "SQL"] },
+      { label: "Runtime & Frameworks", items: ["Node.js", "Laravel"] },
+      { label: "Architecture", items: ["GraphQL", "REST APIs", "Microservices"] },
+    ],
   },
   {
     title: "Data, Cloud & DevOps",
-    items: ["PostgreSQL", "MySQL", "MongoDB", "Firebase", "Google Cloud Platform", "AWS", "Docker", "Terraform", "CI/CD"],
+    sections: [
+      { label: "Databases", items: ["PostgreSQL", "MySQL", "MongoDB", "Firebase"] },
+      { label: "Cloud", items: ["Google Cloud Platform", "AWS"] },
+      { label: "DevOps", items: ["Docker", "Terraform", "CI/CD", "Jenkins", "GitHub", "Vercel"] },
+    ],
   },
   {
     title: "Quality, Experimentation & AI",
-    items: ["Statsig", "A/B Testing", "Datadog", "Sentry", "Cypress", "Jest", "Playwright", "AI tooling"],
+    sections: [
+      {
+        label: "Observability",
+        items: ["Datadog", "New Relic", "Sentry", "Statsig", "Amplitude", "Google Analytics", "A/B Testing"],
+      },
+      {
+        label: "Testing & Performance",
+        items: ["Cypress", "Jest", "React Testing Library", "Playwright", "Lighthouse", "Core Web Vitals"],
+      },
+      {
+        label: "AI & Developer Tooling",
+        items: ["Agentic coding workflows", "Multi-agent orchestration", "Developer tooling"],
+      },
+    ],
   },
 ];
 
@@ -286,7 +322,8 @@ export const AWARDS: AwardEntry[] = [
  * render with a generic icon instead. AWS and Statsig are absent from
  * the current Simple Icons CDN, so proper local files are served from
  * public/tech instead (Simple Icons v13 glyph for AWS, v11 glyph for
- * Playwright, Statsig's own site logo mark, Theme UI's official icon);
+ * Playwright, Statsig's own site logo mark, Theme UI's and Amplitude's
+ * official icons);
  * values
  * starting with "/" are local
  * paths, resolved by simpleIconSrc below.
@@ -319,6 +356,8 @@ export const TECH_LOGO_SLUGS: Record<string, string> = {
   GitHub: "github",
   Vercel: "vercel",
   Datadog: "datadog",
+  Amplitude: "/tech/amplitude.png",
+  Lighthouse: "lighthouse",
   Statsig: "/tech/statsig.svg",
   Sentry: "sentry",
   Cypress: "cypress",

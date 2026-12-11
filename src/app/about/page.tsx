@@ -308,47 +308,62 @@ export default async function AboutPage() {
                     <div className="pl-4">
                       <span className="text-ink/35">{"\""}</span>
                       <span className={accent}>{group.title}</span>
-                      <span className="text-ink/35">{"\": ["}</span>
+                      <span className="text-ink/35">{"\": {"}</span>
                     </div>
-                    <ul className="pl-8">
-                      {group.items.map((item, itemIndex) => {
-                        const slug = TECH_LOGO_SLUGS[item];
-                        return (
-                          <li
-                            key={item}
-                            className="group/item flex items-center gap-2.5 transition duration-300 hover:translate-x-1"
-                          >
-                            <span className="flex h-4 w-4 shrink-0 items-center justify-center transition-transform duration-300 group-hover/item:scale-110">
-                              {slug ? (
-                                // eslint-disable-next-line @next/next/no-img-element
-                                <img
-                                  src={simpleIconSrc(slug)}
-                                  alt=""
-                                  width={16}
-                                  height={16}
-                                  loading="lazy"
-                                  className="h-4 w-4 object-contain"
-                                />
-                              ) : (
-                                <CodeXml
-                                  className="size-3.5 text-terracotta"
-                                  aria-hidden="true"
-                                />
-                              )}
-                            </span>
-                            <span>
-                              <span className="text-ink/35">{"\""}</span>
-                              <span className="text-ink/85">{item}</span>
-                              <span className="text-ink/35">
-                                {"\""}
-                                {itemIndex < group.items.length - 1 ? "," : ""}
-                              </span>
-                            </span>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                    <div className="pl-4 text-ink/35">]</div>
+                    {group.sections.map((section, sectionIndex) => (
+                      <div key={section.label}>
+                        <div className="pl-8">
+                          <span className="text-ink/35">{"\""}</span>
+                          <span className="text-ink/70">{section.label}</span>
+                          <span className="text-ink/35">{"\": ["}</span>
+                        </div>
+                        <ul className="pl-12">
+                          {section.items.map((item, itemIndex) => {
+                            const slug = TECH_LOGO_SLUGS[item];
+                            return (
+                              <li
+                                key={item}
+                                className="group/item flex items-center gap-2.5 transition duration-300 hover:translate-x-1"
+                              >
+                                <span className="flex h-4 w-4 shrink-0 items-center justify-center transition-transform duration-300 group-hover/item:scale-110">
+                                  {slug ? (
+                                    // eslint-disable-next-line @next/next/no-img-element
+                                    <img
+                                      src={simpleIconSrc(slug)}
+                                      alt=""
+                                      width={16}
+                                      height={16}
+                                      loading="lazy"
+                                      className="h-4 w-4 object-contain"
+                                    />
+                                  ) : (
+                                    <CodeXml
+                                      className="size-3.5 text-terracotta"
+                                      aria-hidden="true"
+                                    />
+                                  )}
+                                </span>
+                                <span>
+                                  <span className="text-ink/35">{"\""}</span>
+                                  <span className="text-ink/85">{item}</span>
+                                  <span className="text-ink/35">
+                                    {"\""}
+                                    {itemIndex < section.items.length - 1
+                                      ? ","
+                                      : ""}
+                                  </span>
+                                </span>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                        <div className="pl-8 text-ink/35">
+                          ]
+                          {sectionIndex < group.sections.length - 1 ? "," : ""}
+                        </div>
+                      </div>
+                    ))}
+                    <div className="pl-4 text-ink/35">{"}"}</div>
                     <div className="text-ink/35">{"}"}</div>
                   </div>
                 </div>
