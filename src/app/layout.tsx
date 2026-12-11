@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fira_Code } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { MotionConfig } from "motion/react";
 import { PrismicPreview } from "@prismicio/next";
 import { repositoryName } from "@/lib/prismic/client";
@@ -181,6 +183,8 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
+        <SpeedInsights />
+        <Analytics />
         <PrismicPreview repositoryName={repositoryName} />
       </body>
     </html>
