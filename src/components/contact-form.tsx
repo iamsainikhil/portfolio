@@ -44,7 +44,7 @@ export function ContactForm() {
     return (
       <p className="rounded-2xl border border-dashed border-ink/20 p-5 text-sm text-muted-foreground">
         The contact form lights up once the Firebase env vars from
-        `.env.example` are set — meanwhile, email works.
+        `.env.example` are set, meanwhile, email works.
       </p>
     );
   }
@@ -98,12 +98,12 @@ export function ContactForm() {
       </Button>
       {status === "sent" ? (
         <p className="text-sm font-medium text-moss">
-          Message sent — thank you, I’ll be in touch.
+          Message sent, thank you, I’ll be in touch.
         </p>
       ) : null}
       {status === "error" ? (
         <p className="text-sm font-medium text-destructive">
-          Could not send just now — please try again or use email.
+          Could not send. Please try again or use email.
         </p>
       ) : null}
     </form>

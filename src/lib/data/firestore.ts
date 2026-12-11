@@ -26,7 +26,7 @@ import type {
  * Server data layer for Firestore. Every function mirrors a query the
  * Angular services made (collection names and filters preserved), is
  * safe to call from Server Components, and degrades to null/[] when
- * Firebase env vars are missing or a read fails — so the site renders
+ * Firebase env vars are missing or a read fails, so the site renders
  * (with empty sections) instead of crashing before env is configured.
  *
  * Do NOT import this from Client Components; client writes use
@@ -77,7 +77,7 @@ async function getFirst<T>(path: string): Promise<T | null> {
   return docs[0] ?? null;
 }
 
-/** Angular: AboutService — collection `about` (single-doc content). */
+/** Angular: AboutService, collection `about` (single-doc content). */
 export async function getAbout(): Promise<About | null> {
   if (!isFirebaseConfigured) return null;
   try {
@@ -88,7 +88,7 @@ export async function getAbout(): Promise<About | null> {
   }
 }
 
-/** Angular: AboutService — collection `about-card`. */
+/** Angular: AboutService, collection `about-card`. */
 export async function getAboutCards(): Promise<AboutCard[]> {
   if (!isFirebaseConfigured) return [];
   try {
@@ -99,7 +99,7 @@ export async function getAboutCards(): Promise<AboutCard[]> {
   }
 }
 
-/** Angular: SkillsService — collection `skills` (single-doc content). */
+/** Angular: SkillsService, collection `skills` (single-doc content). */
 export async function getSkills(): Promise<Skills | null> {
   if (!isFirebaseConfigured) return null;
   try {
@@ -110,7 +110,7 @@ export async function getSkills(): Promise<Skills | null> {
   }
 }
 
-/** Angular: AvatarService — collection `avatars`. */
+/** Angular: AvatarService, collection `avatars`. */
 export async function getAvatars(): Promise<Avatar | null> {
   if (!isFirebaseConfigured) return null;
   try {
@@ -121,7 +121,7 @@ export async function getAvatars(): Promise<Avatar | null> {
   }
 }
 
-/** Angular: AchievementsService — `achievements` where display == true. */
+/** Angular: AchievementsService, `achievements` where display == true. */
 export async function getAchievements(
   max?: number,
 ): Promise<Achievement[]> {
@@ -137,7 +137,7 @@ export async function getAchievements(
 }
 
 /**
- * Angular: ProjectsService.getProjectsData —
+ * Angular: ProjectsService.getProjectsData ,
  * `projects` where display == true, orderBy dateAdded desc.
  * Falls back to filtering + in-memory sort if the composite index for
  * (display, dateAdded) is missing in this Firebase project.
@@ -168,7 +168,7 @@ export async function getProjects(): Promise<Project[]> {
   }
 }
 
-/** Angular: ProjectsService.getProjectData — doc `projects/{id}`. */
+/** Angular: ProjectsService.getProjectData, doc `projects/{id}`. */
 export async function getProject(id: string): Promise<Project | null> {
   if (!db) return null;
   try {
@@ -180,7 +180,7 @@ export async function getProject(id: string): Promise<Project | null> {
   }
 }
 
-/** Angular: ProjectsService.getStoryData — subcollection `projects/{id}/story`. */
+/** Angular: ProjectsService.getStoryData, subcollection `projects/{id}/story`. */
 export async function getProjectStory(id: string): Promise<Story[]> {
   if (!isFirebaseConfigured) return [];
   try {
@@ -191,7 +191,7 @@ export async function getProjectStory(id: string): Promise<Story[]> {
   }
 }
 
-/** Angular: LikesCommentsService — subcollection `projects/{id}/likes`. */
+/** Angular: LikesCommentsService, subcollection `projects/{id}/likes`. */
 export async function getProjectLikes(id: string): Promise<Like[]> {
   if (!isFirebaseConfigured) return [];
   try {
@@ -203,7 +203,7 @@ export async function getProjectLikes(id: string): Promise<Like[]> {
 }
 
 /**
- * Angular: LikesCommentsService.getOrderedCommentsData —
+ * Angular: LikesCommentsService.getOrderedCommentsData ,
  * subcollection `projects/{id}/comments` where approved == true.
  */
 export async function getApprovedProjectComments(

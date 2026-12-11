@@ -107,7 +107,7 @@ export default async function Home() {
                     "min-h-12 gap-3 rounded-full border-ink/20 px-6 text-sm hover:border-moss hover:text-moss",
                 })}
               >
-                A little about me
+                More about me
               </Link>
             </div>
           </MotionReveal>
@@ -166,7 +166,7 @@ export default async function Home() {
                 01 · Selected work
               </div>
               <h2 className="font-display text-5xl font-bold leading-none tracking-[-.055em] text-ink sm:text-6xl lg:text-7xl">
-                Things I’ve
+                Work I’ve
                 <br />
                 <span className="font-script font-normal tracking-normal text-moss">
                   helped grow.
@@ -199,7 +199,7 @@ export default async function Home() {
           </div>
         ) : (
           <p className="rounded-3xl border border-dashed border-ink/20 bg-paper p-8 text-sm text-muted-foreground">
-            No projects to show yet — no projects with `display: true` were
+            No projects to show yet, no projects with `display: true` were
             returned from Firestore.
           </p>
         )}
@@ -242,7 +242,7 @@ export default async function Home() {
 
           <div className="relative">
             <div className="mb-6 font-mono text-xs uppercase tracking-[.18em] text-paper/50">
-              The things I bring to the table
+              What I bring to the table
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               {HOME_VALUES.map((value, index) => {

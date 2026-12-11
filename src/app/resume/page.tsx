@@ -26,9 +26,9 @@ import { cn } from "@/lib/utils";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Resume — Sai Nikhil",
+  title: "Resume | Sai Nikhil",
   description:
-    "Resume of Sai Nikhil — Senior Software Engineer. Experience at Squarespace and QOMPLX, skills, education, and awards.",
+    "Resume of Sai Nikhil | Senior Software Engineer. Experience at Squarespace and QOMPLX, skills, education, and awards.",
 };
 
 const STATS = [
@@ -81,7 +81,7 @@ export default async function ResumePage() {
             </MotionReveal>
             <MotionReveal delay={0.2}>
               <p className="mt-10 max-w-xl text-lg leading-8 text-muted-foreground">
-                I’m Sai Nikhil — a Senior Software Engineer with 8 years of
+                I’m Sai Nikhil | a Senior Software Engineer with 8 years of
                 experience building high-performance, full-stack web
                 applications that deliver measurable growth.
               </p>
@@ -175,7 +175,7 @@ export default async function ResumePage() {
             </div>
             <p className="max-w-sm text-base leading-7 text-muted-foreground">
               From a two-person startup frontend to enterprise-scale
-              platforms at Squarespace — here’s the path.
+              platforms at Squarespace, here’s the path.
             </p>
           </div>
         </MotionReveal>
@@ -317,7 +317,7 @@ export default async function ResumePage() {
                 </span>
               </h2>
               <p className="mt-8 max-w-lg text-lg leading-8 text-paper/70">
-                I choose tools based on the problem — engineering rigor
+                I choose tools based on the problem, engineering rigor
                 across architecture, experimentation, and observability,
                 with the judgment to keep systems simple, measurable, and
                 fast.
@@ -421,7 +421,7 @@ export default async function ResumePage() {
                   04 · Awards &amp; honors
                 </div>
                 <h2 className="font-display text-5xl font-bold leading-none tracking-[-.06em] text-ink sm:text-6xl">
-                  A few things
+                  A few milestones
                   <br />
                   <span className="font-script font-normal tracking-normal text-moss">
                     worth noting.
@@ -489,7 +489,7 @@ export default async function ResumePage() {
                 </h3>
                 <p className="mt-4 text-sm leading-6 text-paper/75">
                   63 custom commands, 26 agent skills, and 5 MCP
-                  integrations across 3 teams — median PR turnaround down
+                  integrations across 3 teams, median PR turnaround down
                   by roughly 40%.
                 </p>
               </article>
@@ -549,7 +549,7 @@ export default async function ResumePage() {
               {!resumeUrl ? (
                 <p className="mt-5 text-sm text-paper/70">
                   CV file link activates with the `NEXT_PUBLIC_RESUME_URL`
-                  env var — email works meanwhile.
+                  env var, email works meanwhile.
                 </p>
               ) : null}
             </div>

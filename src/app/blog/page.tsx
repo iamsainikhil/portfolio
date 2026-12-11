@@ -4,7 +4,8 @@ import * as prismic from "@prismicio/client";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { getArticles } from "@/lib/prismic/queries";
 import { BlogSearch, type BlogListItem } from "@/components/blog-search";
-import { NewsletterForm } from "@/components/newsletter-form";
+import { RssSubscribe } from "@/components/rss-subscribe";
+import { SITE_URL } from "@/lib/site";
 import { HeroVisual } from "@/components/decorations";
 import { MotionReveal } from "@/components/motion-reveal";
 import { buttonVariants } from "@/components/ui/button";
@@ -12,7 +13,7 @@ import { buttonVariants } from "@/components/ui/button";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Notes & Blog — Sai Nikhil",
+  title: "Notes & Blog | Sai Nikhil",
   description:
     "Field notes on full-stack engineering, experimentation, architecture, and AI developer tooling.",
 };
@@ -72,7 +73,7 @@ export default async function BlogPage() {
             <MotionReveal delay={0.2}>
               <p className="mt-9 max-w-xl text-lg leading-8 text-muted-foreground">
                 Field notes on full-stack engineering, experimentation,
-                architecture, and AI developer tooling — what shipped,
+                architecture, and AI developer tooling, what shipped,
                 what the data said, and what I’d do differently.
               </p>
             </MotionReveal>
@@ -138,11 +139,12 @@ export default async function BlogPage() {
                   New notes, occasionally.
                 </h2>
                 <p className="mt-4 max-w-xl text-sm leading-6 text-muted-foreground">
-                  No noise, no growth hacks — just thoughtful ideas about
-                  engineering, experimentation, and AI tooling.
+                  No noise, no growth hacks, follow along in your
+                  favorite feed reader. New notes land there
+                  automatically; no email, no tracking.
                 </p>
               </div>
-              <NewsletterForm />
+              <RssSubscribe feedUrl={`${SITE_URL}/feed.xml`} />
             </div>
           </div>
         </MotionReveal>

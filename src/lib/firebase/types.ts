@@ -131,9 +131,3 @@ export interface ContactMessage {
   dateAdded?: string | null;
 }
 
-export interface Subscriber {
-  id?: string;
-  email: string;
-  productSubscribed: string;
-  dateSubscribed?: string | null;
-}

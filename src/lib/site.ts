@@ -1,3 +1,7 @@
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://iamsainikhil.com"
+).replace(/\/+$/, "");
+
 export const SITE = {
   name: "Sai Nikhil",
   fullName: "Sai Nikhil Bheemanathini",
@@ -20,7 +24,7 @@ export interface NavItem {
 /**
  * Matches the Superdesign navigation. Note the absolute anchors:
  * `/#work` and `/#contact` must stay absolute so they work from
- * subpages (/blog, /projects, ...) — bare `#contact` breaks there.
+ * subpages (/blog, /projects, ...), bare `#contact` breaks there.
  */
 export const NAV_ITEMS: NavItem[] = [
   { label: "Selected work", href: "/#work", activePrefixes: ["/projects"] },

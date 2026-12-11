@@ -28,7 +28,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { uid } = await params;
   const article = await getArticle(uid);
-  if (!article) return { title: "Article — Sai Nikhil" };
+  if (!article) return { title: "Article | Sai Nikhil" };
 
   const title = prismic.asText(article.data.title);
   const description = prismic.asText(article.data.excerpt);
@@ -37,7 +37,7 @@ export async function generateMetadata({
     : undefined;
 
   return {
-    title: `${title} — Sai Nikhil`,
+    title: `${title} | Sai Nikhil`,
     description,
     openGraph: { title, description, images: image ? [image] : undefined },
   };

@@ -30,9 +30,9 @@ import { cn } from "@/lib/utils";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "About — Sai Nikhil",
+  title: "About | Sai Nikhil",
   description:
-    "About Sai Nikhil — Senior Software Engineer at Squarespace. Architecture leadership, experimentation, and AI developer tooling.",
+    "About Sai Nikhil | Senior Software Engineer at Squarespace. Architecture leadership, experimentation, and AI developer tooling.",
 };
 
 const GARDEN_ICONS = [MonitorSmartphone, Server, Database, FlaskConical];
@@ -85,7 +85,7 @@ export default async function AboutPage() {
 
             <MotionReveal delay={0.2}>
               <p className="mt-10 max-w-xl text-lg leading-8 text-muted-foreground">
-                I’m Sai Nikhil — a Senior Software Engineer with 8 years of
+                I’m Sai Nikhil | a Senior Software Engineer with 8 years of
                 experience building high-performance, full-stack web
                 applications that deliver measurable growth.
               </p>
@@ -184,7 +184,7 @@ export default async function AboutPage() {
                 <span className="font-script font-normal tracking-normal text-moss">
                   useful
                 </span>{" "}
-                things.
+                software.
               </h2>
               {aboutCard ? (
                 <div className="mt-10 rounded-[1.5rem] border border-ink/10 bg-paper p-6">

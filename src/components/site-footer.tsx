@@ -32,6 +32,9 @@ export function SiteFooter() {
               {social.label}
             </a>
           ))}
+          <a href="/feed.xml" className="transition hover:text-gold">
+            RSS
+          </a>
           <a
             href={SITE.archiveUrl}
             target="_blank"

@@ -47,7 +47,9 @@ Server Components in `src/lib/data/firestore.ts`:
 | `projects/{id}/likes` | `LikesCommentsService` | `getProjectLikes(id)` |
 | `projects/{id}/comments` (`approved == true`) | `LikesCommentsService` | `getApprovedProjectComments(id)` |
 | `contact` (write) | `ContactService.addData()` | contact form (`src/components/contact-form.tsx`) |
-| `subscribers` | `LikesCommentsService.addSubscribersData()` | type defined; no form yet |
+
+Notes are followed via RSS (`/feed.xml`, generated from Prismic), not a
+mailing list — there is intentionally no email subscription.
 
 Document types live in `src/lib/firebase/types.ts` (ported from
 `iamsainikhil.github.io/src/app/shared/models/`, plus fields the old

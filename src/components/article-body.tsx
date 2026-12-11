@@ -7,7 +7,7 @@ import { linkResolver } from "@/lib/prismic/client";
 /**
  * Minimal slice-zone renderer for the legacy blog slices
  * (blog/slices/*), restyled for the light Superdesign theme.
- * Unknown slices render nothing instead of crashing — port richer
+ * Unknown slices render nothing instead of crashing, port richer
  * slice components from the blog repo as needed.
  */
 function RichTextField({ field }: { field: unknown }) {
@@ -148,7 +148,7 @@ export function ArticleBody({ slices }: { slices: ArticleSlice[] }) {
           }
           case "meta_information":
           case "raw_text":
-            // Metadata only / legacy — nothing to render.
+            // Metadata only / legacy, nothing to render.
             return null;
           default:
             return null;

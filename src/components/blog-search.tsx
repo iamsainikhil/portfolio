@@ -27,7 +27,7 @@ function ArchiveCard({ item }: { item: BlogListItem }) {
   return (
     <article
       data-cursor="Read"
-      className="article-card group overflow-hidden rounded-[2rem] border border-ink/10 bg-paper text-ink shadow-sm transition duration-500 hover:-translate-y-1 hover:shadow-xl"
+      className="article-card group flex h-full flex-col overflow-hidden rounded-[2rem] border border-ink/10 bg-paper p-7 text-ink shadow-sm transition duration-500 hover:-translate-y-1 hover:shadow-xl"
     >
       <div className="flex items-center justify-between gap-3">
         <span className="rounded-full bg-terracotta/10 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-terracotta">
@@ -41,7 +41,7 @@ function ArchiveCard({ item }: { item: BlogListItem }) {
       <Link
         href={`/blog/${item.uid}`}
         className="relative my-8 block aspect-[16/10] overflow-hidden rounded-[1.5rem] bg-cream"
-        aria-label={`${item.title} — read note`}
+        aria-label={`${item.title}, read note`}
       >
         {item.imageUrl ? (
           <Image
@@ -74,7 +74,7 @@ function ArchiveCard({ item }: { item: BlogListItem }) {
       ) : null}
       <Link
         href={`/blog/${item.uid}`}
-        className="read-link mt-7 inline-flex items-center gap-2 text-sm font-semibold text-moss transition hover:text-terracotta"
+        className="read-link mt-auto inline-flex items-center gap-2 pt-7 text-sm font-semibold text-moss transition hover:text-terracotta"
       >
         Read note
         <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5" />
@@ -83,53 +83,47 @@ function ArchiveCard({ item }: { item: BlogListItem }) {
   );
 }
 
-// Kept for internal reuse in the featured card's meta row.
-function metaParts(item: BlogListItem): string[] {
-  return [item.categoryLabel, item.readLabel, item.dateLabel].filter(Boolean);
-}
-
 function FeaturedCard({ item, total }: { item: BlogListItem; total: number }) {
+  const meta = [item.readLabel, item.dateLabel].filter(Boolean).join(" · ");
   return (
     <article
       data-cursor="Read"
-      className="group relative overflow-hidden rounded-[2rem] bg-moss text-paper"
+      className="group overflow-hidden rounded-[2rem] border border-ink/10 bg-paper text-ink shadow-sm transition hover:shadow-xl"
     >
-      <div className="grid items-center lg:grid-cols-[1.05fr_.95fr]">
-        <div className="p-8 sm:p-12 lg:p-16">
-          <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-widest text-[#efd9a7]">
-            {metaParts(item).map((part, index) => (
-              <span key={part} className="flex items-center gap-3">
-                {index > 0 ? <span className="text-paper/40">·</span> : null}
-                {part}
+      <div className="grid items-center gap-8 p-7 lg:grid-cols-[1.05fr_.95fr] lg:gap-12 lg:p-10">
+        <div>
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="rounded-full bg-terracotta/10 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-terracotta">
+              {item.categoryLabel}
+            </span>
+            {meta ? (
+              <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                {meta}
               </span>
-            ))}
+            ) : null}
           </div>
-          <h3 className="mt-8 max-w-2xl font-display text-5xl font-bold leading-[.94] tracking-[-.055em] sm:text-6xl">
-            <Link href={`/blog/${item.uid}`} className="transition hover:text-[#efd9a7]">
-              {item.title}
-            </Link>
+          <h3 className="mt-6 font-display text-4xl font-bold leading-[1.02] tracking-[-.04em] transition group-hover:text-terracotta lg:text-5xl">
+            <Link href={`/blog/${item.uid}`}>{item.title}</Link>
           </h3>
           {item.excerpt ? (
-            <p className="mt-7 max-w-xl text-base leading-7 text-paper/70">
+            <p className="mt-5 max-w-xl text-base leading-7 text-muted-foreground">
               {item.excerpt}
             </p>
           ) : null}
           <Link
             href={`/blog/${item.uid}`}
-            className="mt-9 inline-flex items-center gap-3 border-b border-gold pb-2 text-sm font-semibold text-[#efd9a7] transition hover:text-paper"
+            className="mt-8 inline-flex items-center gap-3 border-b-2 border-gold pb-2 text-sm font-semibold text-moss transition hover:text-terracotta"
           >
             Read the full note
-            <ArrowUpRight className="size-4" />
+            <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5" />
           </Link>
         </div>
 
         <Link
           href={`/blog/${item.uid}`}
-          className="relative flex min-h-[320px] items-center justify-center overflow-hidden bg-paper/10 lg:min-h-[420px]"
-          aria-label={`${item.title} — read note`}
+          className="relative block aspect-[16/10] overflow-hidden rounded-[1.5rem] bg-cream"
+          aria-label={`${item.title}, read note`}
         >
-          <div className="absolute -right-[15%] -top-[20%] h-80 w-80 rounded-full bg-sage/30 blur-3xl" aria-hidden="true" />
-          <div className="absolute -bottom-[20%] -left-[10%] h-72 w-72 rounded-full bg-gold/20 blur-3xl" aria-hidden="true" />
           {item.imageUrl ? (
             <Image
               src={item.imageUrl}
@@ -140,17 +134,15 @@ function FeaturedCard({ item, total }: { item: BlogListItem; total: number }) {
               className="article-art object-cover transition duration-700 group-hover:scale-[1.03]"
             />
           ) : (
-            <span className="article-art relative block h-64 w-64 transition duration-700">
-              <span className="absolute left-1/2 top-1/2 h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold/60" />
-              <span className="absolute left-1/2 top-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full border border-paper/50" />
-              <span className="absolute left-1/2 top-1/2 h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-[45%_55%_60%_40%] bg-terracotta shadow-[0_0_45px_rgba(201,111,82,.45)]" />
+            <span className="article-art absolute left-1/2 top-1/2 block h-56 w-56 -translate-x-1/2 -translate-y-1/2 transition duration-700">
+              <span className="absolute left-1/2 top-1/2 h-48 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold/60" />
+              <span className="absolute left-1/2 top-1/2 h-32 w-32 -translate-x-1/2 -translate-y-1/2 rounded-full border border-moss/40" />
+              <span className="absolute left-1/2 top-1/2 h-16 w-16 -translate-x-1/2 -translate-y-1/2 rounded-[45%_55%_60%_40%] bg-terracotta shadow-[0_0_45px_rgba(201,111,82,.45)]" />
             </span>
           )}
         </Link>
       </div>
-      <span className="sr-only">
-        Featured note 1 of {total}
-      </span>
+      <span className="sr-only">Featured note 1 of {total}</span>
     </article>
   );
 }
@@ -257,7 +249,7 @@ export function BlogSearch({ items }: { items: BlogListItem[] }) {
             </div>
           ) : (
             <p className="rounded-3xl border border-dashed border-ink/20 bg-paper p-8 text-sm text-muted-foreground">
-              No notes match — try fewer words or a different tag.
+              No notes match, try fewer words or a different tag.
             </p>
           )}
         </section>

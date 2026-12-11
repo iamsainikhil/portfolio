@@ -45,7 +45,7 @@ export function SiteHeader() {
           href="/"
           className="flex items-center gap-3"
           style={{ viewTransitionName: "brand" }}
-          aria-label="Sai Nikhil — home"
+          aria-label="Sai Nikhil home"
         >
           <LogoMark className="h-11 w-11" />
           <span className="font-display text-lg font-bold tracking-tight text-ink">

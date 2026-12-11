@@ -9,7 +9,7 @@ interface MacbookScreenshotProps {
 }
 
 /**
- * Full-page screenshot inside a static MacBook frame — the treatment
+ * Full-page screenshot inside a static MacBook frame, the treatment
  * the old Angular portfolio used (`app-devices`): the gold MacBook
  * mockup (hollow screen) overlaid on the screenshot, which scrolls
  * vertically inside the screen. Frame aspect is fixed, so cards stay
@@ -28,7 +28,7 @@ export function MacbookScreenshot({
         data-cursor="Scroll"
         tabIndex={0}
         role="region"
-        aria-label={`${alt} — scrollable screenshot`}
+        aria-label={`${alt}, scrollable screenshot`}
         className="macbook-screen absolute left-[12%] top-[6.25%] z-0 h-[80%] w-[76%] overflow-x-hidden overflow-y-auto bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
       >
         <Image

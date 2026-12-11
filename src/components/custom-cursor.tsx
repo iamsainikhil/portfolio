@@ -1,30 +1,95 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useSpring } from "motion/react";
 import { cn } from "@/lib/utils";
 
 type CursorVariant = "default" | "interactive" | "label" | "pressed";
+/** "brand" = terracotta dot for light surfaces; "paper" = paper dot for dark/saturated ones. */
+type CursorTheme = "brand" | "paper";
+
+const TERRA_RGB: [number, number, number] = [201, 111, 82];
+const PAPER_RGB: [number, number, number] = [251, 248, 241];
+const CREAM_RGB: [number, number, number] = [245, 239, 229];
+
+function parseColor(color: string): [number, number, number, number] | null {
+  const match = color.match(/rgba?\(([^)]+)\)/);
+  if (!match) return null;
+  const parts = match[1].split(",").map((part) => Number.parseFloat(part));
+  if (parts.length < 3 || parts.some(Number.isNaN)) return null;
+  return [parts[0], parts[1], parts[2], parts[3] ?? 1];
+}
+
+function relativeLuminance([r, g, b]: [number, number, number]): number {
+  const linear = (channel: number) => {
+    const c = channel / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
+}
+
+function contrastRatio(l1: number, l2: number): number {
+  const lighter = Math.max(l1, l2);
+  const darker = Math.min(l1, l2);
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+const TERRA_LUM = relativeLuminance(TERRA_RGB);
+const PAPER_LUM = relativeLuminance(PAPER_RGB);
 
 /**
- * Custom dynamic pointer cursor (see revamp plan §1.4):
- * - a terracotta dot that tracks the pointer instantly,
- * - a moss ring that trails it on a spring,
+ * Effective background colour under an element: composites translucent
+ * ancestor backgrounds over the cream page base, then picks whichever
+ * cursor colour (terracotta or paper) contrasts more against it.
+ * This keeps the cursor visible on cream, paper, terracotta, moss,
+ * gold, sage, ink, and dark card surfaces alike.
+ */
+function themeForElement(element: Element): CursorTheme {
+  const layers: Array<[number, number, number, number]> = [];
+  let node: Element | null = element;
+  while (node) {
+    const bg = parseColor(getComputedStyle(node).backgroundColor);
+    if (bg && bg[3] > 0) {
+      layers.push(bg);
+      if (bg[3] >= 1) break;
+    }
+    node = node.parentElement;
+  }
+
+  let [r, g, b] = CREAM_RGB;
+  for (const [lr, lg, lb, alpha] of [...layers].reverse()) {
+    r = lr * alpha + r * (1 - alpha);
+    g = lg * alpha + g * (1 - alpha);
+    b = lb * alpha + b * (1 - alpha);
+  }
+
+  const bgLum = relativeLuminance([r, g, b]);
+  return contrastRatio(PAPER_LUM, bgLum) >= contrastRatio(TERRA_LUM, bgLum)
+    ? "paper"
+    : "brand";
+}
+
+/**
+ * Custom dynamic pointer cursor:
+ * - a dot that tracks the pointer instantly,
+ * - a ring that trails it on a spring,
  * - the ring expands (interactive), shows a label pill on elements
  *   with `data-cursor="View"`/`"Read"` etc., and compresses on press.
+ * - colours adapt to the surface under the pointer (see themeForElement).
  *
  * Active only on fine-pointer devices without reduced-motion;
  * everywhere else (touch, reduced motion) it renders nothing and the
  * native cursor is untouched. While active, the native cursor is
- * hidden via the `custom-cursor-active` class in globals.css — except
- * over form fields, where CSS restores it so text editing keeps its
- * I-beam.
+ * hidden via the `custom-cursor-active` class in globals.css, except
+ * over form fields, where CSS restores it for text editing.
  */
 export function CustomCursor() {
   const [enabled, setEnabled] = useState(false);
   const [visible, setVisible] = useState(false);
   const [variant, setVariant] = useState<CursorVariant>("default");
   const [label, setLabel] = useState("");
+  const [theme, setTheme] = useState<CursorTheme>("brand");
+  const lastThemeElementRef = useRef<Element | null>(null);
 
   const x = useMotionValue(-100);
   const y = useMotionValue(-100);
@@ -45,6 +110,12 @@ export function CustomCursor() {
       x.set(event.clientX);
       y.set(event.clientY);
       setVisible(true);
+
+      const target = event.target as Element | null;
+      if (target && target !== lastThemeElementRef.current) {
+        lastThemeElementRef.current = target;
+        setTheme(themeForElement(target));
+      }
     };
 
     const onPointerOver = (event: PointerEvent) => {
@@ -92,6 +163,8 @@ export function CustomCursor() {
 
   if (!enabled) return null;
 
+  const onDark = theme === "paper";
+
   return (
     <>
       {/* Trailing ring / label pill */}
@@ -110,23 +183,32 @@ export function CustomCursor() {
             scale: variant === "pressed" ? 0.85 : 1,
             backgroundColor:
               variant === "label"
-                ? "rgba(168, 75, 59, 0.95)"
+                ? onDark
+                  ? "rgba(251, 248, 241, 0.96)"
+                  : "rgba(168, 75, 59, 0.95)"
                 : variant === "interactive"
-                  ? "rgba(201, 111, 82, 0.14)"
-                  : "rgba(82, 107, 83, 0)",
+                  ? onDark
+                    ? "rgba(239, 217, 167, 0.18)"
+                    : "rgba(201, 111, 82, 0.14)"
+                  : "rgba(0, 0, 0, 0)",
             borderColor:
               variant === "label"
-                ? "rgba(168, 75, 59, 0)"
+                ? "rgba(0, 0, 0, 0)"
                 : variant === "interactive"
-                  ? "rgba(201, 111, 82, 0.55)"
-                  : "rgba(82, 107, 83, 0.45)",
+                  ? onDark
+                    ? "rgba(239, 217, 167, 0.9)"
+                    : "rgba(201, 111, 82, 0.55)"
+                  : onDark
+                    ? "rgba(239, 217, 167, 0.75)"
+                    : "rgba(82, 107, 83, 0.45)",
           }}
           transition={{ type: "spring", stiffness: 320, damping: 26 }}
           style={{ borderWidth: 1.5, borderStyle: "solid" }}
         >
           <span
             className={cn(
-              "whitespace-nowrap px-3 font-mono text-[10px] font-medium uppercase tracking-[.2em] text-paper transition-opacity duration-150",
+              "whitespace-nowrap px-3 font-mono text-[10px] font-medium uppercase tracking-[.2em] transition-opacity duration-150",
+              onDark ? "text-ink" : "text-paper",
               variant === "label" ? "opacity-100" : "opacity-0",
             )}
           >
@@ -142,11 +224,12 @@ export function CustomCursor() {
         style={{ x, y }}
       >
         <motion.div
-          className="-translate-x-1/2 -translate-y-1/2 rounded-full bg-terracotta"
+          className="-translate-x-1/2 -translate-y-1/2 rounded-full"
           animate={{
             width: variant === "label" ? 0 : 8,
             height: variant === "label" ? 0 : 8,
             opacity: visible ? 1 : 0,
+            backgroundColor: onDark ? "#FBF8F1" : "#C96F52",
           }}
           transition={{ duration: 0.15 }}
         />

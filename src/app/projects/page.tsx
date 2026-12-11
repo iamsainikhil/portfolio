@@ -19,7 +19,7 @@ export default async function ProjectsPage() {
               01 · Selected work
             </div>
             <h1 className="font-display text-5xl font-bold leading-none tracking-[-.055em] text-ink sm:text-6xl lg:text-7xl">
-              Things I’ve
+              Work I’ve
               <br />
               <span className="font-script font-normal tracking-normal text-moss">
                 helped grow.

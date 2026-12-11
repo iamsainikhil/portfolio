@@ -6,7 +6,7 @@ import { useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 
 // three.js (via the R3F scene) only ever loads on the client, in its
-// own async chunk — see revamp plan §1.4. `ssr: false` is valid here
+// own async chunk, see revamp plan §1.4. `ssr: false` is valid here
 // because this wrapper is a Client Component (Next.js lazy-loading docs).
 const HeroWebGLScene = dynamic(() => import("./hero-webgl-scene"), {
   ssr: false,

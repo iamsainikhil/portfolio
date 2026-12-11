@@ -1,0 +1,71 @@
+"use client";
+
+import { useState } from "react";
+import { Check, Copy, Rss } from "lucide-react";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
+/**
+ * RSS subscribe bar for the notes newsletter card: a subscribe button
+ * pointing at /feed.xml plus a copyable feed URL. There is no mailing
+ * list, readers subscribe in their own feed reader.
+ */
+export function RssSubscribe({ feedUrl }: { feedUrl: string }) {
+  const [copied, setCopied] = useState(false);
+
+  async function copyFeedUrl() {
+    try {
+      await navigator.clipboard.writeText(feedUrl);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard unavailable (permissions/insecure context), the URL
+      // is visible in the bar for manual copying.
+      setCopied(false);
+    }
+  }
+
+  return (
+    <div className="w-full max-w-md">
+      <div className="flex items-center gap-2 rounded-full border border-ink/15 bg-cream p-1.5">
+        <a
+          href={feedUrl}
+          className={buttonVariants({
+            className:
+              "min-h-11 shrink-0 gap-2 rounded-full bg-terracotta px-5 text-sm font-semibold text-paper hover:bg-clay",
+          })}
+        >
+          <Rss className="size-4" aria-hidden="true" />
+          Subscribe via RSS
+        </a>
+        <span
+          className="min-w-0 flex-1 truncate px-2 font-mono text-xs text-muted-foreground"
+          title={feedUrl}
+        >
+          {feedUrl.replace(/^https?:\/\//, "")}
+        </span>
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          onClick={copyFeedUrl}
+          aria-label={copied ? "Feed URL copied" : "Copy feed URL"}
+          title={copied ? "Copied" : "Copy feed URL"}
+          className="size-9 shrink-0 rounded-full text-moss hover:bg-terracotta/10 hover:text-terracotta"
+        >
+          {copied ? (
+            <Check className="size-4 text-moss" aria-hidden="true" />
+          ) : (
+            <Copy className="size-4" aria-hidden="true" />
+          )}
+        </Button>
+      </div>
+      <span aria-live="polite" className="sr-only">
+        {copied ? "Feed URL copied to clipboard" : ""}
+      </span>
+      <p className={cn("mt-3 text-xs text-muted-foreground transition-opacity", copied ? "opacity-100" : "opacity-0")}>
+        Feed URL copied, paste it into your reader.
+      </p>
+    </div>
+  );
+}

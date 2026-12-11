@@ -37,7 +37,7 @@ export async function generateMetadata({
   const { id } = await params;
   const project = await getProject(id);
   return {
-    title: project ? `${project.title} — Sai Nikhil` : "Project — Sai Nikhil",
+    title: project ? `${project.title} | Sai Nikhil` : "Project | Sai Nikhil",
     description: project?.shortInfo,
     openGraph: project?.imageUrl
       ? { images: [project.imageUrl] }

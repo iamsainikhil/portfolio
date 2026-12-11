@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Personal logo mark: a terminal-style `<S>` — code brackets around an
+ * Personal logo mark: a terminal-style `<S>`, code brackets around an
  * S drawn with circuit-node terminals, on a terracotta squircle.
  * Evolved from the old portfolio's code-window logo (window chrome +
  * `</>`), simplified into a bold glyph that stays legible from

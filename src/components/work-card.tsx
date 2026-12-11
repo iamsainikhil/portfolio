@@ -95,7 +95,7 @@ export function WorkCard({
       <Link
         href={href}
         className="relative z-10 my-10 block"
-        aria-label={`${project.title} — view case study`}
+        aria-label={`${project.title}, view case study`}
       >
         {project.imageUrl ? (
           <MacbookScreenshot
