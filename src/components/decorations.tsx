@@ -1,3 +1,4 @@
+import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /** Gold hand-drawn underline used under hero accent words (from the drafts). */
@@ -49,6 +50,30 @@ export function LeafSprig({ className }: { className?: string }) {
         opacity=".45"
       />
     </svg>
+  );
+}
+
+/**
+ * The one hero eyebrow used above every page h1: a Lucide icon in a
+ * sage circle plus a plain sentence-case label (no numbers, no mono).
+ * Home/About/Blog/Resume/Projects/category/tag all use this so the
+ * page headers read as one system. Section eyebrows below the hero
+ * keep the separate mono style.
+ */
+export function HeroEyebrow({
+  icon: Icon,
+  children,
+}: {
+  icon: LucideIcon;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="mb-8 flex items-center gap-3 text-sm text-moss">
+      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-sage/20">
+        <Icon className="size-3.5" aria-hidden="true" />
+      </span>
+      {children}
+    </div>
   );
 }
 

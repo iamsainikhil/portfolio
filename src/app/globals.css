@@ -14,6 +14,8 @@
   --color-sage: #91a889;
   --color-moss: #526b53;
   --color-gold: #c39a4a;
+  /* Light sand-gold: accent text/icons on dark moss/ink sections. */
+  --color-sand: #efd9a7;
   --color-ink: #28342d;
   /* NOTE: no --color-muted token here — in Tailwind v4 that name maps to
      shadcn's --muted surface colour. Secondary text uses the shadcn
@@ -340,6 +342,26 @@
 
 .project-card:hover .project-link {
   transform: translateX(5px);
+}
+
+/* Footer gradient drift (per-page animated gradient + gradient text). */
+.footer-gradient {
+  background-size: 220% 220%;
+  animation: footer-shift 12s ease-in-out infinite alternate;
+}
+
+.footer-gradient-text {
+  background-size: 200% 200%;
+  animation: footer-shift 6s ease-in-out infinite alternate;
+}
+
+@keyframes footer-shift {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
 }
 
 /* Infinite marquee (About page tinkering strip). */

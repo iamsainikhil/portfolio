@@ -1,5 +1,7 @@
+import { Hash } from "lucide-react";
 import { getArticlesByTag } from "@/lib/prismic/queries";
 import { ArticleCard } from "@/components/article-card";
+import { HeroEyebrow } from "@/components/decorations";
 import { MotionReveal } from "@/components/motion-reveal";
 
 export const revalidate = 60;
@@ -15,9 +17,7 @@ export default async function TagPage({
   return (
     <section className="mx-auto max-w-7xl px-6 pb-24 pt-28 lg:px-10 lg:pt-32">
       <MotionReveal>
-        <div className="mb-5 font-mono text-xs uppercase tracking-[.18em] text-terracotta">
-          Notes · Tag
-        </div>
+        <HeroEyebrow icon={Hash}>Notes · Tag</HeroEyebrow>
         <h1 className="font-display text-5xl font-bold leading-none tracking-[-.055em] text-ink sm:text-6xl">
           #{uid}
         </h1>

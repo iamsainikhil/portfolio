@@ -1,6 +1,8 @@
+import { Layers } from "lucide-react";
 import { getProjects } from "@/lib/data/firestore";
 import { MotionReveal } from "@/components/motion-reveal";
 import { WorkCard } from "@/components/work-card";
+import { HeroEyebrow, Squiggle } from "@/components/decorations";
 
 export const revalidate = 60;
 
@@ -12,14 +14,13 @@ export default async function ProjectsPage() {
       <MotionReveal>
         <div className="mb-14 flex flex-col justify-between gap-7 md:flex-row md:items-end">
           <div>
-            <div className="mb-5 font-mono text-xs uppercase tracking-[.18em] text-terracotta">
-              01 · Projects
-            </div>
+            <HeroEyebrow icon={Layers}>Projects</HeroEyebrow>
             <h1 className="font-display text-5xl font-bold leading-none tracking-[-.055em] text-ink sm:text-6xl lg:text-7xl">
               Work I’ve
               <br />
-              <span className="font-script font-normal tracking-normal text-moss">
+              <span className="relative inline-block font-script font-normal tracking-normal text-moss">
                 helped grow.
+                <Squiggle className="-bottom-6" />
               </span>
             </h1>
           </div>

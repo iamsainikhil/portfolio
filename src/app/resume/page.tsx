@@ -7,13 +7,14 @@ import {
   Bot,
   Download,
   GraduationCap,
+  Route,
   Trophy,
 } from "lucide-react";
 import { WindingTimeline } from "@/components/winding-timeline";
 import { getAboutCards } from "@/lib/data/firestore";
 import { AWARDS, EXPERIENCE, SKILL_GROUPS, TECH_LOGO_SLUGS } from "@/lib/content";
 import { SITE } from "@/lib/site";
-import { HeroVisual } from "@/components/decorations";
+import { HeroEyebrow, HeroVisual, Squiggle } from "@/components/decorations";
 import { HeroWebGL } from "@/components/hero-webgl";
 import { MotionReveal } from "@/components/motion-reveal";
 import { buttonVariants } from "@/components/ui/button";
@@ -49,17 +50,15 @@ export default async function ResumePage() {
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 pb-24 pt-28 lg:grid-cols-[1fr_.8fr] lg:px-10 lg:pb-32 lg:pt-36">
           <div className="relative z-10">
             <MotionReveal y={16}>
-              <div className="mb-7 flex items-center gap-3 font-mono text-xs uppercase tracking-[.18em] text-terracotta">
-                <span className="h-2 w-2 rounded-full bg-terracotta" />
-                04 · The path so far
-              </div>
+              <HeroEyebrow icon={Route}>The path so far</HeroEyebrow>
             </MotionReveal>
             <MotionReveal delay={0.1}>
               <h1 className="max-w-4xl font-display text-6xl font-bold leading-[.9] tracking-[-.07em] text-ink sm:text-7xl lg:text-[7.8rem]">
                 A living
                 <br />
-                <span className="font-script font-normal tracking-normal text-moss">
+                <span className="relative inline-block font-script font-normal tracking-normal text-moss">
                   record
+                  <Squiggle />
                 </span>
                 <br />
                 of the work.
@@ -152,7 +151,7 @@ export default async function ResumePage() {
           <div className="mb-16 flex flex-col justify-between gap-7 md:flex-row md:items-end">
             <div>
               <div className="mb-5 font-mono text-xs uppercase tracking-[.18em] text-terracotta">
-                01 · Experience
+                Experience
               </div>
               <h2 className="font-display text-5xl font-bold leading-none tracking-[-.06em] text-ink sm:text-6xl">
                 The work
@@ -178,13 +177,13 @@ export default async function ResumePage() {
         <div className="mx-auto grid max-w-7xl gap-16 px-6 py-28 lg:grid-cols-[.8fr_1.2fr] lg:px-10">
           <MotionReveal>
             <div>
-              <div className="mb-6 font-mono text-xs uppercase tracking-[.18em] text-[#efd9a7]">
-                02 · Skills &amp; tools
+              <div className="mb-6 font-mono text-xs uppercase tracking-[.18em] text-sand">
+                Skills &amp; tools
               </div>
               <h2 className="font-display text-5xl font-bold leading-none tracking-[-.06em] sm:text-6xl">
                 Tools are
                 <br />
-                <span className="font-script font-normal tracking-normal text-[#efd9a7]">
+                <span className="font-script font-normal tracking-normal text-sand">
                   seeds.
                 </span>
               </h2>
@@ -206,7 +205,7 @@ export default async function ResumePage() {
             <div className="space-y-7">
               {SKILL_GROUPS.map((group) => (
                 <div key={group.label}>
-                  <div className="mb-3 font-mono text-[11px] uppercase tracking-[.18em] text-[#efd9a7]">
+                  <div className="mb-3 font-mono text-[11px] uppercase tracking-[.18em] text-sand">
                     {group.label}
                   </div>
                   <div className="flex flex-wrap gap-2">
@@ -245,7 +244,7 @@ export default async function ResumePage() {
         <MotionReveal>
           <div className="mb-14">
             <div className="mb-5 font-mono text-xs uppercase tracking-[.18em] text-terracotta">
-              03 · Foundations
+              Foundations
             </div>
             <h2 className="font-display text-5xl font-bold leading-none tracking-[-.06em] text-ink sm:text-6xl">
               Where the
@@ -322,7 +321,7 @@ export default async function ResumePage() {
             <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div>
                 <div className="mb-5 font-mono text-xs uppercase tracking-[.18em] text-terracotta">
-                  04 · Awards &amp; honors
+                  Awards &amp; honors
                 </div>
                 <h2 className="font-display text-5xl font-bold leading-none tracking-[-.06em] text-ink sm:text-6xl">
                   A few milestones
@@ -410,13 +409,13 @@ export default async function ResumePage() {
           <MotionReveal>
             <div className="max-w-3xl">
               <div className="mb-6 font-mono text-xs uppercase tracking-[.18em] text-paper/70">
-                05 · Take the next step
+                Take the next step
               </div>
               <h2 className="font-display text-6xl font-bold leading-[.9] tracking-[-.07em] sm:text-8xl">
                 Let’s make
                 <br />
                 something{" "}
-                <span className="font-script font-normal tracking-normal text-[#efd9a7]">
+                <span className="font-script font-normal tracking-normal text-sand">
                   useful.
                 </span>
               </h2>

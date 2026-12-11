@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import * as prismic from "@prismicio/client";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight, NotebookPen } from "lucide-react";
 import { getArticles } from "@/lib/prismic/queries";
 import { BlogSearch, type BlogListItem } from "@/components/blog-search";
 import { RssSubscribe } from "@/components/rss-subscribe";
 import { SITE_URL } from "@/lib/site";
-import { HeroVisual } from "@/components/decorations";
+import { HeroEyebrow, HeroVisual, Squiggle } from "@/components/decorations";
 import { HeroWebGL } from "@/components/hero-webgl";
 import { MotionReveal } from "@/components/motion-reveal";
 import { buttonVariants } from "@/components/ui/button";
@@ -58,16 +58,14 @@ export default async function BlogPage() {
         <div className="grid items-center gap-14 lg:grid-cols-[1fr_.8fr]">
           <div>
             <MotionReveal y={16}>
-              <div className="mb-7 flex items-center gap-3 font-mono text-xs uppercase tracking-[.18em] text-terracotta">
-                <span className="h-2 w-2 rounded-full bg-terracotta" />
-                01 · Notes &amp; Blog
-              </div>
+              <HeroEyebrow icon={NotebookPen}>Notes &amp; Blog</HeroEyebrow>
             </MotionReveal>
             <MotionReveal delay={0.1}>
               <h1 className="max-w-4xl font-display text-6xl font-bold leading-[.9] tracking-[-.065em] text-ink sm:text-7xl lg:text-[7.2rem]">
                 Ideas in{" "}
-                <span className="font-script font-normal tracking-normal text-moss">
+                <span className="relative inline-block font-script font-normal tracking-normal text-moss">
                   motion.
+                  <Squiggle />
                 </span>
               </h1>
             </MotionReveal>
@@ -165,7 +163,7 @@ export default async function BlogPage() {
               <h2 className="font-display text-6xl font-bold leading-[.9] tracking-[-.065em] sm:text-8xl">
                 Want to know
                 <br />
-                <span className="font-script font-normal tracking-normal text-[#efd9a7]">
+                <span className="font-script font-normal tracking-normal text-sand">
                   the person
                 </span>{" "}
                 behind
@@ -174,7 +172,7 @@ export default async function BlogPage() {
               </h2>
               <Link
                 href="/about"
-                className="mt-10 inline-flex items-center gap-4 border-b-2 border-gold pb-3 text-lg text-paper transition hover:text-[#efd9a7]"
+                className="mt-10 inline-flex items-center gap-4 border-b-2 border-gold pb-3 text-lg text-paper transition hover:text-sand"
               >
                 More about me
                 <ArrowUpRight className="size-5" />

@@ -205,7 +205,7 @@ export function WindingTimeline({ items, variant }: WindingTimelineProps) {
                       <div
                         className={cn(
                           "mb-3 font-mono text-[10px] uppercase tracking-widest",
-                          highlight ? "text-[#efd9a7]" : "text-muted-foreground",
+                          highlight ? "text-sand" : "text-muted-foreground",
                         )}
                       >
                         {entry.company}
@@ -223,7 +223,7 @@ export function WindingTimeline({ items, variant }: WindingTimelineProps) {
                       className={cn(
                         "size-6",
                         highlight
-                          ? "text-[#efd9a7]"
+                          ? "text-sand"
                           : index % 2 === 1
                             ? "text-moss"
                             : "text-terracotta",

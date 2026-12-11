@@ -23,7 +23,7 @@ import {
 import { TinkerStrip } from "@/components/tinker-strip";
 import { SITE } from "@/lib/site";
 import { HeroWebGL } from "@/components/hero-webgl";
-import { HeroVisual, Squiggle } from "@/components/decorations";
+import { HeroEyebrow, HeroVisual, Squiggle } from "@/components/decorations";
 import { MotionReveal } from "@/components/motion-reveal";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -61,12 +61,7 @@ export default async function AboutPage() {
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 pb-20 pt-28 lg:grid-cols-[1fr_.9fr] lg:px-10 lg:pb-24 lg:pt-36">
           <div className="relative z-10">
             <MotionReveal y={16}>
-              <div className="mb-8 flex items-center gap-3 text-sm text-moss">
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-sage/20">
-                  <Sparkles className="size-3.5" aria-hidden="true" />
-                </span>
-                About
-              </div>
+              <HeroEyebrow icon={Sparkles}>About</HeroEyebrow>
             </MotionReveal>
 
             <MotionReveal delay={0.1}>
@@ -176,7 +171,7 @@ export default async function AboutPage() {
           <MotionReveal>
             <div>
               <div className="mb-5 font-mono text-xs uppercase tracking-[.18em] text-terracotta">
-                01 · The short version
+                The short version
               </div>
               <h2 className="font-display text-5xl font-bold leading-none tracking-[-.055em] text-ink sm:text-6xl">
                 A builder of{" "}
@@ -218,12 +213,12 @@ export default async function AboutPage() {
         <div className="mx-auto max-w-7xl px-6 py-28 lg:px-10">
           <MotionReveal>
             <div className="mb-14">
-              <div className="mb-5 font-mono text-xs uppercase tracking-[.18em] text-[#efd9a7]">
-                02 · Skill matrix
+              <div className="mb-5 font-mono text-xs uppercase tracking-[.18em] text-sand">
+                Skill matrix
               </div>
               <h2 className="font-display text-5xl font-bold leading-none tracking-[-.055em] sm:text-6xl">
                 What I know{" "}
-                <span className="font-script font-normal tracking-normal text-[#efd9a7]">
+                <span className="font-script font-normal tracking-normal text-sand">
                   well.
                 </span>
               </h2>
@@ -236,7 +231,7 @@ export default async function AboutPage() {
               return (
                 <MotionReveal key={capability.title} delay={index * 0.08}>
                   <div className="h-full rounded-[1.5rem] border border-paper/15 bg-paper/5 p-6 transition hover:bg-paper/10">
-                    <Icon className="size-9 text-[#efd9a7]" aria-hidden="true" />
+                    <Icon className="size-9 text-sand" aria-hidden="true" />
                     <h3 className="mt-6 font-display text-2xl font-bold">
                       {capability.title}
                     </h3>
@@ -264,7 +259,7 @@ export default async function AboutPage() {
           <div className="mb-14 flex items-end justify-between gap-6">
             <div>
               <div className="mb-5 font-mono text-xs uppercase tracking-[.18em] text-terracotta">
-                03 · Tools of the trade
+                Tools of the trade
               </div>
               <h2 className="font-display text-5xl font-bold leading-none tracking-[-.055em] text-ink sm:text-6xl">
                 My working{" "}
@@ -346,7 +341,7 @@ export default async function AboutPage() {
           <MotionReveal>
             <div className="mb-14">
               <div className="mb-5 font-mono text-xs uppercase tracking-[.18em] text-terracotta">
-                04 · What I bring
+                What I bring
               </div>
               <h2 className="font-display text-5xl font-bold leading-none tracking-[-.055em] text-ink sm:text-6xl">
                 More than{" "}
@@ -393,13 +388,13 @@ export default async function AboutPage() {
           <MotionReveal>
             <div className="max-w-4xl">
               <div className="mb-6 font-mono text-xs uppercase tracking-[.18em] text-paper/70">
-                05 · Keep exploring
+                Keep exploring
               </div>
               <h2 className="font-display text-6xl font-bold leading-[.9] tracking-[-.065em] sm:text-8xl">
                 Curious about
                 <br />
                 the{" "}
-                <span className="font-script font-normal tracking-normal text-[#efd9a7]">
+                <span className="font-script font-normal tracking-normal text-sand">
                   details?
                 </span>
               </h2>

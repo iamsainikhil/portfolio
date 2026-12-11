@@ -3,6 +3,7 @@ import {
   ArrowDownRight,
   ArrowRight,
   ArrowUpRight,
+  CodeXml,
   Download,
 } from "lucide-react";
 import { getProjects } from "@/lib/data/firestore";
@@ -13,7 +14,7 @@ import { SITE } from "@/lib/site";
 import { ArticleCard } from "@/components/article-card";
 import { ContactForm } from "@/components/contact-form";
 import { HeroWebGL } from "@/components/hero-webgl";
-import { HeroVisual, Squiggle } from "@/components/decorations";
+import { HeroEyebrow, HeroVisual, Squiggle } from "@/components/decorations";
 import { MotionReveal } from "@/components/motion-reveal";
 import { WorkCard } from "@/components/work-card";
 import { buttonVariants } from "@/components/ui/button";
@@ -39,12 +40,7 @@ export default async function Home() {
       >
         <div className="relative z-10">
           <MotionReveal y={16}>
-            <div className="mb-8 flex items-center gap-3 text-sm text-moss">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-sage/20">
-                <span className="h-2 w-2 rounded-full bg-moss" />
-              </span>
-              Senior Software Engineer
-            </div>
+            <HeroEyebrow icon={CodeXml}>Senior Software Engineer</HeroEyebrow>
           </MotionReveal>
 
           <MotionReveal delay={0.1}>
@@ -73,7 +69,7 @@ export default async function Home() {
                 href="/#work"
                 className={buttonVariants({
                   className:
-                    "min-h-12 gap-5 rounded-full bg-terracotta px-6 text-sm font-semibold text-paper hover:bg-clay",
+                    "min-h-12 gap-4 rounded-full bg-terracotta px-6 text-sm font-semibold text-paper hover:bg-clay",
                 })}
               >
                 Explore my work
@@ -143,7 +139,7 @@ export default async function Home() {
           <div className="mb-14 flex flex-col justify-between gap-7 md:flex-row md:items-end">
             <div>
               <div className="mb-5 font-mono text-xs uppercase tracking-[.18em] text-terracotta">
-                01 · Projects
+                Projects
               </div>
               <h2 className="font-display text-5xl font-bold leading-none tracking-[-.055em] text-ink sm:text-6xl lg:text-7xl">
                 Work I’ve
@@ -185,14 +181,14 @@ export default async function Home() {
         <div className="relative mx-auto grid max-w-7xl gap-16 px-6 py-28 lg:grid-cols-[.9fr_1.1fr] lg:px-10">
           <MotionReveal>
             <div>
-              <div className="mb-6 font-mono text-xs uppercase tracking-[.18em] text-[#efd9a7]">
-                02 · How I work
+              <div className="mb-6 font-mono text-xs uppercase tracking-[.18em] text-sand">
+                How I work
               </div>
               <h2 className="font-display text-5xl font-bold leading-none tracking-[-.055em] sm:text-6xl">
                 Engineering
                 <br />
                 with{" "}
-                <span className="font-script font-normal tracking-normal text-[#efd9a7]">
+                <span className="font-script font-normal tracking-normal text-sand">
                   rigor.
                 </span>
               </h2>
@@ -210,7 +206,7 @@ export default async function Home() {
               </p>
               <Link
                 href="/#contact"
-                className="mt-9 inline-flex items-center gap-3 border-b border-gold pb-2 text-sm text-[#efd9a7] transition hover:text-paper"
+                className="mt-9 inline-flex items-center gap-3 border-b border-gold pb-2 text-sm text-sand transition hover:text-paper"
               >
                 Start a conversation
                 <ArrowRight className="size-4" />
@@ -228,7 +224,7 @@ export default async function Home() {
                 return (
                   <MotionReveal key={value.title} delay={index * 0.08}>
                     <div className="h-full rounded-[1.5rem] border border-paper/15 bg-paper/5 p-6 transition hover:bg-paper/10">
-                      <Icon className="text-2xl text-[#efd9a7]" aria-hidden="true" />
+                      <Icon className="text-2xl text-sand" aria-hidden="true" />
                       <h3 className="mt-8 font-display text-2xl font-bold">
                         {value.title}
                       </h3>
@@ -250,7 +246,7 @@ export default async function Home() {
           <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <div className="mb-5 font-mono text-xs uppercase tracking-[.18em] text-terracotta">
-                03 · Notes &amp; writing
+                Notes &amp; writing
               </div>
               <h2 className="font-display text-5xl font-bold leading-none tracking-[-.055em] text-ink sm:text-6xl">
                 Thoughts in
@@ -292,7 +288,7 @@ export default async function Home() {
               <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
                 <div>
                   <div className="mb-5 font-mono text-xs uppercase tracking-[.18em] text-terracotta">
-                    04 · The path so far
+                    The path so far
                   </div>
                   <h2 className="font-display text-5xl font-bold leading-none tracking-[-.055em] text-ink sm:text-6xl">
                     A winding{" "}
@@ -327,13 +323,13 @@ export default async function Home() {
           <MotionReveal>
             <div className="relative z-10 max-w-2xl">
               <div className="mb-6 font-mono text-xs uppercase tracking-[.18em] text-paper/70">
-                05 · Open invitation
+                Open invitation
               </div>
               <h2 className="font-display text-6xl font-bold leading-[.9] tracking-[-.065em] sm:text-8xl">
                 Let’s make
                 <br />
                 something{" "}
-                <span className="font-script font-normal tracking-normal text-[#efd9a7]">
+                <span className="font-script font-normal tracking-normal text-sand">
                   grow.
                 </span>
               </h2>
