@@ -38,9 +38,9 @@ export const metadata: Metadata = {
 
 const STACK_ICONS = [MonitorSmartphone, Server, Database, FlaskConical];
 const STACK_CARD_STYLES = [
-  "bg-paper shadow-sm",
-  "bg-gold/20",
-  "bg-sage/20",
+  "border border-ink/10 bg-paper shadow-sm",
+  "border border-ink/10 bg-gold/20",
+  "border border-ink/10 bg-sage/20",
   "border border-ink/10 bg-cream",
 ];
 const STACK_ICON_STYLES = [
@@ -230,18 +230,16 @@ export default async function AboutPage() {
               const Icon = capability.icon;
               return (
                 <MotionReveal key={capability.title} delay={index * 0.08}>
-                  <div className="h-full rounded-[1.5rem] border border-paper/15 bg-paper/5 p-6 transition hover:bg-paper/10">
-                    <Icon className="size-9 text-sand" aria-hidden="true" />
+                  <div className="h-full rounded-[1.5rem] border border-paper/15 bg-paper/5 p-6 transition duration-300 hover:-translate-y-1 hover:border-paper/35 hover:bg-paper/10 hover:shadow-xl">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-paper/10 text-sand">
+                      <Icon className="size-6" aria-hidden="true" />
+                    </span>
                     <h3 className="mt-6 font-display text-2xl font-bold">
                       {capability.title}
                     </h3>
                     <p className="mt-3 text-sm leading-6 text-paper/70">
                       {capability.copy}
                     </p>
-                    <div
-                      className="mt-5 h-1.5 w-16 rounded-full bg-gold"
-                      aria-hidden="true"
-                    />
                   </div>
                 </MotionReveal>
               );
@@ -278,7 +276,7 @@ export default async function AboutPage() {
               <MotionReveal key={group.title} delay={index * 0.08}>
                 <div
                   className={cn(
-                    "h-full rounded-[1.5rem] p-6 transition hover:-translate-y-1",
+                    "h-full rounded-[1.5rem] p-6 transition duration-300 hover:-translate-y-1 hover:shadow-lg",
                     STACK_CARD_STYLES[index % STACK_CARD_STYLES.length],
                   )}
                 >
@@ -299,9 +297,9 @@ export default async function AboutPage() {
                       return (
                         <li
                           key={item}
-                          className="flex items-center gap-3 font-mono text-xs text-ink/80"
+                          className="group/item flex items-center gap-3 font-mono text-xs text-ink/80 transition duration-300 hover:translate-x-1 hover:text-ink"
                         >
-                          <span className="flex h-[18px] w-[18px] shrink-0 items-center justify-center">
+                          <span className="flex h-[18px] w-[18px] shrink-0 items-center justify-center transition-transform duration-300 group-hover/item:scale-110">
                             {slug ? (
                               // eslint-disable-next-line @next/next/no-img-element
                               <img
@@ -317,10 +315,6 @@ export default async function AboutPage() {
                             )}
                           </span>
                           <span className="font-medium">{item}</span>
-                          <span
-                            className="ml-auto h-1.5 w-1.5 shrink-0 rounded-full bg-sage"
-                            aria-hidden="true"
-                          />
                         </li>
                       );
                     })}
