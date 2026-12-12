@@ -81,7 +81,7 @@ function StoryTitle({ title }: { title: string }) {
         aria-hidden="true"
         className="pointer-events-none absolute -left-4 top-1/2 h-20 w-56 -translate-y-1/2 scale-75 rounded-full bg-terracotta/20 opacity-0 blur-2xl transition duration-500 group-hover/title:scale-125 group-hover/title:opacity-100"
       />
-      <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-terracotta/10 text-terracotta shadow-sm transition-all duration-300 group-hover/title:-rotate-12 group-hover/title:scale-125 group-hover/title:bg-terracotta group-hover/title:text-paper group-hover/title:shadow-lg">
+      <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-terracotta/10 text-terracotta shadow-sm transition-all duration-300 group-hover/title:-rotate-12 group-hover/title:scale-125 group-hover/title:bg-terracotta group-hover/title:text-bone group-hover/title:shadow-lg dark:group-hover/title:text-[#140c0a]">
         <Icon
           className="size-5 transition-transform duration-300 group-hover/title:rotate-12 group-hover/title:scale-110"
           aria-hidden="true"
@@ -186,7 +186,7 @@ export default async function ProjectPage({
                       width={14}
                       height={14}
                       loading="lazy"
-                      className="h-3.5 w-3.5"
+                      className="h-3.5 w-3.5 dark:brightness-0 dark:invert"
                     />
                   ) : null}
                   {tag}
@@ -218,7 +218,7 @@ export default async function ProjectPage({
                 rel="noopener noreferrer"
                 className={buttonVariants({
                   className:
-                    "min-h-12 gap-2 rounded-full bg-terracotta px-6 text-sm font-semibold text-paper hover:bg-clay",
+                    "min-h-12 gap-2 rounded-full bg-terracotta px-6 text-sm font-semibold text-bone dark:text-[#140c0a] hover:bg-clay",
                 })}
               >
                 Visit project

@@ -17,10 +17,10 @@ export function LogoMark({ className }: { className?: string }) {
       aria-label="Sai Nikhil logo"
       xmlns="http://www.w3.org/2000/svg"
     >
-      {/* Sage blob */}
+      {/* Sage blob (token-driven so it retunes brighter in dark mode) */}
       <path
         d="M32 5 C47 3 59 16 58 31 C57 47 46 59 31 58 C16 57 6 47 7 32 C8 17 17 7 32 5 Z"
-        fill="#91A889"
+        style={{ fill: "var(--color-sage)" }}
       />
       {/* Inner reverse ring, echoing the hero blob's inset outline */}
       <path
@@ -32,7 +32,7 @@ export function LogoMark({ className }: { className?: string }) {
         transform="translate(32 32) scale(0.82) translate(-32 -32)"
       />
       {/* Terracotta centre circle */}
-      <circle cx="32" cy="31.5" r="13.5" fill="#C96F52" />
+      <circle cx="32" cy="31.5" r="13.5" style={{ fill: "var(--color-terracotta)" }} />
       {/* Code brackets in negative space */}
       <path
         d="M28.5 25.8 L23.2 31.5 L28.5 37.2"
@@ -55,9 +55,9 @@ export function LogoMark({ className }: { className?: string }) {
         cx="49.5"
         cy="14.5"
         r="3"
-        fill="#C39A4A"
         stroke="#FBF8F1"
         strokeWidth="1.4"
+        style={{ fill: "var(--color-gold)" }}
       />
     </svg>
   );

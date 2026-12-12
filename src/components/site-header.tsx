@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { LogoMark } from "@/components/logo";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { CONTACT_HREF, NAV_ITEMS } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -48,7 +49,7 @@ export function SiteHeader() {
     <header
       className={cn(
         "sticky top-0 z-40 border-b border-ink/10 bg-cream/95 backdrop-blur transition-shadow",
-        scrolled && "shadow-[0_8px_30px_rgba(40,52,45,0.06)]",
+        scrolled && "shadow-[0_8px_30px_var(--shadow-header)]",
       )}
       style={{ viewTransitionName: "main-nav" }}
     >
@@ -96,12 +97,13 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
+          <ThemeToggle />
           <Link
             href={CONTACT_HREF}
             className={buttonVariants({
               variant: "outline",
               className:
-                "hidden min-h-11 rounded-full border-ink/20 px-5 text-sm hover:border-terracotta hover:bg-terracotta hover:text-paper sm:inline-flex",
+                "hidden min-h-11 rounded-full border-ink/20 px-5 text-sm hover:border-terracotta hover:bg-terracotta hover:text-bone dark:hover:text-[#140c0a] sm:inline-flex",
             })}
           >
             Let’s connect
@@ -147,7 +149,7 @@ export function SiteHeader() {
               ))}
               <Link
                 href={CONTACT_HREF}
-                className="mt-2 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-terracotta px-5 text-sm font-semibold text-paper transition hover:bg-clay"
+                className="mt-2 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-terracotta px-5 text-sm font-semibold text-bone transition dark:text-[#140c0a] hover:bg-clay"
               >
                 Let’s connect
                 <ArrowUpRight className="size-4" />

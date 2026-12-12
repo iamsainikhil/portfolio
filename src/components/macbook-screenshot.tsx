@@ -22,7 +22,12 @@ export function MacbookScreenshot({
   priority = false,
 }: MacbookScreenshotProps) {
   return (
-    <div className={cn("project-art relative mx-auto w-full max-w-[560px]", className)}>
+    <div
+      className={cn(
+        "project-art relative mx-auto w-full max-w-[560px] dark:drop-shadow-[0_18px_35px_rgba(0,0,0,0.45)]",
+        className,
+      )}
+    >
       {/* Scrollable screen (behind the frame's hollow display area) */}
       <div
         data-cursor="Scroll"
@@ -50,7 +55,7 @@ export function MacbookScreenshot({
         alt=""
         aria-hidden="true"
         draggable={false}
-        className="pointer-events-none relative z-10 block w-full select-none"
+        className="pointer-events-none relative z-10 block w-full select-none dark:brightness-[0.88] dark:saturate-[0.8]"
       />
     </div>
   );

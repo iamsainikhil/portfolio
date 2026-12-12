@@ -124,8 +124,8 @@ export function HeroVisual({
         )}
       >
         <LeafSprig className="-left-10 bottom-2 z-0 h-32 w-40" />
-        <div className="organic-blob absolute inset-0 z-10 bg-sage/70 shadow-[20px_30px_0_rgba(82,107,83,.12)]">
-          <div className="organic-blob-reverse absolute inset-8 border border-paper/60 bg-cream/10" />
+        <div className="organic-blob absolute inset-0 z-10 bg-sage/70 shadow-[20px_30px_0_rgba(82,107,83,.12)] dark:bg-sage/40 dark:shadow-[20px_30px_0_rgba(0,0,0,0.35)]">
+          <div className="organic-blob-reverse absolute inset-8 border border-bone/60 bg-cream/10" />
         </div>
 
         {/* Miniature of the hero blob's resting silhouette, so the
@@ -134,7 +134,7 @@ export function HeroVisual({
             spin the label); only the outer float bobbing remains. */}
         <div className="float absolute -left-4 top-8 z-20 h-24 w-24 sm:-left-8">
           <div
-            className="flex h-full w-full items-center justify-center bg-gold px-3 text-center text-xs font-semibold leading-snug text-paper shadow-lg"
+            className="flex h-full w-full items-center justify-center bg-gold px-3 text-center text-xs font-semibold leading-snug text-bone shadow-lg dark:text-[#140c0a]"
             style={{ borderRadius: "62% 38% 55% 45% / 42% 58% 42% 58%" }}
           >
             {badgeText}
@@ -152,12 +152,12 @@ export function HeroVisual({
 
       <div
         className={cn(
-          "breathe inset-0 z-20 m-auto flex items-center justify-center rounded-full bg-terracotta text-paper shadow-xl",
+          "breathe inset-0 z-20 m-auto flex items-center justify-center rounded-full bg-terracotta text-bone shadow-xl dark:text-[#140c0a]",
           isHome ? "absolute h-36 w-36" : "absolute h-40 w-40 text-center",
         )}
       >
         <div className="text-center">
-          <div className="font-mono text-[10px] uppercase tracking-[.25em] text-paper/70">
+          <div className="font-mono text-[10px] uppercase tracking-[.25em] text-bone/70 dark:text-[#140c0a]/70">
             {centerTop}
           </div>
           <div className="mt-1 font-script text-5xl">{centerScript}</div>

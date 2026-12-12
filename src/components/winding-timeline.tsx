@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   motion,
   useReducedMotion,
@@ -18,6 +18,8 @@ const DOT_BORDERS = [
   "border-clay",
 ];
 const DOT_FILLS = ["#C39A4A", "#91A889", "#C96F52", "#526B53", "#A84F3B"];
+/** Dark-mode dot fills: the same hues retuned to the dark accents. */
+const DOT_FILLS_DARK = ["#D9B36A", "#76AB89", "#E07356", "#8CC4A1", "#EB866B"];
 const PATH_D =
   "M26 0C75 75 16 131 55 196C88 252 16 309 47 370C79 431 15 496 51 700";
 
@@ -43,6 +45,22 @@ export function WindingTimeline({ items, variant }: WindingTimelineProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
   const [activated, setActivated] = useState<ReadonlySet<number>>(new Set());
+  // The scroll animations below set colours from JS, so they cannot
+  // ride the CSS tokens; track the theme (live, via class observer)
+  // and pick the matching hex/rgba steps.
+  const [isDark, setIsDark] = useState(false);
+
+  useEffect(() => {
+    const sync = () =>
+      setIsDark(document.documentElement.classList.contains("dark"));
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+    return () => observer.disconnect();
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -77,7 +95,7 @@ export function WindingTimeline({ items, variant }: WindingTimelineProps) {
       >
         <path
           d={PATH_D}
-          stroke="#91A889"
+          stroke={isDark ? "#76AB89" : "#91A889"}
           strokeOpacity="0.35"
           strokeWidth="3"
           strokeLinecap="round"
@@ -85,14 +103,14 @@ export function WindingTimeline({ items, variant }: WindingTimelineProps) {
         {reducedMotion ? (
           <path
             d={PATH_D}
-            stroke="#C96F52"
+            stroke={isDark ? "#E07356" : "#C96F52"}
             strokeWidth="3"
             strokeLinecap="round"
           />
         ) : (
           <motion.path
             d={PATH_D}
-            stroke="#C96F52"
+            stroke={isDark ? "#E07356" : "#C96F52"}
             strokeWidth="3"
             strokeLinecap="round"
             style={{ pathLength: progress }}
@@ -107,14 +125,17 @@ export function WindingTimeline({ items, variant }: WindingTimelineProps) {
           // background (moss highlight / paper / cream alternating),
           // so the marker reads as a punched-out ring of the card.
           const cardBg = highlight
-            ? "#526B53"
+            ? isDark
+              ? "#18251d"
+              : "var(--color-moss)"
             : index % 2 === 1
-              ? "#FBF8F1"
-              : "#F5EFE5";
+              ? "var(--color-paper)"
+              : "var(--color-cream)";
+          const dotFills = isDark ? DOT_FILLS_DARK : DOT_FILLS;
           const dotFill =
             variant === "resume"
               ? cardBg
-              : DOT_FILLS[index % DOT_FILLS.length];
+              : dotFills[index % dotFills.length];
           const active = activated.has(index);
 
           return (
@@ -143,7 +164,15 @@ export function WindingTimeline({ items, variant }: WindingTimelineProps) {
               />
 
               <motion.div
-                animate={{ color: active ? "#C96F52" : "#768076" }}
+                animate={{
+                  color: active
+                    ? isDark
+                      ? "#E07356"
+                      : "#C96F52"
+                    : isDark
+                      ? "#7D857F"
+                      : "#768076",
+                }}
                 transition={{ duration: 0.4 }}
                 className={cn(
                   "font-mono text-xs",
@@ -156,10 +185,18 @@ export function WindingTimeline({ items, variant }: WindingTimelineProps) {
               <motion.div
                 animate={{
                   borderColor: active
-                    ? "rgba(201, 111, 82, 0.45)"
-                    : "rgba(40, 52, 45, 0.10)",
+                    ? isDark
+                      ? "rgba(224, 115, 86, 0.45)"
+                      : "rgba(201, 111, 82, 0.45)"
+                    : highlight && isDark
+                      ? "rgba(59, 89, 70, 0.9)"
+                      : isDark
+                        ? "rgba(243, 239, 230, 0.10)"
+                        : "rgba(40, 52, 45, 0.10)",
                   boxShadow: active
-                    ? "0 20px 40px rgba(40, 52, 45, 0.10)"
+                    ? isDark
+                      ? "0 10px 30px rgba(0, 0, 0, 0.45)"
+                      : "0 20px 40px rgba(40, 52, 45, 0.10)"
                     : "0 0 0 rgba(40, 52, 45, 0)",
                 }}
                 transition={{ duration: 0.5 }}
@@ -175,7 +212,7 @@ export function WindingTimeline({ items, variant }: WindingTimelineProps) {
                     : cn(
                         "rounded-[1.75rem] p-8",
                         highlight
-                          ? "border border-transparent bg-moss text-paper shadow-sm"
+                          ? "border border-transparent bg-moss text-bone shadow-sm dark:border-[#3b5946] dark:bg-[#18251d]"
                           : index % 2 === 1
                             ? "border bg-paper"
                             : "border bg-cream",
@@ -186,7 +223,9 @@ export function WindingTimeline({ items, variant }: WindingTimelineProps) {
                   aria-hidden="true"
                   animate={{
                     scale: active ? 1.3 : 1,
-                    backgroundColor: active ? dotFill : "#F5EFE5",
+                    backgroundColor: active
+                      ? dotFill
+                      : "var(--color-cream)",
                   }}
                   transition={{ type: "spring", stiffness: 320, damping: 20 }}
                   className={cn(
@@ -231,7 +270,7 @@ export function WindingTimeline({ items, variant }: WindingTimelineProps) {
                         className={cn(
                           "flex gap-3 leading-7",
                           highlight
-                            ? "text-paper/70"
+                            ? "text-bone/70"
                             : "text-muted-foreground",
                         )}
                       >

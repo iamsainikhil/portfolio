@@ -41,7 +41,7 @@ function RichTextField({ field }: { field: unknown }) {
           </h5>
         ),
         preformatted: ({ text }) => (
-          <pre className="my-6 overflow-x-auto rounded-2xl bg-ink p-5 font-mono text-sm leading-relaxed text-paper">
+          <pre className="my-6 overflow-x-auto rounded-2xl border border-white/10 bg-[#28342D] p-5 font-mono text-sm leading-relaxed text-bone dark:bg-[#161917]">
             <code>{text}</code>
           </pre>
         ),
@@ -113,7 +113,7 @@ export function ArticleBody({ slices }: { slices: ArticleSlice[] }) {
                     <PrismicNextImage
                       key={itemIndex}
                       field={image}
-                      className="w-full rounded-3xl"
+                      className="w-full rounded-3xl ring-1 ring-ink/10"
                     />
                   ) : null;
                 })}
@@ -127,7 +127,7 @@ export function ArticleBody({ slices }: { slices: ArticleSlice[] }) {
               <PrismicNextImage
                 key={key}
                 field={image}
-                className="my-6 w-full rounded-3xl"
+                className="my-6 w-full rounded-3xl ring-1 ring-ink/10"
                 priority
               />
             ) : null;

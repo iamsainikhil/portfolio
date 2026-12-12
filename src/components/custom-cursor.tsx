@@ -11,6 +11,8 @@ type CursorTheme = "brand" | "paper";
 const TERRA_RGB: [number, number, number] = [201, 111, 82];
 const PAPER_RGB: [number, number, number] = [251, 248, 241];
 const CREAM_RGB: [number, number, number] = [245, 239, 229];
+/** Dark canvas (#0e100f), used as the composite base in dark mode. */
+const CANVAS_RGB: [number, number, number] = [14, 16, 15];
 
 function parseColor(color: string): [number, number, number, number] | null {
   const match = color.match(/rgba?\(([^)]+)\)/);
@@ -47,7 +49,7 @@ function hexLuminance(hex: string): number | null {
 
 /**
  * Effective background colour under an element: composites translucent
- * ancestor backgrounds over the cream page base, then picks whichever
+ * ancestor backgrounds over the page canvas, then picks whichever
  * cursor colour (terracotta or paper) contrasts more against it.
  * This keeps the cursor visible on cream, paper, terracotta, moss,
  * gold, sage, ink, and dark card surfaces alike.
@@ -64,7 +66,12 @@ function themeForElement(element: Element): CursorTheme {
     node = node.parentElement;
   }
 
-  let [r, g, b] = CREAM_RGB;
+  // Translucent layers composite over the page canvas, which flips
+  // with the theme; reading the class live keeps the choice correct
+  // after a toggle without remounting anything.
+  let [r, g, b] = document.documentElement.classList.contains("dark")
+    ? CANVAS_RGB
+    : CREAM_RGB;
   for (const [lr, lg, lb, alpha] of [...layers].reverse()) {
     r = lr * alpha + r * (1 - alpha);
     g = lg * alpha + g * (1 - alpha);
@@ -267,7 +274,13 @@ export function CustomCursor() {
           <span
             className={cn(
               "whitespace-nowrap px-3 font-mono text-[10px] font-medium uppercase tracking-[.2em] transition-opacity duration-150",
-              accent ? (accent.darkText ? "text-ink" : "text-paper") : onDark ? "text-ink" : "text-paper",
+              accent
+                ? accent.darkText
+                  ? "text-[#28342D]"
+                  : "text-bone"
+                : onDark
+                  ? "text-[#28342D]"
+                  : "text-bone",
               variant === "label" ? "opacity-100" : "opacity-0",
             )}
           >

@@ -97,7 +97,7 @@ export default async function ResumePage() {
                     : {})}
                   className={buttonVariants({
                     className:
-                      "min-h-12 gap-4 rounded-full bg-terracotta px-6 text-sm font-semibold text-paper hover:bg-clay",
+                      "min-h-12 gap-4 rounded-full bg-terracotta px-6 text-sm font-semibold text-bone dark:text-[#140c0a] hover:bg-clay",
                   })}
                 >
                   Download CV
@@ -189,7 +189,7 @@ export default async function ResumePage() {
       </section>
 
       {/* ---------- Tools are seeds (skills taxonomy) ---------- */}
-      <section id="skills" className="border-y border-ink/10 bg-moss text-paper">
+      <section id="skills" className="border-y border-ink/10 bg-moss text-bone">
         <div className="mx-auto max-w-7xl px-6 py-28 lg:px-10">
           <MotionReveal>
             <div className="mb-14 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
@@ -206,7 +206,7 @@ export default async function ResumePage() {
                 </h2>
               </div>
               <div className="flex items-center gap-8">
-                <p className="max-w-md text-lg leading-8 text-paper/70">
+                <p className="max-w-md text-lg leading-8 text-bone/70">
                   I choose tools based on the problem, engineering rigor
                   across architecture, experimentation, and observability,
                   with the judgment to keep systems simple, measurable, and
@@ -214,7 +214,7 @@ export default async function ResumePage() {
                 </p>
                 <div className="float hidden h-28 w-28 shrink-0 lg:block">
                   <div
-                    className="flex h-full w-full items-center justify-center bg-gold px-3 text-center text-sm font-semibold leading-snug text-paper"
+                    className="flex h-full w-full items-center justify-center bg-gold px-3 text-center text-sm font-semibold leading-snug text-bone dark:text-[#140c0a]"
                     style={{
                       borderRadius: "62% 38% 55% 45% / 42% 58% 42% 58%",
                     }}
@@ -251,7 +251,7 @@ export default async function ResumePage() {
 
         <div className="grid gap-6 lg:grid-cols-3">
           <MotionReveal>
-            <article className="h-full rounded-[1.75rem] bg-paper p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+            <article className="h-full rounded-[1.75rem] border border-ink/10 bg-paper p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-terracotta/10 text-terracotta">
                 <GraduationCap className="size-6" aria-hidden="true" />
               </div>
@@ -336,7 +336,7 @@ export default async function ResumePage() {
 
           <div className="grid gap-6 md:grid-cols-3">
             <MotionReveal>
-              <article className="h-full rounded-[1.75rem] bg-paper p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+              <article className="h-full rounded-[1.75rem] border border-ink/10 bg-paper p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
                 <div className="mb-10 flex items-center justify-between">
                   <span className="font-mono text-xs text-terracotta">01</span>
                   <Award className="size-6 text-clay" aria-hidden="true" />
@@ -357,7 +357,7 @@ export default async function ResumePage() {
               <article className="h-full rounded-[1.75rem] border border-ink/10 bg-paper p-7 text-ink shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
                 <div className="mb-10 flex items-center justify-between">
                   <span className="font-mono text-xs text-clay">02</span>
-                  <Trophy className="size-6 text-[#8c6a2f]" aria-hidden="true" />
+                  <Trophy className="size-6 text-gold" aria-hidden="true" />
                 </div>
                 <div className="font-mono text-[10px] uppercase tracking-widest text-terracotta">
                   {AWARDS[1].meta}
@@ -395,13 +395,13 @@ export default async function ResumePage() {
       </section>
 
       {/* ---------- Download CTA ---------- */}
-      <section id="resume-download" className="relative overflow-hidden bg-terracotta text-paper">
-        <div className="absolute -right-24 -top-32 h-96 w-96 rounded-full border border-paper/20" aria-hidden="true" />
-        <div className="absolute -bottom-44 left-20 h-96 w-96 rounded-full border border-paper/10" aria-hidden="true" />
+      <section id="resume-download" className="relative overflow-hidden bg-terracotta text-bone">
+        <div className="absolute -right-24 -top-32 h-96 w-96 rounded-full border border-bone/20" aria-hidden="true" />
+        <div className="absolute -bottom-44 left-20 h-96 w-96 rounded-full border border-bone/10" aria-hidden="true" />
         <div className="relative mx-auto max-w-7xl px-6 py-28 lg:px-10">
           <MotionReveal>
             <div className="max-w-3xl">
-              <div className="mb-6 font-mono text-xs uppercase tracking-[.18em] text-paper/70">
+              <div className="mb-6 font-mono text-xs uppercase tracking-[.18em] text-bone/70">
                 Take the next step
               </div>
               <h2 className="font-display text-6xl font-bold leading-[.9] tracking-[-.07em] sm:text-8xl">
@@ -412,7 +412,7 @@ export default async function ResumePage() {
                   useful.
                 </span>
               </h2>
-              <p className="mt-8 max-w-xl text-lg leading-8 text-paper/75">
+              <p className="mt-8 max-w-xl text-lg leading-8 text-bone/75">
                 Download a concise version of my experience, or send me a
                 note if you have an idea worth growing.
               </p>
@@ -424,7 +424,7 @@ export default async function ResumePage() {
                     : {})}
                   className={buttonVariants({
                     className:
-                      "min-h-12 gap-4 rounded-full bg-paper px-6 text-sm font-semibold text-terracotta hover:bg-gold hover:text-paper",
+                      "min-h-12 gap-4 rounded-full bg-paper px-6 text-sm font-semibold text-terracotta hover:bg-gold hover:text-bone dark:hover:text-[#140c0a]",
                   })}
                 >
                   Download CV
@@ -435,7 +435,7 @@ export default async function ResumePage() {
                   className={buttonVariants({
                     variant: "outline",
                     className:
-                      "min-h-12 gap-3 rounded-full border-paper/40 bg-transparent px-6 text-sm text-paper hover:border-paper hover:bg-paper/10 hover:text-paper",
+                      "min-h-12 gap-3 rounded-full border-bone/40 bg-transparent px-6 text-sm text-bone hover:border-bone hover:bg-bone/10 hover:text-bone",
                   })}
                 >
                   Send a note
@@ -443,7 +443,7 @@ export default async function ResumePage() {
                 </Link>
               </div>
               {!resumeUrl ? (
-                <p className="mt-5 text-sm text-paper/70">
+                <p className="mt-5 text-sm text-bone/70">
                   CV file link activates with the `NEXT_PUBLIC_RESUME_URL`
                   env var, email works meanwhile.
                 </p>

@@ -34,8 +34,8 @@ const ACCENTS = [
     cursor: "#526B53",
   },
   {
-    link: "text-[#8c6a2f]",
-    hoverTitle: "group-hover:text-[#8c6a2f]",
+    link: "text-gold",
+    hoverTitle: "group-hover:text-gold",
     art: "bg-gold/20",
     cursor: "#8C6A2F",
   },
@@ -86,7 +86,7 @@ export function WorkCard({
           >
             <span className="absolute h-40 w-40 rounded-full border border-gold/60" />
             <span className="absolute h-28 w-28 rounded-full border border-moss/30" />
-            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gold text-paper shadow-[0_0_40px_rgba(195,154,74,.6)]">
+            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gold text-bone shadow-[0_0_40px_rgba(195,154,74,.6)] dark:text-[#140c0a]">
               <Sparkles className="size-6" />
             </span>
           </span>
@@ -97,7 +97,10 @@ export function WorkCard({
         <h3 className="line-clamp-2 min-h-[4.5rem] font-display text-3xl font-bold leading-[1.125] tracking-tight">
           <Link
             href={href}
-            className={cn("transition group-hover:underline", accent.link)}
+            className={cn(
+              "transition group-hover:underline",
+              accent.link,
+            )}
           >
             {project.title}
           </Link>
@@ -114,7 +117,7 @@ export function WorkCard({
               return (
                 <span
                   key={tag}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-ink/15 bg-cream px-2.5 py-1 font-mono text-[10px] uppercase tracking-wide text-ink/70"
+                  className="project-chip inline-flex items-center gap-1.5 rounded-full border border-ink/15 bg-cream px-2.5 py-1 font-mono text-[10px] uppercase tracking-wide text-ink/70 dark:bg-elevated"
                 >
                   {slug ? (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -124,7 +127,7 @@ export function WorkCard({
                       width={14}
                       height={14}
                       loading="lazy"
-                      className="h-3.5 w-3.5"
+                      className="h-3.5 w-3.5 dark:brightness-0 dark:invert"
                     />
                   ) : null}
                   {tag}

@@ -27,12 +27,12 @@ export function RssSubscribe({ feedUrl }: { feedUrl: string }) {
 
   return (
     <div className="w-full max-w-md">
-      <div className="flex items-center gap-2 rounded-full border border-ink/15 bg-cream p-1.5">
+      <div className="flex items-center gap-2 rounded-full border border-ink/15 bg-cream p-1.5 dark:bg-elevated">
         <a
           href={feedUrl}
           className={buttonVariants({
             className:
-              "min-h-11 shrink-0 gap-2 rounded-full bg-terracotta px-5 text-sm font-semibold text-paper hover:bg-clay",
+              "min-h-11 shrink-0 gap-2 rounded-full bg-terracotta px-5 text-sm font-semibold text-bone dark:text-[#140c0a] hover:bg-clay",
           })}
         >
           <Rss className="size-4" aria-hidden="true" />

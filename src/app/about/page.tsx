@@ -65,7 +65,7 @@ export default function AboutPage() {
                   href="/#work"
                   className={buttonVariants({
                     className:
-                      "min-h-12 gap-4 rounded-full bg-terracotta px-6 text-sm font-semibold text-paper hover:bg-clay",
+                      "min-h-12 gap-4 rounded-full bg-terracotta px-6 text-sm font-semibold text-bone dark:text-[#140c0a] hover:bg-clay",
                   })}
                 >
                   Explore my work
@@ -166,7 +166,7 @@ export default function AboutPage() {
       </section>
 
       {/* ---------- Skill matrix (capabilities) ---------- */}
-      <section className="border-y border-ink/10 bg-moss text-paper">
+      <section className="border-y border-ink/10 bg-moss text-bone">
         <div className="mx-auto max-w-7xl px-6 py-28 lg:px-10">
           <MotionReveal>
             <div className="mb-14">
@@ -187,14 +187,14 @@ export default function AboutPage() {
               const Icon = capability.icon;
               return (
                 <MotionReveal key={capability.title} delay={index * 0.08}>
-                  <div className="h-full rounded-[1.5rem] border border-paper/15 bg-paper/5 p-6 transition duration-300 hover:-translate-y-1 hover:border-paper/35 hover:bg-paper/10 hover:shadow-xl">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-paper/10 text-sand">
+                  <div className="h-full rounded-[1.5rem] border border-bone/15 bg-bone/5 p-6 transition duration-300 hover:-translate-y-1 hover:border-bone/35 hover:bg-bone/10 hover:shadow-xl">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-bone/10 text-sand">
                       <Icon className="size-6" aria-hidden="true" />
                     </span>
                     <h3 className="mt-6 font-display text-2xl font-bold">
                       {capability.title}
                     </h3>
-                    <p className="mt-3 text-sm leading-6 text-paper/70">
+                    <p className="mt-3 text-sm leading-6 text-bone/70">
                       {capability.copy}
                     </p>
                   </div>

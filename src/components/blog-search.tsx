@@ -46,7 +46,7 @@ function ArchiveCard({ item }: { item: BlogListItem }) {
 
       <Link
         href={`/blog/${item.uid}`}
-        className="relative my-8 block aspect-[16/10] overflow-hidden rounded-[1.5rem] bg-cream"
+        className="relative my-8 block aspect-[16/10] overflow-hidden rounded-[1.5rem] bg-cream ring-1 ring-ink/10"
         aria-label={`${item.title}, read note`}
       >
         {item.imageUrl ? (
@@ -137,7 +137,7 @@ function FeaturedCard({ item, total }: { item: BlogListItem; total: number }) {
 
         <Link
           href={`/blog/${item.uid}`}
-          className="relative block aspect-[16/10] overflow-hidden rounded-[1.5rem] bg-cream"
+          className="relative block aspect-[16/10] overflow-hidden rounded-[1.5rem] bg-cream ring-1 ring-ink/10"
           aria-label={`${item.title}, read note`}
         >
           {item.imageUrl ? (
@@ -223,7 +223,7 @@ export function BlogSearch({ items }: { items: BlogListItem[] }) {
                 className={cn(
                   "rounded-full px-4 py-2 text-xs font-semibold transition",
                   tag === null
-                    ? "bg-ink text-paper hover:bg-moss"
+                    ? "bg-ink text-cream hover:bg-moss dark:hover:bg-sage"
                     : "border border-ink/15 text-muted-foreground hover:border-terracotta hover:text-terracotta",
                 )}
               >
@@ -238,7 +238,7 @@ export function BlogSearch({ items }: { items: BlogListItem[] }) {
                   className={cn(
                     "rounded-full px-4 py-2 text-xs font-semibold capitalize transition",
                     tag === itemTag
-                      ? "bg-ink text-paper hover:bg-moss"
+                      ? "bg-ink text-cream hover:bg-moss dark:hover:bg-sage"
                       : "border border-ink/15 text-muted-foreground hover:border-terracotta hover:text-terracotta",
                   )}
                 >

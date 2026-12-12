@@ -68,7 +68,7 @@ export default async function Home() {
                 href="/#work"
                 className={buttonVariants({
                   className:
-                    "min-h-12 gap-4 rounded-full bg-terracotta px-6 text-sm font-semibold text-paper hover:bg-clay",
+                    "min-h-12 gap-4 rounded-full bg-terracotta px-6 text-sm font-semibold text-bone dark:text-[#140c0a] hover:bg-clay",
                 })}
               >
                 Explore my work
@@ -138,7 +138,7 @@ export default async function Home() {
                         width={18}
                         height={18}
                         loading="lazy"
-                        className="h-4 w-4 object-contain"
+                        className="h-4 w-4 object-contain dark:brightness-0 dark:invert"
                       />
                     ) : Icon ? (
                       <Icon className="size-4 text-terracotta" aria-hidden="true" />
@@ -195,7 +195,7 @@ export default async function Home() {
       </section>
 
       {/* ---------- Values (How I work) ---------- */}
-      <section id="about" className="relative overflow-hidden bg-moss text-paper">
+      <section id="about" className="relative overflow-hidden bg-moss text-bone">
         <div className="absolute -right-24 top-10 h-96 w-96 rounded-full bg-sage/20 blur-3xl" aria-hidden="true" />
         <div className="relative mx-auto grid max-w-7xl gap-16 px-6 py-28 lg:grid-cols-[.9fr_1.1fr] lg:px-10">
           <MotionReveal>
@@ -211,13 +211,13 @@ export default async function Home() {
                   rigor.
                 </span>
               </h2>
-              <p className="mt-8 max-w-lg text-lg leading-8 text-paper/70">
+              <p className="mt-8 max-w-lg text-lg leading-8 text-bone/70">
                 Day to day, that means dashboard architecture at
                 Squarespace, experiments with real product questions, and
                 code, my teammates can reason about. The rest of the time,
                 I am automating something.
               </p>
-              <p className="mt-5 max-w-lg text-lg leading-8 text-paper/70">
+              <p className="mt-5 max-w-lg text-lg leading-8 text-bone/70">
                 I believe the best systems are the ones teams can reason
                 about: clear RFCs and ADRs up front, measured experiments
                 instead of opinions, and code written for the next
@@ -225,7 +225,7 @@ export default async function Home() {
               </p>
               <Link
                 href="/#contact"
-                className="mt-9 inline-flex items-center gap-3 border-b border-gold pb-2 text-sm text-sand transition hover:text-paper"
+                className="mt-9 inline-flex items-center gap-3 border-b border-gold pb-2 text-sm text-sand transition hover:text-bone"
               >
                 Start a conversation
                 <ArrowRight className="size-4" />
@@ -234,7 +234,7 @@ export default async function Home() {
           </MotionReveal>
 
           <div className="relative">
-            <div className="mb-6 font-mono text-xs uppercase tracking-[.18em] text-paper/50">
+            <div className="mb-6 font-mono text-xs uppercase tracking-[.18em] text-bone/50">
               What I bring to the table
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -242,14 +242,14 @@ export default async function Home() {
                 const Icon = value.icon;
                 return (
                   <MotionReveal key={value.title} delay={index * 0.08}>
-                    <div className="h-full rounded-[1.5rem] border border-paper/15 bg-paper/5 p-6 transition duration-300 hover:-translate-y-1 hover:border-paper/35 hover:bg-paper/10 hover:shadow-xl">
-                      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-paper/10 text-sand">
+                    <div className="h-full rounded-[1.5rem] border border-bone/15 bg-bone/5 p-6 transition duration-300 hover:-translate-y-1 hover:border-bone/35 hover:bg-bone/10 hover:shadow-xl">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-bone/10 text-sand">
                         <Icon className="size-6" aria-hidden="true" />
                       </span>
                       <h3 className="mt-6 font-display text-2xl font-bold">
                         {value.title}
                       </h3>
-                      <p className="mt-3 text-sm leading-6 text-paper/60">
+                      <p className="mt-3 text-sm leading-6 text-bone/60">
                         {value.copy}
                       </p>
                     </div>
@@ -323,7 +323,7 @@ export default async function Home() {
                   className={buttonVariants({
                     variant: "outline",
                     className:
-                      "min-h-11 rounded-full border-ink/20 px-5 text-sm hover:border-terracotta hover:bg-terracotta hover:text-paper",
+                      "min-h-11 rounded-full border-ink/20 px-5 text-sm hover:border-terracotta hover:bg-terracotta hover:text-bone dark:hover:text-[#140c0a]",
                   })}
                 >
                   Download resume
@@ -337,13 +337,13 @@ export default async function Home() {
       </section>
 
       {/* ---------- Contact ---------- */}
-      <section id="contact" className="relative overflow-hidden bg-terracotta text-paper">
-        <div className="absolute -right-20 -top-32 h-96 w-96 rounded-full border border-paper/20" aria-hidden="true" />
-        <div className="absolute -bottom-44 left-20 h-96 w-96 rounded-full border border-paper/10" aria-hidden="true" />
+      <section id="contact" className="relative overflow-hidden bg-terracotta text-bone">
+        <div className="absolute -right-20 -top-32 h-96 w-96 rounded-full border border-bone/20" aria-hidden="true" />
+        <div className="absolute -bottom-44 left-20 h-96 w-96 rounded-full border border-bone/10" aria-hidden="true" />
         <div className="relative mx-auto grid max-w-7xl gap-14 px-6 py-32 lg:grid-cols-[1.1fr_.9fr] lg:px-10">
           <MotionReveal>
             <div className="relative z-10 max-w-2xl">
-              <div className="mb-6 font-mono text-xs uppercase tracking-[.18em] text-paper/70">
+              <div className="mb-6 font-mono text-xs uppercase tracking-[.18em] text-bone/70">
                 Open invitation
               </div>
               <h2 className="font-display text-6xl font-bold leading-[.9] tracking-[-.065em] sm:text-8xl">
@@ -354,16 +354,16 @@ export default async function Home() {
                   grow.
                 </span>
               </h2>
-              <p className="mt-8 max-w-xl text-lg leading-8 text-paper/75">
+              <p className="mt-8 max-w-xl text-lg leading-8 text-bone/75">
                 Have an interesting engineering problem, a legacy system to
                 modernize, or an experiment worth running? I’d love to hear
                 about it.
               </p>
-              <p className="mt-6 text-base text-paper/75">
+              <p className="mt-6 text-base text-bone/75">
                 Prefer email?{" "}
                 <a
                   href={`mailto:${SITE.email}`}
-                  className="font-medium text-sand underline decoration-paper/40 underline-offset-4 transition hover:text-paper"
+                  className="font-medium text-sand underline decoration-bone/40 underline-offset-4 transition hover:text-bone"
                 >
                   {SITE.email}
                 </a>
@@ -372,7 +372,7 @@ export default async function Home() {
           </MotionReveal>
 
           <MotionReveal delay={0.15}>
-            <div className="relative z-10 rounded-[2rem] bg-paper p-7 text-ink shadow-xl lg:p-9">
+            <div className="relative z-10 rounded-[2rem] bg-paper p-7 text-ink shadow-xl dark:shadow-[0_18px_45px_rgba(0,0,0,0.5)] lg:p-9">
               <div className="mb-6 font-mono text-xs uppercase tracking-[.18em] text-terracotta">
                 Send a note
               </div>

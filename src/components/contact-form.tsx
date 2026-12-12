@@ -103,7 +103,7 @@ export function ContactForm() {
           name="name"
           required
           autoComplete="name"
-          className="min-h-11 rounded-full border-ink/20 bg-white/70 px-4 text-ink"
+          className="min-h-11 rounded-full border-ink/20 bg-cream/70 px-4 text-ink"
         />
       </div>
       <div className="grid gap-2">
@@ -116,7 +116,7 @@ export function ContactForm() {
           type="email"
           required
           autoComplete="email"
-          className="min-h-11 rounded-full border-ink/20 bg-white/70 px-4 text-ink"
+          className="min-h-11 rounded-full border-ink/20 bg-cream/70 px-4 text-ink"
         />
       </div>
       <div className="grid gap-2">
@@ -128,13 +128,13 @@ export function ContactForm() {
           name="message"
           required
           rows={4}
-          className="rounded-3xl border-ink/20 bg-white/70 px-4 py-3 text-ink"
+          className="rounded-3xl border-ink/20 bg-cream/70 px-4 py-3 text-ink"
         />
       </div>
       <Button
         type="submit"
         disabled={status === "sending"}
-        className="mt-1 min-h-12 justify-self-start rounded-full bg-terracotta px-6 text-sm font-semibold text-paper hover:bg-clay"
+        className="mt-1 min-h-12 justify-self-start rounded-full bg-terracotta px-6 text-sm font-semibold text-bone dark:text-[#140c0a] hover:bg-clay"
       >
         {status === "sending" ? "Sending…" : "Send message"}
         <ArrowUpRight className="ml-2 size-4" data-icon="inline-end" />

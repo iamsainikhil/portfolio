@@ -176,7 +176,7 @@ export default async function ArticlePage({
       </div>
 
       {prismic.isFilled.image(image) && image.url ? (
-        <div className="mx-auto mt-12 max-w-5xl overflow-hidden rounded-[2rem]">
+        <div className="mx-auto mt-12 max-w-5xl overflow-hidden rounded-[2rem] ring-1 ring-ink/10">
           <PrismicNextImage field={image} className="w-full" priority />
         </div>
       ) : null}

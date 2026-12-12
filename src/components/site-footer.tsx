@@ -17,8 +17,8 @@ import { cn } from "@/lib/utils";
  * watermark word varies per page; that is text, not background.
  */
 const FOOTER_THEME = {
-  /** Animated background gradient stops (all light, cream anchored). */
-  gradient: "linear-gradient(115deg, #f0e2c4 0%, #dde6d2 55%, #f5efe5 100%)",
+  /** Animated background gradient lives in globals.css (.site-footer),
+      token-driven per colour mode; only the glow colour is inline. */
   /** Pointer-glow and orb colour (mid-tone, visible on cream). */
   glow: "#8a6d2f",
   /** Custom-cursor pill colour on footer links. */
@@ -78,8 +78,7 @@ export function SiteFooter() {
   return (
     <footer
       onPointerMove={handlePointerMove}
-      className="footer-gradient relative overflow-hidden border-t border-ink/10 text-ink"
-      style={{ backgroundImage: theme.gradient }}
+      className="site-footer footer-gradient relative overflow-hidden border-t border-ink/10 text-ink"
     >
       {/* Drifting colour orbs in the theme glow colour. */}
       <div
@@ -152,7 +151,7 @@ export function SiteFooter() {
                 width={16}
                 height={16}
                 loading="lazy"
-                className="h-4 w-4 brightness-0 opacity-80 transition duration-300 group-hover:scale-110 group-hover:invert"
+                className="h-4 w-4 brightness-0 opacity-80 transition duration-300 group-hover:scale-110 group-hover:invert dark:invert dark:group-hover:invert-0"
               />
             </a>
           ))}
@@ -165,7 +164,7 @@ export function SiteFooter() {
             className={cn("group", SOCIAL_LINK_CLASS)}
           >
             <Rss
-              className="size-4 transition duration-300 group-hover:scale-110 group-hover:text-paper"
+              className="size-4 transition duration-300 group-hover:scale-110 group-hover:text-bone dark:group-hover:text-[#140c0a]"
               aria-hidden="true"
             />
           </a>
@@ -195,7 +194,7 @@ export function SiteFooter() {
             title="Back to top"
             data-cursor="Top"
             data-cursor-accent={theme.accent}
-            className={cn(SOCIAL_LINK_CLASS, "hover:text-paper")}
+            className={cn(SOCIAL_LINK_CLASS, "hover:text-bone dark:hover:text-[#140c0a]")}
           >
             <ArrowUp className="size-4" aria-hidden="true" />
           </button>

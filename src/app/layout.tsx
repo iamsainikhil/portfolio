@@ -96,8 +96,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F5EFE5",
-  colorScheme: "light",
+  // Media-scoped chrome colours follow the OS scheme (the in-page
+  // toggle can diverge from it, which is fine: this only tints the
+  // browser UI when the OS preference itself changes).
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F5EFE5" },
+    { media: "(prefers-color-scheme: dark)", color: "#0E100F" },
+  ],
+  colorScheme: "light dark",
 };
 
 /**
@@ -165,6 +171,14 @@ export default function RootLayout({
   return (
     <html lang="en" className={firaCode.variable}>
       <head>
+        {/* Pre-paint theme resolution: a saved manual choice always
+            wins; with none saved, follow the OS colour scheme. Runs
+            before first paint so there is no light flash. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}}catch(e){}`,
+          }}
+        />
         <link rel="preconnect" href="https://api.fontshare.com" />
         <link rel="stylesheet" href={FONTSHARE_CSS} />
       </head>

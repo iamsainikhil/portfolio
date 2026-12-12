@@ -114,17 +114,17 @@ export function ReadingProgress({ children }: { children: React.ReactNode }) {
           >
             <defs>
               <linearGradient id="reading-gradient" x1="0" x2="1" y1="0" y2="0">
-                <stop offset="0%" stopColor="#C96F52" />
-                <stop offset="55%" stopColor="#C39A4A" />
-                <stop offset="100%" stopColor="#526B53" />
+                <stop offset="0%" style={{ stopColor: "var(--color-terracotta)" }} />
+                <stop offset="55%" style={{ stopColor: "var(--color-gold)" }} />
+                <stop offset="100%" style={{ stopColor: "var(--color-sage)" }} />
               </linearGradient>
             </defs>
             <path
               d={WAVE_PATH}
-              stroke="#91A889"
               strokeOpacity="0.35"
               strokeWidth="2.5"
               strokeLinecap="round"
+              style={{ stroke: "var(--color-sage)" }}
             />
             <motion.path
               d={WAVE_PATH}

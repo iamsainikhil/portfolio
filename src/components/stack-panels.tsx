@@ -18,7 +18,7 @@ const STACK_CODE_ACCENTS = [
   "text-terracotta",
   "text-clay",
   "text-moss",
-  "text-[#8a6d2f]",
+  "text-gold",
 ];
 /** Short editor-tab filenames (full titles overflow the title bar). */
 const STACK_FILE_NAMES = [
@@ -46,7 +46,7 @@ export function StackPanels() {
             {/* stack.json editor panel: all four files share the
                 same title-bar and code-line structure, so content
                 aligns across cards by construction. */}
-            <div className="flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-ink/10 bg-paper shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+            <div className="flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-ink/10 bg-sage-card shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
               <h3 className="sr-only">{group.title}</h3>
               <div className="flex items-center gap-2 border-b border-ink/10 bg-cream px-5 py-3">
                 <span
@@ -100,7 +100,7 @@ export function StackPanels() {
                                   width={16}
                                   height={16}
                                   loading="lazy"
-                                  className="h-4 w-4 object-contain"
+                                  className="h-4 w-4 object-contain dark:brightness-0 dark:invert"
                                 />
                               ) : (
                                 <CodeXml

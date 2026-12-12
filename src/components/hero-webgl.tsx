@@ -65,7 +65,7 @@ export function HeroWebGL({ className }: { className?: string }) {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className={cn("pointer-events-none absolute inset-0 z-[5]", className)}
+      className={cn("hero-webgl pointer-events-none absolute inset-0 z-[5]", className)}
     >
       {active ? <HeroWebGLScene active={active} /> : null}
     </div>
