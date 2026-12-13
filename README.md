@@ -21,6 +21,9 @@
 - **Résumé** — impact stats (including live GitHub counts), experience
   timeline, “Tools are seeds” stack panels, education, milestones
   (including peer-reviewed publications), and a closing CTA
+- **404** — Lottie-animated page-not-found (same animation asset as
+  short-links/qr-canvas), also shown for missing blog posts and
+  projects, with Go home / Go back actions
 
 Everything is data-driven: projects from Firestore, notes from Prismic.
 Motion is throughout — scroll reveals, a custom spring-trailing cursor
@@ -40,7 +43,7 @@ that persists to `localStorage`.
 |---|---|
 | Framework | Next.js 16 (App Router), React 19, TypeScript |
 | Styling | Tailwind CSS v4, shadcn/ui (Base UI primitives) |
-| Motion | Motion (`motion/react`), React Three Fiber + Three.js (hero) |
+| Motion | Motion (`motion/react`), React Three Fiber + Three.js (hero), `lottie-react` (404 page) |
 | Content | Firebase/Firestore (projects, contact), Prismic (blog posts) |
 | Icons | Lucide, Simple Icons (tech brand logos) |
 | Fonts | Cabinet Grotesk (display), Satoshi (body), Brittney (script) via Fontshare; Fira Code (mono, ligatures) self-hosted via `next/font` |
@@ -103,7 +106,7 @@ so the site builds and renders before any backend is configured.
 
 ```
 src/
-  app/            Routes: home, about, resume, projects, blog, feed, sitemap, manifest
+  app/            Routes: home, about, resume, projects, blog, feed, sitemap, manifest, 404 (not-found)
   components/     Header/footer/cursor, hero visuals, build loop, workbench,
                   timelines, search/filter listings, Prismic slice renderer, ui/
   lib/
@@ -113,6 +116,7 @@ src/
     content.ts    Static copy, skills, experience, tech-logo mapping
     site.ts       Site name, socials, and navigation
 public/
+  404-error.json  Lottie animation for the 404 page (shared with short-links/qr-canvas)
   tech/           Self-hosted brand logos (Simple Icons CDN gaps)
   logo-lockup*.svg, avatar.png, og-image.png   Brand assets
 ```
