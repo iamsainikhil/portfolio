@@ -161,7 +161,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={firaCode.variable}>
+    <html lang="en" className={firaCode.variable} suppressHydrationWarning>
       <head>
         {/* Pre-paint theme: saved choice wins, else OS scheme (no flash). */}
         <script
