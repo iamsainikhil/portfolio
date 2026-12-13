@@ -1,120 +1,89 @@
-import {
-  Bot,
-  Gauge,
-  HeartHandshake,
-  Leaf,
-  Network,
-  Orbit,
-  Sparkles,
-  TrendingUp,
-  type LucideIcon,
-} from "lucide-react";
-
-/**
- * Static copy and structured content sourced from Sai Nikhil's resume
- * (Senior Software Engineer, 8+ years, Squarespace, QOMPLX, Pepulab).
- * Anything data-backed (projects, articles, about-card education/role)
- * is fetched from Firestore/Prismic instead, see
- * docs/superdesign-revamp-plan.md §2/§3.
- */
-
-interface ExploringItem {
-  label: string;
-  /** Simple Icons slug for a brand logo (Home Assistant, Ollama). */
-  slug?: string;
-  /** Lucide icon for generic items (AI agents). */
-  icon?: LucideIcon;
-}
+// Static copy from Sai's resume; data-backed content (projects, articles,
+// about-card) comes from Firestore/Prismic. See docs/superdesign-revamp-plan.md.
 
 export const HERO = {
-  titleTop: "I build intelligent,",
-  titleAccent: "expressive",
-  titleScript: "digital systems.",
+  titleTop: "I craft scalable,",
+  titleAccent: "resilient",
+  titleScript: "web applications.",
   subcopy:
-    "Software engineer by trade, tinkerer by nature. I build fast, thoughtful web products, run experiments to make them better, and automate the boring parts with AI along the way.",
-  exploring: [
-    { label: "Home Assistant & smart home", slug: "homeassistant" },
-    { label: "AI agents & automation", icon: Bot },
-    { label: "Local AI on my NAS", slug: "ollama" },
-  ] as ExploringItem[],
+    "Software engineer by trade, tinkerer by nature. I build fast, thoughtful web products, run experiments that move metrics, and automate repetitive work with AI.",
 };
 
-interface ValueCard {
-  title: string;
-  copy: string;
-  icon: LucideIcon;
-}
+/** Projects page hero copy, wired into projects/page.tsx. */
+export const PROJECTS_HERO = {
+  eyebrow: "Projects",
+  titleTop: "Things I’ve",
+  titleAccent: "shipped.",
+  subcopy:
+    "A collection of web apps, open-source starter kits, and weekend tools built from scratch. Inspect the architecture notes, explore the source code, or launch the live apps.",
+};
 
-/** Home values cards (Superdesign connected-home, rewritten). */
-export const HOME_VALUES: ValueCard[] = [
-  {
-    title: "Curiosity",
-    copy: "Legacy systems, new platforms, unfamiliar stacks. I start by asking how it actually works, then make it work better.",
-    icon: Sparkles,
-  },
-  {
-    title: "Empathy",
-    copy: "Software succeeds when it fits the people who use, operate, and maintain it. I build for all three.",
-    icon: HeartHandshake,
-  },
-  {
-    title: "Experimentation",
-    copy: "If it can be measured, it should be. Experiments at Squarespace turned roadmap guesses into decisions backed by data.",
-    icon: Orbit,
-  },
-  {
-    title: "Care",
-    copy: "Performance budgets, accessibility, tests, and documentation. The unglamorous details that keep systems trustworthy.",
-    icon: Leaf,
-  },
-];
+/** Blog (Notes page) hero + archive header copy, wired into blog/. */
+export const BLOG_HERO = {
+  eyebrow: "Notes",
+  titleTop: "Ideas in",
+  titleAccent: "motion.",
+  subcopy:
+    "Field notes on frontend architecture, product experimentation, and developer tooling—plus walkthroughs on how I build, automate, and debug software in the real world.",
+  archiveEyebrow: "The Archive",
+  archiveTitleTop: "Field",
+  archiveTitleAccent: "notes.",
+  archiveCaption:
+    "Practical guides, architecture patterns, and build logs—written to save you a few hours of trial and error.",
+};
+
+// Card descriptions by project id, overriding Firestore shortInfo on
+// cards only (detail pages keep the full intro).
+export const PROJECT_CARD_BLURBS: Record<string, string> = {
+  "short-links":
+    "Full-stack URL shortener with custom slug routing, instant QR generation, and privacy-first click analytics backed by edge caching.",
+  "qr-canvas":
+    "Browser-native QR studio for designing high-contrast, brand-aligned QR codes with custom module geometry, center logos, and lossless SVG/PNG export.",
+  looptube:
+    "Distraction-free YouTube progressive web app for searching videos, clipping exact timestamps, and queuing custom playlists without clutter.",
+  "nextjs-prismic-blog-starter":
+    "Production-ready editorial starter powered by Next.js static generation, Prismic Slice Machine content modeling, and automated webhook previews.",
+  "gatsby-prismic-blog-starter":
+    "Static blog template pairing Gatsby’s GraphQL data layer with Prismic CMS slices, syntax-highlighted code blocks, and one-line theme customization.",
+  "weather-react":
+    "Responsive weather dashboard delivering real-time forecasts, interactive radar maps, and hourly telemetry via the OpenWeather API.",
+  "virtual-keyboard":
+    "Interactive on-screen keyboard supporting physical keystroke syncing, multi-layout switching, and real-time input state feedback.",
+  "reaction-tester":
+    "Millisecond-precision reflex game measuring visual response latency across randomized intervals with live streak and best-time tracking.",
+};
+
+
+/** Resume hero copy: headline parts + subcopy, wired into resume/page.tsx. */
+export const RESUME_HERO = {
+  eyebrow: "Resume",
+  titleTop: "A living",
+  titleAccent: "record",
+  titleBottom: "of the work.",
+  subcopy:
+    "Eight-plus years building scalable web applications, leading frontend architecture, running conversion experiments, and shipping AI-driven developer workflows across Squarespace, QOMPLX, and early-stage startups.",
+};
+
+/** About hero copy: headline parts + subcopy, wired into about/page.tsx. */
+export const ABOUT_HERO = {
+  eyebrow: "About",
+  titleTop: "Built for",
+  titleAccent: "impact,",
+  titleBottom: "wired to tinker.",
+  subcopy:
+    "Full-stack engineer focused on frontend architecture, product experimentation, and AI-driven SDLC workflows. Eight years in, the work still comes down to a clear loop: define intent, design thoughtfully, measure honestly, ship, and refine.",
+};
 
 export const ABOUT_INTRO =
-  "At Squarespace I lead dashboard architecture and experimentation work. Before that, frontend systems at QOMPLX and a two-person startup called Pepulab taught me to ship with limited resources and measure everything.";
+  "At Squarespace, I lead core dashboard architecture and growth experimentation. Before that, building frontend systems at QOMPLX and shipping from scratch at a two-person startup, Pepulab, taught me how to move fast with limited resources and measure what matters.";
 
 export const ABOUT_INTRO_2 =
-  "I combine architecture leadership, RFCs, ADRs, and legacy migrations with experimentation that moves conversion. Mentoring junior engineers and interviewing candidates are part of how I give that back.";
+  "My work pairs technical direction (RFCs, ADRs, and legacy migrations) with product experiments that lift conversion and spec-driven AI workflows where intent and problem statements guide execution all the way to shipped code and faster PR turnarounds. Mentoring junior engineers and interviewing candidates are central to how I raise the bar around me.";
 
 export const ABOUT_INTRO_3 =
-  "The best work, to me, is technically thoughtful and measurably useful, architecture that holds up, experiments that answer real questions, and products people trust every day.";
+  "The best engineering, to me, is durable and measurably useful: architecture that scales cleanly, experiments that settle debates with data, and products people trust every day.";
 
-/** About “What I know well.” capability cards (resume-backed, no invented percentages). */
-interface Capability {
-  title: string;
-  copy: string;
-  icon: LucideIcon;
-}
-
-export const CAPABILITIES: Capability[] = [
-  {
-    title: "Planning big systems",
-    copy: "Planning the hard parts before building: migrations, redesigns, and systems that stay simple as they grow.",
-    icon: Network,
-  },
-  {
-    title: "Testing ideas with real users",
-    copy: "Running experiments and letting the results decide what ships, instead of guessing.",
-    icon: TrendingUp,
-  },
-  {
-    title: "AI that saves real time",
-    copy: "Custom AI tools and shortcuts engineers use daily to review code and ship faster.",
-    icon: Bot,
-  },
-  {
-    title: "Fast, reliable products",
-    copy: "Pages that load quickly and keep working, tested the way people actually use them.",
-    icon: Gauge,
-  },
-];
-
-/** Full skills taxonomy from the resume (used on the resume page). */
-/**
- * The working stack as nested stack.json objects, rendered by
- * StackPanels in the Resume skills section. Subsections mirror the
- * resume skill taxonomy so every resume skill appears exactly once,
- * nested by kind.
- */
+// Working stack as nested stack.json cards (Resume skills section).
 interface StackGroupSection {
   label: string;
   items: string[];
@@ -165,17 +134,19 @@ export const STACK_GROUPS: StackGroup[] = [
       },
       {
         label: "AI & Developer Tooling",
-        items: ["Agentic coding workflows", "Multi-agent orchestration", "Developer tooling"],
+        items: ["Agentic coding workflows", "Multi-agent orchestration", "Developer tooling", "Claude/LLM Agents"],
       },
     ],
   },
 ];
 
+
+
 export interface ExperienceEntry {
   period: string;
   company: string;
   role: string;
-  /** Resume bullets: one achievement per entry, rendered as a list. */
+  /** Resume bullets, rendered as a list on /resume. */
   bullets: string[];
 }
 
@@ -235,6 +206,8 @@ export const EXPERIENCE: ExperienceEntry[] = [
   },
 ];
 
+
+
 interface AwardEntry {
   title: string;
   meta: string;
@@ -253,21 +226,22 @@ export const AWARDS: AwardEntry[] = [
     meta: "QOMPLX · December 2020",
     copy: "Adapted to 5 team environments and delivered frontend work for 4 products ahead of deadlines.",
   },
+  {
+    title: "Adopted by 14 engineers",
+    meta: "Squarespace · AI tooling",
+    copy: "63 custom commands, 26 agent skills, and 5 MCP integrations across 3 teams, median PR turnaround down by roughly 40%.",
+  },
+  {
+    title: "Peer-Reviewed Publications",
+    meta: "Research · Published",
+    copy: "Co-authored an algorithm simulating spatial fold change of cell signaling in Discrete Mathematics, Algorithms and Applications (2022) and a systematic blockchain security review at the University of Cincinnati (2019).",
+  },
 ];
 
-/**
- * Simple Icons slugs (cdn.simpleicons.org/{slug}) for watershed tech
- * logos in the stack lists. Verified live at implementation time;
- * names absent here (Amplitude, REST APIs, microservices)
- * render with a generic icon instead. AWS and Statsig are absent from
- * the current Simple Icons CDN, so proper local files are served from
- * public/tech instead (Simple Icons v13 glyph for AWS, v11 glyph for
- * Playwright, Statsig's own site logo mark, Theme UI's and Amplitude's
- * official icons);
- * values
- * starting with "/" are local
- * paths, resolved by simpleIconSrc below.
- */
+
+
+// Simple Icons slugs for tech logos; unmapped names render a generic
+// icon. Values starting with "/" are local /tech files.
 export const TECH_LOGO_SLUGS: Record<string, string> = {
   JavaScript: "javascript",
   TypeScript: "typescript",
@@ -313,6 +287,13 @@ export const TECH_LOGO_SLUGS: Record<string, string> = {
   Prismic: "prismic",
   "Theme UI": "/tech/themeui.png",
   "YouTube API": "youtube",
+  HTML5: "html5",
+  CSS3: "css3",
+  "Redux/State Machines": "redux",
+  "GitHub Actions": "githubactions",
+  n8n: "n8n",
+  Ollama: "ollama",
+  "Claude/LLM Agents": "claude",
 };
 
 /** Resolves a TECH_LOGO_SLUGS value to a usable src (CDN slug or local /tech file). */
@@ -345,6 +326,21 @@ const NORMALIZED_TECH_SLUGS: Record<string, string> = Object.fromEntries(
 export function techLogoSlug(tag: string): string | undefined {
   const key = tag.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
   return EXTRA_TECH_SLUGS[key] ?? NORMALIZED_TECH_SLUGS[key];
+}
+
+// Extra tags beyond Firestore, by project slug; they sort first so
+// they survive the cards' 4-tag cap.
+export const PROJECT_EXTRA_TAGS: Record<string, string[]> = {
+  "gatsby-prismic-blog-starter": ["GraphQL"],
+};
+
+/** Effective card/filter tags for a project: extras first, deduped. */
+export function projectCardTags(project: {
+  id?: string;
+  tags?: string[];
+}): string[] {
+  const extras = PROJECT_EXTRA_TAGS[project.id ?? ""] ?? [];
+  return [...new Set([...extras, ...splitTags(project.tags)])];
 }
 
 /** Firestore tags sometimes pack several techs in one string ("SHADCN | TAILWIND CSS"). */

@@ -1,19 +1,13 @@
-/**
- * Live GitHub counts for the Resume stats strip (products built and
- * stars earned), fetched from the public GitHub API. Cached for a day
- * (unauthenticated API limits) and degraded to a snapshot fallback so
- * builds/renders never break when the API is unreachable or rate
- * limited. Fallback values are the profile totals when this file was
- * written; live fetches supersede them whenever they succeed.
- */
-export interface GithubStats {
+// Live GitHub counts (repos, stars) for the Resume strip, daily-cached;
+// snapshot fallback keeps builds alive when the API is unreachable.
+interface GithubStats {
   /** Owned, non-fork public repositories ("products built"). */
   repos: number;
   /** Total stars across those repositories. */
   stars: number;
 }
 
-const FALLBACK: GithubStats = { repos: 23, stars: 163 };
+const FALLBACK: GithubStats = { repos: 24, stars: 163 };
 
 export async function getGithubStats(): Promise<GithubStats> {
   try {
