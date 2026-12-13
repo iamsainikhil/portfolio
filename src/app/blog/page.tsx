@@ -130,7 +130,7 @@ export default async function BlogPage() {
                 Stay Updated
               </div>
               <p className="mt-1 max-w-lg text-sm text-muted-foreground">
-                Prefer your reading in an RSS reader? Subscribe directly
+                Prefer reading in an RSS reader? Subscribe directly
                 to the feed.
               </p>
             </div>

@@ -24,12 +24,12 @@ export const BLOG_HERO = {
   titleTop: "Ideas in",
   titleAccent: "motion.",
   subcopy:
-    "Field notes on frontend architecture, product experimentation, and developer tooling—plus walkthroughs on how I build, automate, and debug software in the real world.",
-  archiveEyebrow: "The Archive",
-  archiveTitleTop: "Field",
-  archiveTitleAccent: "notes.",
+    "Notes on frontend architecture, product experimentation, and developer tooling, plus walkthroughs on building, automating, and debugging software.",
+  archiveEyebrow: "Writing",
+  archiveTitleTop: "Notes &",
+  archiveTitleAccent: "build guides.",
   archiveCaption:
-    "Practical guides, architecture patterns, and build logs—written to save you a few hours of trial and error.",
+    "Practical guides, architecture patterns, and build logs written to save you hours of trial and error.",
 };
 
 // Card descriptions by project id, overriding Firestore shortInfo on
@@ -61,7 +61,7 @@ export const RESUME_HERO = {
   titleAccent: "record",
   titleBottom: "of the work.",
   subcopy:
-    "Eight-plus years building scalable web applications, leading frontend architecture, running conversion experiments, and shipping AI-driven developer workflows across Squarespace, QOMPLX, and early-stage startups.",
+    "8+ years building scalable web applications, leading frontend architecture, running conversion experiments, and shipping AI-driven developer workflows across Squarespace, QOMPLX, and early-stage startups.",
 };
 
 /** About hero copy: headline parts + subcopy, wired into about/page.tsx. */

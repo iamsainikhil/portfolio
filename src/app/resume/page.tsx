@@ -49,7 +49,7 @@ export default async function ResumePage() {
       className: "text-moss",
     },
     {
-      value: "−40%",
+      value: "40%",
       label: "Faster PR turnarounds with AI tooling",
       className: "text-clay",
     },
