@@ -123,7 +123,7 @@ export function ContactForm() {
       <Button
         type="submit"
         disabled={status === "sending"}
-        className="mt-1 min-h-12 justify-self-start rounded-full bg-terracotta px-6 text-sm font-semibold text-bone dark:text-[#140c0a] hover:bg-clay"
+        className="mt-1 min-h-12 gap-2 justify-self-start rounded-full bg-terracotta px-6 has-data-[icon=inline-end]:pr-6 text-sm font-semibold text-bone dark:text-[#140c0a] hover:bg-clay"
       >
         {status === "sending" ? "Sending…" : "Send message"}
         <Send className="size-4" data-icon="inline-end" />
