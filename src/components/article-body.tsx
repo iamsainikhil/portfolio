@@ -4,12 +4,8 @@ import { PrismicNextImage } from "@prismicio/next";
 import type { ArticleSlice } from "@/lib/prismic/types";
 import { linkResolver } from "@/lib/prismic/client";
 
-/**
- * Minimal slice-zone renderer for the legacy blog slices
- * (blog/slices/*), restyled for the light Superdesign theme.
- * Unknown slices render nothing instead of crashing, port richer
- * slice components from the blog repo as needed.
- */
+// Slice-zone renderer for legacy blog slices; unknown slices render
+// nothing instead of crashing.
 function RichTextField({ field }: { field: unknown }) {
   if (!field) return null;
   return (

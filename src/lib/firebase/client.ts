@@ -1,14 +1,9 @@
 import { initializeApp, getApps, getApp, type FirebaseApp } from "firebase/app";
 import { getFirestore, type Firestore } from "firebase/firestore";
 
-/**
- * Firebase web app config from env, the same public config the Angular
- * portfolio used (iamsainikhil.github.io/src/environments/environment.ts),
- * which had no appId/measurementId, so both are optional here.
- * Set the values in .env.local (see .env.example) and in Vercel.
- * Without them the app runs unconfigured (empty data sections) rather
- * than crashing, see `isFirebaseConfigured` below.
- */
+// Firebase config from env (same public config as the Angular site;
+// appId/measurementId optional). Without env the app runs unconfigured
+// with empty sections instead of crashing — see isFirebaseConfigured.
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
   authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
@@ -39,12 +34,8 @@ if (isFirebaseConfigured) {
   app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 }
 
-/**
- * Firestore client. Safe to use in Server Components for the public,
- * read-only queries in src/lib/data/firestore.ts (the old Angular app
- * read the same collections from the browser under the same rules),
- * and in Client Components for writes (contact form, likes, comments).
- */
+// Firestore client: server reads (data/firestore.ts) + client writes
+// (contact form, likes).
 export const db: Firestore | null = app ? getFirestore(app) : null;
 
 export { app as firebaseApp };

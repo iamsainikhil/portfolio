@@ -8,13 +8,8 @@ interface MacbookScreenshotProps {
   priority?: boolean;
 }
 
-/**
- * Full-page screenshot inside a static MacBook frame, the treatment
- * the old Angular portfolio used (`app-devices`): the gold MacBook
- * mockup (hollow screen) overlaid on the screenshot, which scrolls
- * vertically inside the screen. Frame aspect is fixed, so cards stay
- * a consistent height regardless of the screenshot's own dimensions.
- */
+// Full-page screenshot inside a MacBook frame (fixed aspect, so card
+// heights stay uniform); the screenshot scrolls inside the screen.
 export function MacbookScreenshot({
   src,
   alt,
@@ -28,7 +23,6 @@ export function MacbookScreenshot({
         className,
       )}
     >
-      {/* Scrollable screen (behind the frame's hollow display area) */}
       <div
         data-cursor="Scroll"
         tabIndex={0}
@@ -48,7 +42,6 @@ export function MacbookScreenshot({
         />
       </div>
 
-      {/* MacBook frame (transparent screen cut-out) */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/images/macbook-portrait-gold.png"

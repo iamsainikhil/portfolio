@@ -12,10 +12,7 @@ import {
 import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-// Gentle winding path across a 1200x36 viewBox: a true sine curve
-// (three broad periods) sampled every 10 units, so joins are smooth
-// instead of segmented cubic kinks. Matches the timeline winding
-// paths elsewhere on the site.
+// Sine-curve path (1200x36), sampled every 10 units for smooth joins.
 const WAVE_PATH = (() => {
   let d = "M0 18";
   for (let x = 10; x <= 1200; x += 10) {
@@ -35,14 +32,8 @@ function statusFor(percent: number): string {
   return "Just a bit more";
 }
 
-/**
- * Reading progress for article pages: a smooth winding-path
- * ribbon fixed beneath the sticky header. The path draws itself
- * in a terracotta-to-gold-to-moss gradient as you scroll, the
- * status text narrates where you are in the piece, and reaching
- * the end finishes moss-green with a check and confetti. Wraps
- * the article content so useScroll can target it.
- */
+// Reading progress ribbon under the header: winding path draws in
+// a terracotta→gold→moss gradient, ending with a check + confetti.
 export function ReadingProgress({ children }: { children: React.ReactNode }) {
   const targetRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();

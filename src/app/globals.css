@@ -119,17 +119,9 @@
   --sidebar-ring: #c96f52;
 }
 
-/* Dark theme: a deliberate stepped obsidian system, not a mechanical
-   inversion (and no pure #000 anywhere, so elevation/borders/shadows
-   still read). Every token the components already consume flips here:
-   cream -> canvas, paper -> surface, elevated -> raised step, ink ->
-   warm ivory; brand accents are retuned brighter/desaturated
-   (rust #e07356 with dark ink #140c0a on solid fills, clay lightens
-   to the hover step #eb866b, sage -> #76ab89, moss-as-text ->
-   #8cc4a1, gold -> #d9b36a). Placed after :root so these win the
-   cascade for the same variables, which also re-colours every
-   alpha tint (bg-gold/10, bg-terracotta/10, border-ink/10, ...)
-   without touching component markup. */
+/* Dark theme: stepped obsidian surfaces (no pure #000), warm ivory
+   ink, retuned accents. Every token components consume flips here,
+   re-colouring alpha tints too. Placed after :root to win the cascade. */
 .dark {
   color-scheme: dark;
   --shadow-card: 0 10px 30px rgb(0 0 0 / 0.45);
@@ -177,11 +169,8 @@
   --color-gold: #d9b36a;
 }
 
-/* Full-bleed coloured sections go calm deep washes in dark mode: the
-   moss token itself is now a bright text accent, so the large bands
-   are pinned to the sage/rust band surfaces instead of vibrating
-   against the page. Small vivid accents (buttons, centre circle,
-   badges on divs/spans) keep their pop. */
+/* Large moss/terracotta bands pin to calm sage/rust washes in dark
+   mode; small accents (buttons, badges) keep their pop. */
 .dark section.bg-moss {
   background-color: #17241c;
 }
@@ -189,9 +178,7 @@
   background-color: #241410;
 }
 
-/* Tailwind shadow utilities use a near-invisible black at any size;
-   on the dark page, deepen the shared shadow colour so hover lifts
-   (shadow-xl) and card depth (shadow-sm/lg) still register. */
+/* Deepen shadow colour in dark mode so lifts/depth still register. */
 .dark .shadow-sm,
 .dark .shadow-lg,
 .dark .shadow-xl,
@@ -220,9 +207,7 @@
   );
 }
 
-/* The WebGL hero blob keeps its light sage palette in both modes;
-   pull it down slightly on the dark page so highlights stay rich
-   instead of blowing out against the canvas. */
+/* Pull the WebGL blob down slightly on dark so it doesn't blow out. */
 .dark .hero-webgl {
   filter: brightness(0.78) saturate(0.95);
 }
@@ -233,12 +218,8 @@
   }
 
   html {
-    /* No global smooth scrolling: it makes Next's scroll-to-top on
-       page navigation animate through the new page (landing deep
-       below the hero, then flying up). Page navigation lands at the
-       top instantly; same-page header clicks request smooth
-       explicitly. Single offset mechanism for anchor landings
-       (96px sticky header + 16px breathing room). */
+    /* No global smooth scrolling (Next's scroll-to-top would animate
+       through the new page); anchor offset below handles landings. */
     scroll-padding-top: 7rem;
     background: var(--color-cream);
   }
@@ -464,27 +445,6 @@
   }
   to {
     background-position: 100% 50%;
-  }
-}
-
-/* Infinite marquee (About page tinkering strip). */
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-marquee {
-  animation: marquee 48s linear infinite;
-}
-
-.marquee-hover:hover .animate-marquee {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
-    animation: none;
   }
 }
 

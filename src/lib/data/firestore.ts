@@ -17,19 +17,11 @@ import type {
   Story,
 } from "@/lib/firebase/types";
 
-/**
- * Server data layer for Firestore. Every function mirrors a query the
- * Angular services made (collection names and filters preserved), is
- * safe to call from Server Components, and degrades to null/[] when
- * Firebase env vars are missing or a read fails, so the site renders
- * (with empty sections) instead of crashing before env is configured.
- *
- * Do NOT import this from Client Components; client writes use
- * `db` from src/lib/firebase/client.ts directly.
- */
+// Server data layer: mirrors the Angular services' queries and degrades
+// to null/[] when env is missing or reads fail. Server Components only —
+// client writes use `db` from firebase/client.ts.
 
-// Firestore Timestamps become ISO strings so results are serializable
-// across the server/client boundary.
+// Timestamps -> ISO strings for server/client serialization.
 function normalizeValue<T>(value: T): T {
   if (value === null || value === undefined) return value;
   if (
@@ -79,10 +71,8 @@ export async function getAboutCards(): Promise<AboutCard[]> {
 }
 
 /**
- * Angular: ProjectsService.getProjectsData ,
- * `projects` where display == true, orderBy dateAdded desc.
- * Falls back to filtering + in-memory sort if the composite index for
- * (display, dateAdded) is missing in this Firebase project.
+ * Angular ProjectsService.getProjectsData: display == true, dateAdded desc.
+ * Falls back to in-memory sort if the composite index is missing.
  */
 export async function getProjects(): Promise<Project[]> {
   if (!isFirebaseConfigured) return [];
@@ -144,10 +134,7 @@ export async function getProjectLikes(id: string): Promise<Like[]> {
   }
 }
 
-/**
- * Angular: LikesCommentsService.getOrderedCommentsData ,
- * subcollection `projects/{id}/comments` where approved == true.
- */
+// Angular LikesCommentsService.getOrderedCommentsData: approved comments.
 export async function getApprovedProjectComments(
   id: string,
 ): Promise<Comment[]> {

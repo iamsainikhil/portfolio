@@ -1,13 +1,7 @@
 const COLORS = ["#C96F52", "#C39A4A", "#91A889", "#526B53", "#A84F3B"];
 
-/**
- * One big celebratory confetti blast across the full page width,
- * used when a reader finishes a note or reaches the end of a
- * project. A single high-count burst with full spread covers the
- * whole viewport like a party popper. The library is dynamically
- * imported so it never lands in the initial bundle, and
- * reduced-motion users get no burst at all.
- */
+// Full-width celebration burst (note/project completion). Library is
+// dynamically imported; reduced-motion users get no burst.
 export async function fireCelebration(
   origin: { x: number; y: number } = { x: 0.5, y: 0.6 },
 ) {

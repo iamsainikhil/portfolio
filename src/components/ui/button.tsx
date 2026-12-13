@@ -1,5 +1,5 @@
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
-import { cva, type VariantProps } from "class-variance-authority"
+import { cva } from "class-variance-authority"
 import { cn } from "cn"
 
 const buttonVariantsBase = cva(
@@ -43,12 +43,8 @@ type ButtonVariantsProps = NonNullable<
   Parameters<typeof buttonVariantsBase>[0]
 >
 
-/**
- * Merged through `cn` (tailwind-merge) so caller-supplied classes like
- * `bg-paper` reliably override variant colours (`bg-primary`) instead
- * of emitting conflicting utilities whose winner depends on CSS order.
- * This matters because we style anchor CTAs via `buttonVariants(...)`.
- */
+// Merged via cn() so caller classes (e.g. bg-paper) reliably override
+// variant colours — anchor CTAs are styled through buttonVariants().
 function buttonVariants(props?: ButtonVariantsProps) {
   return cn(buttonVariantsBase(props))
 }

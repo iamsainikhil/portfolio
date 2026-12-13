@@ -11,12 +11,8 @@ interface MotionRevealProps {
   y?: number;
 }
 
-/**
- * Scroll-reveal wrapper used across the revamped pages: content fades
- * and rises once when it enters the viewport. Transform animation is
- * automatically disabled for reduced-motion users by the root
- * <MotionConfig reducedMotion="user">.
- */
+// Fade-and-rise once on scroll into view. Transforms auto-disable
+// under reduced motion via the root MotionConfig.
 export function MotionReveal({
   children,
   className,

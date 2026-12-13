@@ -6,14 +6,8 @@ import type {
   CategoryDocument,
 } from "./types";
 
-/**
- * Prismic queries mirroring blog/pages:
- * - index: articles ordered by `my.article.created desc`, pageSize 10
- * - article/[uid], category/[uid], tag/[uid]
- *
- * All helpers degrade to null/[] on missing config or fetch failure so
- * builds never break because the CMS is unreachable.
- */
+// Prismic queries mirroring blog/pages. Helpers degrade to null/[]
+// on missing config/fetch failure so builds never break on CMS outage.
 
 const articleOrderings: prismic.Ordering[] = [
   { field: "my.article.created", direction: "desc" },

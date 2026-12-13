@@ -53,13 +53,8 @@ function LeafSprig({ className }: { className?: string }) {
   );
 }
 
-/**
- * The one hero eyebrow used above every page h1: a Lucide icon in a
- * sage circle plus a plain sentence-case label (no numbers, no mono).
- * Home/About/Blog/Resume/Projects/category/tag all use this so the
- * page headers read as one system. Section eyebrows below the hero
- * keep the separate mono style.
- */
+// Shared hero eyebrow (icon in sage circle + label) for every page h1.
+
 export function HeroEyebrow({
   icon: Icon,
   children,
@@ -88,11 +83,8 @@ interface HeroVisualProps {
   children?: React.ReactNode;
 }
 
-/**
- * The organic blob hero visual shared by the home and about drafts:
- * morphing sage blob, breathing terracotta centre circle, floating
- * gold badge + paper note, leaf sprig, soft colour blurs.
- */
+// Shared hero visual: morphing sage blob, breathing terracotta
+// centre, floating gold badge + paper note. `children` = WebGL layer.
 export function HeroVisual({
   centerTop,
   centerScript,
@@ -114,9 +106,7 @@ export function HeroVisual({
       <div className="absolute right-0 top-0 h-80 w-80 rounded-full bg-gold/20 blur-3xl" />
       <div className="absolute bottom-4 left-8 h-72 w-72 rounded-full bg-sage/25 blur-3xl" />
 
-      {/* Blob wrapper sized to the blob itself, so the gold badge and
-          paper note anchor onto the blob's edges (like the bottom-right
-          note) instead of floating detached in the hero column. */}
+      {/* Badge/note anchor to the blob's edges, not the column. */}
       <div
         className={cn(
           "relative",
@@ -128,10 +118,7 @@ export function HeroVisual({
           <div className="organic-blob-reverse absolute inset-8 border border-bone/60 bg-cream/10" />
         </div>
 
-        {/* Miniature of the hero blob's resting silhouette, so the
-            badge speaks the same shape language as the large blob it
-            overlaps. Static (the morph animation rotates, which would
-            spin the label); only the outer float bobbing remains. */}
+        {/* Static blob miniature behind the badge (no morph: it would spin the label). */}
         <div className="float absolute -left-4 top-8 z-20 h-24 w-24 sm:-left-8">
           <div
             className="flex h-full w-full items-center justify-center bg-gold px-3 text-center text-xs font-semibold leading-snug text-bone shadow-lg dark:text-[#140c0a]"

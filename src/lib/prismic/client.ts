@@ -1,30 +1,16 @@
 import * as prismic from "@prismicio/client";
 import { enableAutoPreviews } from "@prismicio/next";
 
-/**
- * Prismic client for the existing `iamsainikhil-blog` repository (the
- * same one the old `blog/` Next.js app used). Modern replacement for
- * blog/prismic-configuration.js, which used the legacy
- * `prismic-javascript` v3 client.
- *
- * - Repository name comes from PRISMIC_REPOSITORY_NAME (public).
- * - PRISMIC_ACCESS_TOKEN is server-only, never NEXT_PUBLIC_.
- *   (blog/.env defines PRISMIC_ACCESS_TOKEN while its code read
- *   PRISMIC_TOKEN; this scaffold standardizes on PRISMIC_ACCESS_TOKEN.
- *   Empty is fine while the repository is public.)
- */
+// Prismic client for `iamsainikhil-blog` (same repo as the legacy blog/ app).
+// Repo name via PRISMIC_REPOSITORY_NAME; PRISMIC_ACCESS_TOKEN is server-only
+// (empty is fine while the repository is public).
 export const repositoryName =
   process.env.PRISMIC_REPOSITORY_NAME || "iamsainikhil-blog";
 
 export const isPrismicConfigured = Boolean(repositoryName);
 
-/**
- * Manual route resolver (the v7 client no longer ships
- * createRouteResolver): article -> /blog/:uid,
- * category -> /blog/category/:uid, tag -> /blog/tag/:uid ,
- * mirroring blog/prismic-configuration.js linkResolver/hrefResolver,
- * with the /blog prefix added.
- */
+// Manual route resolver (v7 has no createRouteResolver):
+// article -> /blog/:uid, category -> /blog/category/:uid, tag -> /blog/tag/:uid.
 export const linkResolver: prismic.LinkResolverFunction = (link) => {
   const { type, uid } = link as { type?: string; uid?: string };
   if (!uid) return null;
@@ -41,16 +27,12 @@ export const linkResolver: prismic.LinkResolverFunction = (link) => {
 };
 
 export function createPrismicClient() {
-  // NOTE: @prismicio/client v7's createClient no longer accepts a
-  // linkResolver, pass `linkResolver` to the rendering components
-  // (PrismicNextLink / PrismicRichText) and to redirectToPreviewURL.
+  // v7 createClient takes no linkResolver; pass it to rendering components.
   const client = prismic.createClient(repositoryName, {
     accessToken: process.env.PRISMIC_ACCESS_TOKEN || undefined,
   });
 
-  // Drafts/previews: when a preview cookie is present, queries
-  // automatically use the preview ref. Safe to attempt everywhere ,
-  // outside a request context it simply does nothing.
+  // Preview cookie auto-applies; safe outside request context (no-op).
   try {
     enableAutoPreviews({ client });
   } catch {

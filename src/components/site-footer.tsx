@@ -7,15 +7,8 @@ import { LogoMark } from "@/components/logo";
 import { SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-/**
- * One footer background for the entire app, matched to the header:
- * cream ground (`bg-cream` family) with a plain `border-ink/10`
- * hairline on top, exactly like the header's bottom border. The
- * animated gold-to-sage wash, pointer glow and cursor accent are the
- * same on every route (previously the Notes page colours), so the
- * footer never changes identity between pages. Only the faint script
- * watermark word varies per page; that is text, not background.
- */
+// One footer for all routes (cream ground + ink hairline, like the
+// header); only the script watermark word varies per page.
 const FOOTER_THEME = {
   /** Animated background gradient lives in globals.css (.site-footer),
       token-driven per colour mode; only the glow colour is inline. */
@@ -40,10 +33,7 @@ function wordForPath(pathname: string | null): string {
 
 const SOCIAL_LINK_CLASS =
   "flex h-9 w-9 items-center justify-center rounded-full border border-ink/15 bg-paper/70 backdrop-blur-sm transition duration-300 hover:scale-110 hover:rotate-6 hover:border-terracotta hover:bg-terracotta";
-// No letter-spacing hover here: animated tracking changed the link
-// width and shoved its neighbours sideways (horizontal layout shift).
-// Colour, lift (transform) and the underline sweep (scale) only, so
-// hovering never moves anything else in the footer.
+// No letter-spacing hover (it shifted neighbours); colour/lift/sweep only.
 const TEXT_LINK_CLASS =
   "relative inline-block whitespace-nowrap pb-1 transition duration-300 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-terracotta after:transition-transform after:duration-300 hover:-translate-y-0.5 hover:text-terracotta hover:after:scale-x-100";
 
@@ -51,10 +41,7 @@ export function SiteFooter() {
   const pathname = usePathname();
   const theme = { ...FOOTER_THEME, word: wordForPath(pathname) };
 
-  // The round up-arrow button is a true back-to-top control (smooth
-  // scroll, instant under reduced motion), kept separate from the
-  // Home text link so the arrow never promises one thing and does
-  // another.
+  // True back-to-top (smooth; instant under reduced motion).
   function scrollToTop() {
     const reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
@@ -80,7 +67,6 @@ export function SiteFooter() {
       onPointerMove={handlePointerMove}
       className="site-footer footer-gradient relative overflow-hidden border-t border-ink/10 text-ink"
     >
-      {/* Drifting colour orbs in the theme glow colour. */}
       <div
         aria-hidden="true"
         className="float absolute -left-16 -top-20 h-44 w-44 rounded-full opacity-25 blur-3xl"
@@ -92,7 +78,6 @@ export function SiteFooter() {
         style={{ backgroundColor: theme.glow }}
       />
 
-      {/* Pointer glow that trails the cursor across the footer. */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
@@ -101,7 +86,6 @@ export function SiteFooter() {
         }}
       />
 
-      {/* Per-page script watermark (replays its grow animation on route change). */}
       <span
         key={theme.word}
         aria-hidden="true"
@@ -141,9 +125,7 @@ export function SiteFooter() {
               data-cursor-accent={theme.accent}
               className={cn("group", SOCIAL_LINK_CLASS)}
             >
-              {/* Brand glyphs via Simple Icons (pinned v11 still ships
-                  LinkedIn); ink silhouette on cream, flipping to cream
-                  on the terracotta pill fill for contrast. */}
+              {/* Simple Icons glyphs: ink silhouettes, inverting on hover/dark. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={`https://cdn.jsdelivr.net/npm/simple-icons@11/icons/${social.slug}.svg`}

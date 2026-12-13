@@ -47,13 +47,8 @@ function hexLuminance(hex: string): number | null {
   return relativeLuminance([(int >> 16) & 255, (int >> 8) & 255, int & 255]);
 }
 
-/**
- * Effective background colour under an element: composites translucent
- * ancestor backgrounds over the page canvas, then picks whichever
- * cursor colour (terracotta or paper) contrasts more against it.
- * This keeps the cursor visible on cream, paper, terracotta, moss,
- * gold, sage, ink, and dark card surfaces alike.
- */
+// Effective bg under an element: composite translucent ancestors over
+// the page canvas, then pick the cursor colour with more contrast.
 function themeForElement(element: Element): CursorTheme {
   const layers: Array<[number, number, number, number]> = [];
   let node: Element | null = element;
@@ -66,9 +61,7 @@ function themeForElement(element: Element): CursorTheme {
     node = node.parentElement;
   }
 
-  // Translucent layers composite over the page canvas, which flips
-  // with the theme; reading the class live keeps the choice correct
-  // after a toggle without remounting anything.
+  // Read the theme live so toggles stay correct without remounting.
   let [r, g, b] = document.documentElement.classList.contains("dark")
     ? CANVAS_RGB
     : CREAM_RGB;
@@ -84,30 +77,15 @@ function themeForElement(element: Element): CursorTheme {
     : "brand";
 }
 
-/**
- * Custom dynamic pointer cursor (no persistent dot: the trailing
- * ring alone marks the pointer, and it fades when idle):
- * - a ring that trails the pointer on a tight spring,
- * - the ring expands (interactive), shows a label pill on elements
- *   with `data-cursor="View"`/`"Read"` etc., compresses on press,
- *   and emits a ripple ring on click,
- * - colours adapt to the surface under the pointer (see themeForElement),
- *   and to per-element `data-cursor-accent` colours when present.
- *
- * Active only on fine-pointer devices without reduced-motion;
- * everywhere else (touch, reduced motion) it renders nothing and the
- * native cursor is untouched. While active, the native cursor is
- * hidden via the `custom-cursor-active` class in globals.css, except
- * over form fields, where CSS restores it for text editing.
- */
+// Trailing-ring cursor: expands/labels/ripples, colours adapt to the
+// surface. Fine-pointer + no-reduced-motion only.
 export function CustomCursor() {
   const [enabled, setEnabled] = useState(false);
   const [visible, setVisible] = useState(false);
   const [variant, setVariant] = useState<CursorVariant>("default");
   const [label, setLabel] = useState("");
   const [theme, setTheme] = useState<CursorTheme>("brand");
-  // Per-element accent from `data-cursor-accent` (e.g. project cards):
-  // recolours the label pill as the pointer crosses cards.
+  // Per-element accent from `data-cursor-accent` (e.g. project cards).
   const [accent, setAccent] = useState<{ hex: string; darkText: boolean } | null>(
     null,
   );
@@ -158,8 +136,7 @@ export function CustomCursor() {
 
       const labelled = target.closest<HTMLElement>("[data-cursor]");
       const labelText = labelled?.dataset.cursor?.trim();
-      // Accent may live on an ancestor card (e.g. the MacBook screen
-      // inside a project card carries data-cursor="Scroll" itself).
+      // Accent may live on an ancestor card (e.g. MacBook screen).
       const accentHex =
         target.closest<HTMLElement>("[data-cursor-accent]")?.dataset
           .cursorAccent?.trim() || labelled?.dataset.cursorAccent?.trim();
@@ -225,7 +202,6 @@ export function CustomCursor() {
 
   return (
     <>
-      {/* Trailing ring / label pill */}
       <motion.div
         aria-hidden="true"
         className="pointer-events-none fixed left-0 top-0 z-[70]"
@@ -289,9 +265,7 @@ export function CustomCursor() {
         </motion.div>
       </motion.div>
 
-      {/* Click ripples: a brief expanding ring at each pointerdown.
-          There is deliberately no persistent dot: the trailing ring
-          alone marks the pointer, fading when idle. */}
+      {/* Click ripples (no persistent dot: the ring alone marks the pointer). */}
       {ripples.map((ripple) => (
         <motion.span
           key={ripple.id}

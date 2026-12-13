@@ -28,26 +28,14 @@ interface WindingTimelineProps {
   variant: "home" | "resume";
 }
 
-/**
- * Winding-path timeline shared by Home and Resume.
- *
- * As the reader scrolls, a terracotta line draws itself along the
- * winding SVG path in sync with scroll progress (useScroll on the
- * container). Each role activates as it crosses the centre of the
- * viewport: its period label turns terracotta, its dot fills, and
- * its card gains an accent border/shadow. activated roles STAY
- * highlighted (and visible) for the rest of the page session:
- * entrance animation runs once, and highlights are latched in state
- * rather than tied to the in-view band, so nothing disappears as
- * you scroll past. Reduced-motion users get the full static path.
- */
+// Winding-path timeline (Home teaser + Resume full). Scroll draws the
+// path; roles latch highlighted at centre-band and stay lit. Reduced
+// motion gets the full static path.
 export function WindingTimeline({ items, variant }: WindingTimelineProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
   const [activated, setActivated] = useState<ReadonlySet<number>>(new Set());
-  // The scroll animations below set colours from JS, so they cannot
-  // ride the CSS tokens; track the theme (live, via class observer)
-  // and pick the matching hex/rgba steps.
+  // JS animations can't ride CSS tokens — track .dark live instead.
   const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
@@ -121,9 +109,7 @@ export function WindingTimeline({ items, variant }: WindingTimelineProps) {
       <div className={cn("relative", isHome ? "space-y-10 md:space-y-0" : "space-y-6 md:space-y-0")}>
         {items.map((entry, index) => {
           const highlight = variant === "resume" && index === 0;
-          // On Resume the activated dot fills with its card's own
-          // background (moss highlight / paper / cream alternating),
-          // so the marker reads as a punched-out ring of the card.
+          // Activated dot fills with its card's bg (punched-ring look).
           const cardBg = highlight
             ? isDark
               ? "#18251d"

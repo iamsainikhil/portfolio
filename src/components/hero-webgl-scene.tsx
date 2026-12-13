@@ -51,7 +51,7 @@ const fragmentShader = /* glsl */ `
   }
 `;
 
-function Blob({ active }: { active: boolean }) {
+function Blob() {
   const meshRef = useRef<THREE.Mesh>(null);
 
   const material = useMemo(
@@ -87,7 +87,6 @@ function Blob({ active }: { active: boolean }) {
     mesh.rotation.y = THREE.MathUtils.damp(mesh.rotation.y, targetY, 2.5, delta);
     mesh.rotation.x = THREE.MathUtils.damp(mesh.rotation.x, targetX, 2.5, delta);
     mesh.position.y = Math.sin(elapsed * 0.6) * 0.06;
-    void active;
   });
 
   return (
@@ -107,7 +106,7 @@ export default function HeroWebGLScene({ active }: { active: boolean }) {
       style={{ pointerEvents: "none" }}
       aria-hidden="true"
     >
-      <Blob active={active} />
+      <Blob />
     </Canvas>
   );
 }

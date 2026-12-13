@@ -1,13 +1,6 @@
-/**
- * Firestore document shapes ported from the Angular portfolio
- * (`iamsainikhil.github.io/src/app/shared/models/`), extended with the
- * fields the old templates actually used (e.g. Project.tags/githubUrl/
- * imageUrl, Achievement.display) which the old model classes omitted.
- *
- * Timestamp fields are normalized to ISO strings by the data layer
- * (see normalizeValue in src/lib/data/firestore.ts) so they are safe to
- * pass from Server Components to Client Components.
- */
+// Firestore document shapes (from the Angular models, extended with
+// fields the old templates used). Timestamps are normalized to ISO
+// strings by the data layer for server/client serialization.
 
 export interface AboutCard {
   id?: string;

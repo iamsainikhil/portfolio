@@ -12,12 +12,8 @@ const HeroWebGLScene = dynamic(() => import("./hero-webgl-scene"), {
   ssr: false,
 });
 
-/**
- * Eligibility-gated WebGL hero blob. Renders nothing (the static SVG/CSS
- * decorations remain as the visual) when any of these hold:
- * reduced motion, coarse pointer / small screen, no WebGL support,
- * hero off-screen, or tab hidden.
- */
+// WebGL hero blob, gated on: motion OK, fine pointer, >=768px, WebGL
+// support, in view, tab visible — else the static decorations show.
 export function HeroWebGL({ className }: { className?: string }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();

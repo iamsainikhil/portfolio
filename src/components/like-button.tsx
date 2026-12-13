@@ -12,13 +12,8 @@ import { cn } from "@/lib/utils";
 
 const LIKES_STORAGE_KEY = "likes";
 
-/**
- * Like toggle for project pages, mirroring the old Angular likes
- * component: liked state is remembered in localStorage under the
- * same `likes` key (array of project ids) the old site used, and
- * the count lives on the first document in the
- * `projects/{id}/likes` subcollection ({count}).
- */
+// Like toggle: liked ids in localStorage (`likes`, as the old site),
+// count on the first `projects/{id}/likes` doc.
 export function LikeButton({
   projectId,
   likeDocId,

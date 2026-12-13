@@ -4,17 +4,9 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Moon, Sun } from "lucide-react";
 
-/**
- * Header theme toggle: a springy Sun/Moon morph (rotate + scale +
- * blur crossfade, gold in light mode shifting to rust in dark) with a
- * custom-cursor label naming the destination mode. State syncs with
- * the pre-paint inline script in the root layout, which applies a
- * stored choice (or the OS colour scheme, when none is stored) before
- * first render to avoid a light flash. While no manual choice is
- * stored, the toggle also follows live OS scheme changes. Toggling
- * flips the `.dark` class on <html> (see the token overrides in
- * globals.css) and persists the choice to localStorage.
- */
+// Header theme toggle (springy Sun/Moon morph). Syncs with the
+// layout pre-paint script; follows the OS scheme until a manual
+// choice is stored, then persists to localStorage.
 export function ThemeToggle() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
 
@@ -48,8 +40,7 @@ export function ThemeToggle() {
     try {
       localStorage.setItem("theme", next);
     } catch {
-      // Storage unavailable (private mode): theme still applies
-      // for this session via the class toggle above.
+      // Storage unavailable: the class toggle still applies this session.
     }
   }
 
