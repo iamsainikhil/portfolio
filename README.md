@@ -3,29 +3,38 @@
 Personal website of [Sai Nikhil](https://iamsainikhil.com):
 **Build. Ship. Automate.**
 
-Software engineer by trade, tinkerer by nature. This site is where the
-work lives — projects with their stories, field notes on engineering,
-and a résumé that keeps moving.
+Senior Software Engineer by trade, tinkerer by nature. Projects with
+their stories, blog posts on engineering, and a résumé that keeps moving.
 
 ## What's here
 
-- **Home** — hero, current explorations, selected projects, winding
-  career timeline, latest notes, and a working contact form
-- **Projects** — live project cards with scrollable full-page
-  screenshots and tech-logo chips; each project has a detail page with
-  its story, functional likes, and approved comments
-- **Notes** — a blog sourced from Prismic with search, category/tag
-  archives, an RSS feed (`/feed.xml`), and a reading-progress ribbon
-  with a completion confetti burst
-- **About & Résumé** — stack cards with real brand logos and values;
-  the Résumé adds the winding timeline
+- **Home** — WebGL hero, selected projects, the “How I Build” sage band
+  with an animated Spec → Ship loop, latest notes, career timeline
+  (≥md), and a working contact form
+- **Projects** — search + tag filters over live project cards with
+  scrollable full-page screenshots; each project has a detail page with
+  its story, likes, and approved comments
+- **Blog (Notes)** — posts from Prismic with search, tag filters, a
+  featured guide, category/tag archives, an RSS feed (`/feed.xml`), a
+  reading-progress ribbon, and a completion confetti burst
+- **About** — the short version beside an interactive “Tinkerer
+  Workbench” (filterable homelab/life inventory), closing with
+  Where-to-next cards
+- **Résumé** — impact stats (including live GitHub counts), experience
+  timeline, “Tools are seeds” stack panels, education, milestones
+  (including peer-reviewed publications), and a closing CTA
 
-Everything is data-driven: projects from Firestore, notes from
-Prismic. Motion is throughout — scroll reveals, a custom
-spring-trailing cursor that adapts its colour to the surface beneath
-it (and shows labels like “View” / “Read” on cards), a WebGL hero
-blob with a static fallback, and reduced-motion support. Open
-DevTools for a small surprise.
+Everything is data-driven: projects from Firestore, notes from Prismic.
+Motion is throughout — scroll reveals, a custom spring-trailing cursor
+that adapts its colour to the surface beneath it (with labels like
+“View” / “Read” on cards), a gated WebGL hero blob with a static
+fallback, view transitions, and reduced-motion support. Open DevTools
+for a small surprise.
+
+**Dark mode** — a stepped obsidian token system in `globals.css`
+(canvas → surface → elevated, calm sage/rust bands, retuned accents).
+Defaults to the OS colour scheme, with a manual toggle in the header
+that persists to `localStorage`.
 
 ## Tech stack
 
@@ -34,7 +43,7 @@ DevTools for a small surprise.
 | Framework | Next.js 16 (App Router), React 19, TypeScript |
 | Styling | Tailwind CSS v4, shadcn/ui (Base UI primitives) |
 | Motion | Motion (`motion/react`), React Three Fiber + Three.js (hero) |
-| Content | Firebase/Firestore (projects, contact), Prismic (notes) |
+| Content | Firebase/Firestore (projects, contact), Prismic (blog posts) |
 | Icons | Lucide, Simple Icons (tech brand logos) |
 | Fonts | Cabinet Grotesk (display), Satoshi (body), Brittney (script) via Fontshare; Fira Code (mono, ligatures) self-hosted via `next/font` |
 | Hosting | Vercel |
@@ -63,7 +72,7 @@ same values in Vercel for production.
 | Variable | Purpose |
 |---|---|
 | `NEXT_PUBLIC_FIREBASE_*` | Firebase web config (API key, auth domain, project id, storage bucket, sender id; app id and measurement id optional) |
-| `PRISMIC_REPOSITORY_NAME` | Prismic repository name for the notes |
+| `PRISMIC_REPOSITORY_NAME` | Prismic repository name for the blog posts |
 | `PRISMIC_ACCESS_TOKEN` | Server-only Prismic token (leave empty for a public repository) |
 | `NEXT_PUBLIC_SITE_URL` | Canonical site URL used for metadata |
 | `NEXT_PUBLIC_RESUME_URL` | Optional direct link to the hosted CV; download buttons fall back to email when unset |
@@ -89,15 +98,16 @@ so the site builds and renders before any backend is configured.
 - Articles ordered newest-first; routes resolve to `/blog/:uid`,
   `/blog/category/:uid`, and `/blog/tag/:uid`
 - Preview support via `/api/preview` and the Prismic toolbar
-- `/feed.xml` is generated from the latest articles — notes are
+- `/feed.xml` is generated from the latest articles — posts are
   followed over RSS, not a mailing list
 
 ## Project structure
 
 ```
 src/
-  app/            Routes: home, about, resume, projects, blog, feed, manifest
-  components/     UI, hero/cursor/timeline/marquee, Prismic slice renderer
+  app/            Routes: home, about, resume, projects, blog, feed, sitemap, manifest
+  components/     Header/footer/cursor, hero visuals, build loop, workbench,
+                  timelines, search/filter listings, Prismic slice renderer, ui/
   lib/
     data/         Firestore server queries
     prismic/      Prismic client, queries, and document types
@@ -123,11 +133,13 @@ apps, so their paths keep working under this domain:
 ## Brand assets
 
 The blob logo (sage organic blob, terracotta centre with code
-brackets, gold node) lives in `src/components/logo.tsx` and
-`src/app/icon.svg`. Ready-made assets for profiles and shares are in
-`public/`: `avatar.png`, `logo-lockup.svg`,
-`logo-lockup-stacked.svg`, `og-image.png`, plus the full favicon set
-(`favicon.ico`, `apple-touch-icon.png`, `icon-192.png`).
+brackets, gold node) lives in `src/components/logo.tsx`. Ready-made
+assets for profiles and shares are in `public/`: `avatar.png`,
+`logo-lockup.svg`, `logo-lockup-stacked.svg`, `og-image.png`, plus the
+dedicated favicon set (`favicon.svg`, `favicon-96x96.png`,
+`favicon.ico`, `apple-touch-icon.png`) and PWA icons
+(`web-app-manifest-192x192.png`, `web-app-manifest-512x512.png`,
+`site.webmanifest`).
 
 ## Contact
 

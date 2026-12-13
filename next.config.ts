@@ -1,18 +1,7 @@
 import type { NextConfig } from "next";
 
-/**
- * Routing for the apex domain, ported from the temporary
- * `iamsainikhil-gateway` repo (vercel.json) — this repo replaces the
- * gateway when it is deployed to Vercel and given the domain.
- *
- * - Rewrites proxy the request, so the URL stays on iamsainikhil.com.
- *   Destinations keep their prefixes because those apps are built with
- *   NEXT_PUBLIC_BASE_PATH set to them.
- * - Redirects send the browser to the external deployment.
- *
- * The gateway's catch-all rewrite to the old Angular site and its global
- * `Cache-Control: no-store` header are intentionally NOT carried over.
- */
+// Apex routing (ex-gateway): rewrites proxy sibling apps under this
+// domain; redirects send the browser to their deployments.
 const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
