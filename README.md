@@ -1,10 +1,8 @@
 # Sai Nikhil — Portfolio
 
-Personal website of [Sai Nikhil](https://iamsainikhil.com):
-**Build. Ship. Automate.**
-
-Senior Software Engineer by trade, tinkerer by nature. Projects with
-their stories, blog posts on engineering, and a résumé that keeps moving.
+<p align="center">
+  <img src="assets/portfolio-architecture.svg" alt="iamsainikhil.com — Portfolio architecture and design system diagram" width="100%">
+</p>
 
 ## What's here
 

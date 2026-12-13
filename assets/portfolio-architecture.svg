@@ -1,0 +1,330 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" width="960" height="660" role="img" aria-label="iamsainikhil.com — Portfolio Architecture &amp; Design System">
+  <defs>
+    <!-- Deep Obsidian Canvas Gradient -->
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B0F17" />
+      <stop offset="55%" stop-color="#0E131D" />
+      <stop offset="100%" stop-color="#111723" />
+    </linearGradient>
+
+    <!-- Subtle Ambient Radial Glows (Warm Sage, Terracotta & Ochre) -->
+    <radialGradient id="glow-sage" cx="18%" cy="18%" r="45%">
+      <stop offset="0%" stop-color="#76AB89" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#76AB89" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow-rust" cx="85%" cy="42%" r="40%">
+      <stop offset="0%" stop-color="#E07356" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#E07356" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow-ochre" cx="55%" cy="72%" r="35%">
+      <stop offset="0%" stop-color="#D4A349" stop-opacity="0.09" />
+      <stop offset="100%" stop-color="#D4A349" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Subtle Technical Dot Grid -->
+    <pattern id="dot-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="0.9" fill="#94A3B8" fill-opacity="0.09" />
+    </pattern>
+
+    <!-- Arrowhead Markers -->
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#475569" />
+    </marker>
+    <marker id="arrow-sage" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#76AB89" />
+    </marker>
+    <marker id="arrow-rust" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#E07356" />
+    </marker>
+    <marker id="arrow-ochre" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#D4A349" />
+    </marker>
+
+    <!-- Drop Shadow for Cards -->
+    <filter id="card-shadow" x="-12%" y="-15%" width="124%" height="135%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000000" flood-opacity="0.45" />
+    </filter>
+  </defs>
+
+  <style>
+    /* Typography */
+    .font-main {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    .name-grad {
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .role-text {
+      font-size: 16.5px;
+      font-weight: 500;
+      fill: #94A3B8;
+    }
+    .domain-text {
+      font-weight: 700;
+      fill: #76AB89;
+    }
+    .tagline-text {
+      font-size: 14.5px;
+      font-weight: 400;
+      fill: #E07356;
+    }
+    .card-title-dark {
+      font-size: 16px;
+      font-weight: 700;
+      fill: #0B0F17;
+      text-anchor: middle;
+    }
+    .card-title-white {
+      font-size: 16px;
+      font-weight: 700;
+      fill: #F8FAFC;
+      text-anchor: middle;
+    }
+    .card-sub-dark {
+      font-size: 13px;
+      font-weight: 500;
+      fill: #1E293B;
+      text-anchor: middle;
+    }
+    .card-sub-light {
+      font-size: 13px;
+      font-weight: 500;
+      fill: #CBD5E1;
+      text-anchor: middle;
+    }
+    .card-sub-muted {
+      font-size: 12.5px;
+      font-weight: 400;
+      fill: #94A3B8;
+      text-anchor: middle;
+    }
+
+    /* Animated Connector Streams (GitHub-Safe CSS Keyframes) */
+    @keyframes flowDash {
+      to {
+        stroke-dashoffset: -24;
+      }
+    }
+    @keyframes flowDashSlow {
+      to {
+        stroke-dashoffset: -32;
+      }
+    }
+    @keyframes signalPulse {
+      0%, 100% {
+        opacity: 0.35;
+      }
+      50% {
+        opacity: 0.95;
+      }
+    }
+    @keyframes hubGlow {
+      0%, 100% {
+        stroke-opacity: 0.75;
+      }
+      50% {
+        stroke-opacity: 1;
+      }
+    }
+
+    .conn-base {
+      fill: none;
+      stroke: #334155;
+      stroke-width: 2.2;
+      stroke-dasharray: 5 7;
+      stroke-linecap: round;
+    }
+    .conn-stream-top {
+      fill: none;
+      stroke: #76AB89;
+      stroke-width: 2.2;
+      stroke-dasharray: 5 7;
+      stroke-linecap: round;
+      animation: flowDash 1.1s linear infinite, signalPulse 3.2s ease-in-out infinite;
+    }
+    .conn-stream-rust {
+      fill: none;
+      stroke: #E07356;
+      stroke-width: 2.2;
+      stroke-dasharray: 6 10;
+      stroke-linecap: round;
+      animation: flowDashSlow 1.35s linear infinite, signalPulse 3.2s ease-in-out infinite;
+    }
+    .conn-stream-bottom {
+      fill: none;
+      stroke: #D4A349;
+      stroke-width: 2.2;
+      stroke-dasharray: 5 7;
+      stroke-linecap: round;
+      animation: flowDash 1.15s linear infinite, signalPulse 3.6s ease-in-out infinite;
+    }
+    .conn-stream-fan {
+      fill: none;
+      stroke: #76AB89;
+      stroke-width: 2.2;
+      stroke-dasharray: 5 7;
+      stroke-linecap: round;
+      animation: flowDash 1.2s linear infinite;
+    }
+
+    .node-hub   { animation: hubGlow 3s ease-in-out infinite; }
+  </style>
+
+  <!-- Canvas Background & Ambient Lighting -->
+  <rect width="960" height="660" rx="16" fill="url(#bg-grad)" />
+  <rect width="960" height="660" rx="16" fill="url(#dot-grid)" />
+  <rect width="960" height="660" rx="16" fill="url(#glow-sage)" />
+  <rect width="960" height="660" rx="16" fill="url(#glow-rust)" />
+  <rect width="960" height="660" rx="16" fill="url(#glow-ochre)" />
+  <rect x="0.75" y="0.75" width="958.5" height="658.5" rx="15.25" fill="none" stroke="#1E293B" stroke-width="1.5" />
+
+  <!-- =======================================================================
+       HEADER SECTION (MATCHING PORTFOLIO IDENTITY)
+       ======================================================================= -->
+  <g class="font-main" transform="translate(46, 86)">
+    <!-- Mini Brand Emblem -->
+    <g transform="translate(0, -34)">
+      <circle cx="20" cy="20" r="18" fill="#516B56" fill-opacity="0.35" stroke="#76AB89" stroke-width="1.5" />
+      <circle cx="20" cy="20" r="10" fill="#E07356" />
+      <circle cx="33" cy="8" r="3.5" fill="#D4A349" stroke="#0B0F17" stroke-width="1.5" />
+      <path d="M 18 16.5 L 14.5 20 L 18 23.5 M 22 16.5 L 25.5 20 L 22 23.5" fill="none" stroke="#F8FAFC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    <!-- Two-tone Title -->
+    <text x="52" y="0" class="name-grad">
+      <tspan fill="#F8FAFC">iam</tspan><tspan fill="#76AB89">sainikhil</tspan><tspan fill="#E07356">.com</tspan>
+    </text>
+
+    <!-- Subtitle & Stack -->
+    <text x="2" y="34" class="role-text">
+      Personal Portfolio &amp; Digital Garden <tspan class="domain-text">· Build. Ship. Automate.</tspan>
+    </text>
+
+    <!-- Tagline -->
+    <text x="2" y="60" class="tagline-text">
+      Editorial design system, interactive workbenches, notes, and full-stack case studies.
+    </text>
+  </g>
+
+  <!-- =======================================================================
+       ANIMATED CONNECTOR LINES (BEHIND NODES)
+       ======================================================================= -->
+
+  <!-- Top Row: Design Tokens (x:200,y:285) -> Next.js + TS (x:252,y:285) -->
+  <path d="M 200 285 L 246 285" class="conn-base" marker-end="url(#arrow-muted)" />
+  <path d="M 200 285 L 246 285" class="conn-stream-top" marker-end="url(#arrow-sage)" />
+
+  <!-- Top Row: Next.js + TS (x:412,y:285) -> Motion & UI (x:464,y:285) -->
+  <path d="M 412 285 L 458 285" class="conn-base" marker-end="url(#arrow-muted)" />
+  <path d="M 412 285 L 458 285" class="conn-stream-top" marker-end="url(#arrow-sage)" />
+
+  <!-- Top Row Curve: Motion & UI (x:624,y:285) -> Edge Deploy (x:752,y:236) -->
+  <path d="M 624 285 C 680 285, 694 236, 746 236" class="conn-base" marker-end="url(#arrow-muted)" />
+  <path d="M 624 285 C 680 285, 694 236, 746 236" class="conn-stream-rust" marker-end="url(#arrow-rust)" />
+
+  <!-- Bottom Row: MDX & Content (x:200,y:445) -> SEO & OG Engine (x:252,y:445) -->
+  <path d="M 200 445 L 246 445" class="conn-base" marker-end="url(#arrow-muted)" />
+  <path d="M 200 445 L 246 445" class="conn-stream-bottom" marker-end="url(#arrow-ochre)" />
+
+  <!-- Bottom Row: SEO & OG Engine (x:412,y:445) -> App Router Hub (x:464,y:445) -->
+  <path d="M 412 445 L 458 445" class="conn-base" marker-end="url(#arrow-muted)" />
+  <path d="M 412 445 L 458 445" class="conn-stream-bottom" marker-end="url(#arrow-ochre)" />
+
+  <!-- Fan-Out Top: App Router (x:624,y:445) -> About & Lab (x:690,y:348) -->
+  <path d="M 624 445 C 656 445, 654 348, 684 348" class="conn-base" marker-end="url(#arrow-muted)" />
+  <path d="M 624 445 C 656 445, 654 348, 684 348" class="conn-stream-fan" marker-end="url(#arrow-sage)" />
+
+  <!-- Fan-Out Middle: App Router (x:624,y:445) -> Projects (x:690,y:445) -->
+  <path d="M 624 445 L 684 445" class="conn-base" marker-end="url(#arrow-muted)" />
+  <path d="M 624 445 L 684 445" class="conn-stream-fan" marker-end="url(#arrow-sage)" />
+
+  <!-- Fan-Out Bottom: App Router (x:624,y:445) -> Notes & Resume (x:690,y:542) -->
+  <path d="M 624 445 C 656 445, 654 542, 684 542" class="conn-base" marker-end="url(#arrow-muted)" />
+  <path d="M 624 445 C 656 445, 654 542, 684 542" class="conn-stream-fan" marker-end="url(#arrow-sage)" />
+
+  <!-- =======================================================================
+       TOP PIPELINE NODES (DESIGN & FRONTEND ARCHITECTURE)
+       ======================================================================= -->
+
+  <!-- Node 1: SuperDesign -->
+  <g class="font-main" filter="url(#card-shadow)">
+    <rect x="40" y="245" width="160" height="80" rx="10" fill="#E07356" />
+    <text x="120" y="280" class="card-title-white">SuperDesign</text>
+    <text x="120" y="302" class="card-sub-light">(Design System)</text>
+  </g>
+
+  <!-- Node 2: Next.js & TypeScript -->
+  <g class="font-main" filter="url(#card-shadow)">
+    <rect x="252" y="245" width="160" height="80" rx="10" fill="#D4A349" />
+    <text x="332" y="280" class="card-title-dark">Next.js &amp; TS</text>
+    <text x="332" y="302" class="card-sub-dark">(Strict Static + RSC)</text>
+  </g>
+
+  <!-- Node 3: Tailwind & UI -->
+  <g class="font-main" filter="url(#card-shadow)">
+    <rect x="464" y="245" width="160" height="80" rx="10" fill="#516B56" />
+    <text x="544" y="280" class="card-title-white">Tailwind &amp; UI</text>
+    <text x="544" y="302" class="card-sub-light">(Tinkerer Workbench)</text>
+  </g>
+
+  <!-- Node 4: Edge Deployment -->
+  <g class="font-main" filter="url(#card-shadow)">
+    <rect x="752" y="196" width="154" height="80" rx="10" fill="#11161D" stroke="#76AB89" stroke-width="2" />
+    <text x="829" y="231" class="card-title-white">Production</text>
+    <text x="829" y="253" class="card-sub-muted">Vercel Edge · Live</text>
+  </g>
+
+  <!-- =======================================================================
+       BOTTOM PIPELINE NODES (CONTENT & EXPERIENCE ENGINE)
+       ======================================================================= -->
+
+  <!-- Node 5: Content & Data -->
+  <g class="font-main" filter="url(#card-shadow)">
+    <rect x="40" y="405" width="160" height="80" rx="10" fill="#3B82F6" />
+    <text x="120" y="440" class="card-title-white">MDX &amp; Data</text>
+    <text x="120" y="462" class="card-sub-light">(Notes · Projects · CV)</text>
+  </g>
+
+  <!-- Node 6: SEO, RSS & OG -->
+  <g class="font-main" filter="url(#card-shadow)">
+    <rect x="252" y="405" width="160" height="80" rx="10" fill="#A78BFA" />
+    <text x="332" y="440" class="card-title-dark">SEO &amp; Feeds</text>
+    <text x="332" y="462" class="card-sub-dark" font-weight="700">OG Cards · RSS · Sitemap</text>
+  </g>
+
+  <!-- Node 7: Portfolio Core Hub -->
+  <g class="font-main" filter="url(#card-shadow)">
+    <rect x="464" y="405" width="160" height="80" rx="10" fill="#131720" stroke="#E07356" stroke-width="2" class="node-hub" />
+    <text x="544" y="440" font-size="16.5" font-weight="700" fill="#E07356" text-anchor="middle">App Shell</text>
+    <text x="544" y="462" class="card-sub-light">(Theme &amp; Routing)</text>
+  </g>
+
+  <!-- =======================================================================
+       RIGHT FAN-OUT PORTFOLIO SURFACES
+       ======================================================================= -->
+
+  <!-- Node 8: About & Tinkerer Lab -->
+  <g class="font-main" filter="url(#card-shadow)">
+    <rect x="690" y="308" width="166" height="80" rx="10" fill="#131720" stroke="#76AB89" stroke-width="2" />
+    <text x="773" y="335" class="card-title-white">/about</text>
+    <text x="773" y="354" font-size="13.5" font-weight="700" fill="#E2E8F0" text-anchor="middle">Story &amp; Workbench</text>
+    <text x="773" y="373" font-size="11.5" fill="#94A3B8" text-anchor="middle">Spec → Ship &amp; 17 Lab Items</text>
+  </g>
+
+  <!-- Node 9: Shipped Projects -->
+  <g class="font-main" filter="url(#card-shadow)">
+    <rect x="690" y="405" width="166" height="80" rx="10" fill="#131720" stroke="#E07356" stroke-width="2" />
+    <text x="773" y="432" font-size="15.5" font-weight="700" fill="#E07356" text-anchor="middle">/projects</text>
+    <text x="773" y="452" font-size="11.5" fill="#CBD5E1" text-anchor="middle">8 Shipped Web Apps</text>
+    <text x="773" y="469" font-size="11.5" fill="#CBD5E1" text-anchor="middle">Search &amp; Stack Filters</text>
+  </g>
+
+  <!-- Node 10: Field Notes & Resume -->
+  <g class="font-main" filter="url(#card-shadow)">
+    <rect x="690" y="502" width="166" height="80" rx="10" fill="#131720" stroke="#D4A349" stroke-width="2" />
+    <text x="773" y="537" class="card-title-white">/notes &amp; /resume</text>
+    <text x="773" y="558" font-size="11.5" fill="#94A3B8" text-anchor="middle">Build Guides &amp; Career Record</text>
+  </g>
+</svg>
