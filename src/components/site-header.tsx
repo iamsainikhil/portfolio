@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { LogoMark } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -107,7 +107,6 @@ export function SiteHeader() {
             })}
           >
             Let’s connect
-            <ArrowUpRight className="ml-2 size-4" />
           </Link>
 
           <button
@@ -152,7 +151,6 @@ export function SiteHeader() {
                 className="mt-2 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-terracotta px-5 text-sm font-semibold text-bone transition dark:text-[#140c0a] hover:bg-clay"
               >
                 Let’s connect
-                <ArrowUpRight className="size-4" />
               </Link>
             </div>
           </motion.nav>
