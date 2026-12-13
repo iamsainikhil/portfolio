@@ -25,7 +25,7 @@ export default async function ProjectsPage() {
               <h1 className="max-w-4xl font-display text-6xl font-bold leading-[.9] tracking-[-.065em] text-ink sm:text-7xl lg:text-[7.2rem]">
                 {PROJECTS_HERO.titleTop}
                 <br />
-                <span className="relative inline-block font-script font-normal tracking-normal text-moss">
+                <span className="relative inline-block font-display text-moss">
                   {PROJECTS_HERO.titleAccent}
                   <Squiggle />
                 </span>
@@ -95,7 +95,7 @@ export default async function ProjectsPage() {
               </div>
               <h2 className="font-display text-4xl font-bold leading-none tracking-[-.055em] text-ink sm:text-5xl">
                 Want the story behind the{" "}
-                <span className="font-script font-normal tracking-normal text-moss">
+                <span className="font-display text-moss">
                   code?
                 </span>
               </h2>

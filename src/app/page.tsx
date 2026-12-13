@@ -47,7 +47,7 @@ export default async function Home() {
                 <Squiggle />
               </span>
               <br />
-              <span className="font-script font-normal tracking-normal text-moss">
+              <span className="font-display text-moss">
                 {HERO.titleScript}
               </span>
             </h1>
@@ -104,8 +104,8 @@ export default async function Home() {
                 by nature
               </>
             }
-            noteScript="stay"
-            noteText="soft, stay strange."
+            noteScript="never"
+            noteText="stop learning."
           >
             <HeroWebGL />
           </HeroVisual>
@@ -124,7 +124,7 @@ export default async function Home() {
               <h2 className="font-display text-5xl font-bold leading-none tracking-[-.055em] text-ink sm:text-6xl lg:text-7xl">
                 Products &amp; tools
                 <br />
-                <span className="font-script font-normal tracking-normal text-moss">
+                <span className="font-display text-moss">
                   I’ve shipped.
                 </span>
               </h2>
@@ -166,7 +166,7 @@ export default async function Home() {
                 </div>
                 <h2 className="font-display text-5xl font-bold leading-none tracking-[-.055em] text-ink sm:text-6xl">
                   Notes &amp;{" "}
-                  <span className="font-script font-normal tracking-normal text-moss">
+                  <span className="font-display text-moss">
                     build guides.
                   </span>
                 </h2>
@@ -207,7 +207,7 @@ export default async function Home() {
                 Engineering
                 <br />
                 with{" "}
-                <span className="font-script font-normal tracking-normal text-sand">
+                <span className="font-display text-sand">
                   clarity.
                 </span>
               </h2>
@@ -241,7 +241,7 @@ export default async function Home() {
                   <h2 className="font-display text-5xl font-bold leading-none tracking-[-.055em] text-ink sm:text-6xl">
                     Where I’ve
                     <br />
-                    <span className="font-script font-normal tracking-normal text-moss">
+                    <span className="font-display text-moss">
                       built.
                     </span>
                   </h2>
@@ -275,7 +275,7 @@ export default async function Home() {
                 Let’s build
                 <br />
                 something{" "}
-                <span className="font-script font-normal tracking-normal text-sand">
+                <span className="font-display text-sand">
                   useful.
                 </span>
               </h2>

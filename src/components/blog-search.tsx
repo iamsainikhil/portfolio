@@ -351,7 +351,7 @@ export function BlogSearch({ items }: { items: BlogListItem[] }) {
                   <h2 className="font-display text-5xl font-bold leading-none tracking-[-.055em] text-ink sm:text-6xl">
                     {BLOG_HERO.archiveTitleTop}
                     <br />
-                    <span className="font-script font-normal tracking-normal text-moss">
+                    <span className="font-display text-moss">
                       {BLOG_HERO.archiveTitleAccent}
                     </span>
                   </h2>

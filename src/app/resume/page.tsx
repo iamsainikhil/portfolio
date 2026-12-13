@@ -87,7 +87,7 @@ export default async function ResumePage() {
               <h1 className="max-w-4xl font-display text-6xl font-bold leading-[.9] tracking-[-.07em] text-ink sm:text-7xl lg:text-[7.8rem]">
                 {RESUME_HERO.titleTop}
                 <br />
-                <span className="relative inline-block font-script font-normal tracking-normal text-moss">
+                <span className="relative inline-block font-display text-moss">
                   {RESUME_HERO.titleAccent}
                   <Squiggle />
                 </span>
@@ -180,7 +180,7 @@ export default async function ResumePage() {
               <h2 className="font-display text-5xl font-bold leading-none tracking-[-.06em] text-ink sm:text-6xl">
                 The work
                 <br />
-                <span className="font-script font-normal tracking-normal text-moss">
+                <span className="font-display text-moss">
                   behind the lines.
                 </span>
               </h2>
@@ -205,7 +205,7 @@ export default async function ResumePage() {
                 <h2 className="font-display text-5xl font-bold leading-none tracking-[-.06em] sm:text-6xl">
                   Tools are
                   <br />
-                  <span className="font-script font-normal tracking-normal text-sand">
+                  <span className="font-display text-sand">
                     seeds.
                   </span>
                 </h2>
@@ -231,7 +231,7 @@ export default async function ResumePage() {
             <h2 className="font-display text-5xl font-bold leading-none tracking-[-.06em] text-ink sm:text-6xl">
               Where the
               <br />
-              <span className="font-script font-normal tracking-normal text-moss">
+              <span className="font-display text-moss">
                 roots began.
               </span>
             </h2>
@@ -305,7 +305,7 @@ export default async function ResumePage() {
                 <h2 className="font-display text-5xl font-bold leading-none tracking-[-.06em] text-ink sm:text-6xl">
                   Milestones
                   <br />
-                  <span className="font-script font-normal tracking-normal text-moss">
+                  <span className="font-display text-moss">
                     worth noting.
                   </span>
                 </h2>
@@ -418,7 +418,7 @@ export default async function ResumePage() {
               <h2 className="font-display text-6xl font-bold leading-[.9] tracking-[-.07em] sm:text-8xl">
                 Ready to build
                 <br />
-                <span className="font-script font-normal tracking-normal text-sand">
+                <span className="font-display text-sand">
                   together?
                 </span>
               </h2>

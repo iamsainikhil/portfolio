@@ -154,8 +154,12 @@ const structuredData = {
   ],
 };
 
+// Satoshi only (the display token in globals.css points at Satoshi
+// too). Fontshare's CSS API only returns the first family when
+// several f[] params are combined, so any future family needs its
+// own stylesheet link here. Satoshi has no 600 face.
 const FONTSHARE_CSS =
-  "https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700&f[]=cabinet-grotesk@500,700,800&f[]=brittney@400&display=swap";
+  "https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap";
 
 export default function RootLayout({
   children,

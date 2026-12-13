@@ -61,7 +61,7 @@ export default async function BlogPage() {
             <MotionReveal delay={0.1}>
               <h1 className="max-w-4xl font-display text-6xl font-bold leading-[.9] tracking-[-.065em] text-ink sm:text-7xl lg:text-[7.2rem]">
                 {BLOG_HERO.titleTop}{" "}
-                <span className="relative inline-block font-script font-normal tracking-normal text-moss">
+                <span className="relative inline-block font-display text-moss">
                   {BLOG_HERO.titleAccent}
                   <Squiggle />
                 </span>

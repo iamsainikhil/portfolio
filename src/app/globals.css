@@ -31,9 +31,8 @@
      shadcn's --muted surface colour. Secondary text uses the shadcn
      `text-muted-foreground` utility (bound to --muted-foreground below). */
 
-  --font-display: "Cabinet Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Satoshi", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Satoshi", ui-sans-serif, system-ui, sans-serif;
-  --font-script: "Brittney", cursive;
   /* Fira Code is self-hosted via next/font/google (layout.tsx), which
      exposes it as --font-fira-code; the literal stack is the fallback. */
   --font-mono: var(--font-fira-code), "Fira Code", ui-monospace, monospace;

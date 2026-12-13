@@ -46,7 +46,7 @@ that persists to `localStorage`.
 | Motion | Motion (`motion/react`), React Three Fiber + Three.js (hero), `lottie-react` (404 page) |
 | Content | Firebase/Firestore (projects, contact), Prismic (blog posts) |
 | Icons | Lucide, Simple Icons (tech brand logos) |
-| Fonts | Cabinet Grotesk (display), Satoshi (body), Brittney (script) via Fontshare; Fira Code (mono, ligatures) self-hosted via `next/font` |
+| Fonts | Satoshi (display + body) via Fontshare; Fira Code (mono, ligatures) self-hosted via `next/font` |
 | Hosting | Vercel |
 
 ## Getting started

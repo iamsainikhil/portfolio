@@ -129,7 +129,7 @@ export function HeroVisual({
         </div>
 
         <div className="float-delay absolute -right-3 bottom-6 z-20 max-w-[170px] rounded-[25px_25px_25px_5px] bg-paper p-4 text-sm leading-5 text-muted-foreground shadow-xl sm:-right-6">
-          <span className="font-script text-2xl text-terracotta">{noteScript}</span>
+          <span className="font-display text-xl font-bold text-terracotta">{noteScript}</span>
           <br />
           {noteText}
         </div>
@@ -147,7 +147,7 @@ export function HeroVisual({
           <div className="font-mono text-[10px] uppercase tracking-[.25em] text-bone/70 dark:text-[#140c0a]/70">
             {centerTop}
           </div>
-          <div className="mt-1 font-script text-5xl">{centerScript}</div>
+          <div className="mt-1 font-display text-3xl font-bold leading-none">{centerScript}</div>
         </div>
       </div>
     </div>

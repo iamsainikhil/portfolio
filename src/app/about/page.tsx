@@ -46,7 +46,7 @@ export default function AboutPage() {
                   <Squiggle />
                 </span>
                 <br />
-                <span className="font-script font-normal tracking-normal text-moss">
+                <span className="font-display text-moss">
                   {ABOUT_HERO.titleBottom}
                 </span>
               </h1>
@@ -144,7 +144,7 @@ export default function AboutPage() {
               </div>
               <h2 className="font-display text-5xl font-bold leading-none tracking-[-.055em] text-ink sm:text-6xl">
                 A builder of{" "}
-                <span className="font-script font-normal tracking-normal text-moss">
+                <span className="font-display text-moss">
                   useful
                 </span>{" "}
                 software.
