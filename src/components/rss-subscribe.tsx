@@ -5,11 +5,7 @@ import { Check, Copy, Rss } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-/**
- * RSS subscribe bar for the notes newsletter card: a subscribe button
- * pointing at /feed.xml plus a copyable feed URL. There is no mailing
- * list, readers subscribe in their own feed reader.
- */
+// RSS bar: subscribe button (/feed.xml) + copyable feed URL.
 export function RssSubscribe({ feedUrl }: { feedUrl: string }) {
   const [copied, setCopied] = useState(false);
 
@@ -26,7 +22,7 @@ export function RssSubscribe({ feedUrl }: { feedUrl: string }) {
   }
 
   return (
-    <div className="w-full max-w-md">
+    <div className="relative w-full max-w-md">
       <div className="flex items-center gap-2 rounded-full border border-ink/15 bg-cream p-1.5 dark:bg-elevated">
         <a
           href={feedUrl}
@@ -49,8 +45,8 @@ export function RssSubscribe({ feedUrl }: { feedUrl: string }) {
           variant="ghost"
           size="icon"
           onClick={copyFeedUrl}
-          aria-label={copied ? "Feed URL copied" : "Copy feed URL"}
-          title={copied ? "Copied" : "Copy feed URL"}
+          aria-label={copied ? "Feed URL copied" : "Copy RSS feed URL"}
+          title={copied ? "Copied" : "Copy RSS feed URL"}
           className="size-9 shrink-0 rounded-full text-moss hover:bg-terracotta/10 hover:text-terracotta"
         >
           {copied ? (
@@ -63,7 +59,9 @@ export function RssSubscribe({ feedUrl }: { feedUrl: string }) {
       <span aria-live="polite" className="sr-only">
         {copied ? "Feed URL copied to clipboard" : ""}
       </span>
-      <p className={cn("mt-3 text-xs text-muted-foreground transition-opacity", copied ? "opacity-100" : "opacity-0")}>
+      {/* Absolutely positioned so the confirmation line never adds
+          height to the bar (which threw off row alignment). */}
+      <p className={cn("absolute inset-x-0 top-full mt-2 text-xs text-muted-foreground transition-opacity", copied ? "opacity-100" : "opacity-0")}>
         Feed URL copied, paste it into your reader.
       </p>
     </div>

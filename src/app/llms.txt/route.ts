@@ -6,14 +6,8 @@ import { SITE, SITE_URL } from "@/lib/site";
 
 export const revalidate = 3600;
 
-/**
- * llms.txt (https://llmstxt.org): a machine-readable summary of the
- * site and its author for AI agents and crawlers, generated from the
- * same live data that powers the pages (Firestore projects/about
- * cards, Prismic notes) plus the static resume content in content.ts.
- * Regenerates hourly; degrades to the static sections if a backend is
- * unreachable.
- */
+// llms.txt: machine-readable site/author summary for AI crawlers,
+// generated from the same live data as the pages (hourly).
 export async function GET() {
   const [projects, articles, aboutCards] = await Promise.all([
     getProjects(),
@@ -52,7 +46,7 @@ export async function GET() {
   );
   lines.push("");
   lines.push(
-    "This is the personal website of Sai Nikhil: portfolio, résumé, tinkering log, and field notes on full-stack engineering, experimentation, architecture, and AI developer tooling.",
+    "This is the personal website of Sai Nikhil: portfolio, résumé, tinkering log, and blog posts on full-stack engineering, experimentation, architecture, and AI developer tooling.",
   );
   lines.push("");
 

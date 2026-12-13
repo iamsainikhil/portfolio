@@ -6,12 +6,8 @@ import { SITE_URL } from "@/lib/site";
 
 export const revalidate = 3600;
 
-/**
- * Full sitemap for search engines and AI crawlers: static pages plus
- * every project detail (Firestore) and note/category/tag (Prismic).
- * Data helpers degrade to empty lists, so the static routes always
- * ship even if a backend is unreachable at build/revalidate time.
- */
+// Sitemap: static routes + Firestore projects + Prismic notes/
+// categories/tags. Helpers degrade to [], so static routes always ship.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [projects, articles] = await Promise.all([
     getProjects(),

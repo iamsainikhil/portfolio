@@ -25,11 +25,7 @@ function mimeFromUrl(url: string): string {
   return "image/jpeg";
 }
 
-/**
- * RSS 2.0 feed for the Notes/Blog, generated from Prismic articles.
- * Served at /feed.xml and discoverable via the layout metadata
- * alternates. No mailing list involved, feed readers poll this.
- */
+// RSS 2.0 feed (/feed.xml) generated from Prismic articles.
 export async function GET() {
   const articles = await getArticles(100);
   const feedUrl = `${SITE_URL}/feed.xml`;
@@ -67,7 +63,7 @@ export async function GET() {
   <channel>
     <title>${escapeXml(`${SITE.name} | Notes`)}</title>
     <link>${escapeXml(SITE_URL)}</link>
-    <description>Field notes on full-stack engineering, experimentation, architecture, and AI developer tooling.</description>
+    <description>Blog posts on full-stack engineering, experimentation, architecture, and AI developer tooling.</description>
     <language>en-us</language>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
     <managingEditor>${escapeXml(SITE.email)} (${escapeXml(SITE.fullName)})</managingEditor>

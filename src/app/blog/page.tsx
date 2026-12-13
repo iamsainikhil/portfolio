@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import * as prismic from "@prismicio/client";
-import { ArrowDown, NotebookPen } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, NotebookPen } from "lucide-react";
+import { BLOG_HERO } from "@/lib/content";
 import { getArticles } from "@/lib/prismic/queries";
 import { BlogSearch, type BlogListItem } from "@/components/blog-search";
 import { RssSubscribe } from "@/components/rss-subscribe";
@@ -15,8 +15,7 @@ export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Notes & Blog | Sai Nikhil",
-  description:
-    "Field notes on full-stack engineering, experimentation, architecture, and AI developer tooling.",
+  description: BLOG_HERO.subcopy,
 };
 
 function toListItem(article: Awaited<ReturnType<typeof getArticles>>[number]): BlogListItem {
@@ -53,30 +52,24 @@ export default async function BlogPage() {
 
   return (
     <>
-      {/* ---------- Hero ---------- */}
       <section className="relative mx-auto max-w-7xl px-6 pb-20 pt-12 lg:px-10 lg:pb-28 lg:pt-20">
         <div className="grid items-center gap-14 lg:grid-cols-[1fr_.8fr]">
           <div>
             <MotionReveal y={16}>
-              <HeroEyebrow icon={NotebookPen}>Notes &amp; Blog</HeroEyebrow>
+              <HeroEyebrow icon={NotebookPen}>{BLOG_HERO.eyebrow}</HeroEyebrow>
             </MotionReveal>
             <MotionReveal delay={0.1}>
               <h1 className="max-w-4xl font-display text-6xl font-bold leading-[.9] tracking-[-.065em] text-ink sm:text-7xl lg:text-[7.2rem]">
-                Ideas in{" "}
+                {BLOG_HERO.titleTop}{" "}
                 <span className="relative inline-block font-script font-normal tracking-normal text-moss">
-                  motion.
+                  {BLOG_HERO.titleAccent}
                   <Squiggle />
                 </span>
               </h1>
             </MotionReveal>
             <MotionReveal delay={0.2}>
               <p className="mt-9 max-w-xl text-lg leading-8 text-muted-foreground">
-                Field notes on full-stack engineering, experimentation,
-                architecture, and AI developer tooling, what shipped,
-                what the data said, and what I’d do differently. I write
-                these alone and occasionally, when a project or
-                experiment teaches something worth keeping, for other
-                developers building for the web.
+                {BLOG_HERO.subcopy}
               </p>
             </MotionReveal>
             <MotionReveal delay={0.3}>
@@ -85,22 +78,25 @@ export default async function BlogPage() {
                   href="#all-notes"
                   className={buttonVariants({
                     className:
-                      "min-h-12 gap-4 rounded-full bg-terracotta px-6 text-sm font-semibold text-bone dark:text-[#140c0a] hover:bg-clay",
+                      "min-h-12 gap-2 rounded-full bg-terracotta px-6 text-sm font-semibold text-bone dark:text-[#140c0a] hover:bg-clay",
                   })}
                 >
                   Browse all notes
-                  <ArrowDown className="size-4" />
+                  <ArrowDownRight className="size-4" />
                 </a>
-                <Link
-                  href="/#work"
+                <a
+                  href="/feed.xml"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className={buttonVariants({
                     variant: "outline",
                     className:
-                      "min-h-12 gap-3 rounded-full border-ink/20 px-6 text-sm hover:border-moss hover:text-moss",
+                      "min-h-12 gap-2 rounded-full border-ink/20 px-6 text-sm hover:border-moss hover:text-moss",
                   })}
                 >
-                  Explore my work
-                </Link>
+                  Subscribe via RSS
+                  <ArrowUpRight className="size-4" />
+                </a>
               </div>
             </MotionReveal>
           </div>
@@ -108,7 +104,7 @@ export default async function BlogPage() {
           <MotionReveal delay={0.25} y={32}>
             <HeroVisual
               size="about"
-              centerTop="keep"
+              centerTop="always"
               centerScript="wondering"
               badgeText={
                 <>
@@ -125,21 +121,17 @@ export default async function BlogPage() {
           </MotionReveal>
         </div>
       </section>
-
-      {/* ---------- Search / featured / archive (client filtering) ---------- */}
       <BlogSearch items={items} />
-
-      {/* ---------- RSS (slim strip) ---------- */}
       <section className="mx-auto max-w-7xl px-6 pb-10 pt-10 lg:px-10">
         <MotionReveal>
-          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-            <div>
+          <div className="flex flex-col items-start justify-between gap-5 lg:flex-row lg:items-center">
+            <div className="min-w-0">
               <div className="font-mono text-[11px] uppercase tracking-[.18em] text-terracotta">
-                Stay curious
+                Stay Updated
               </div>
-              <p className="mt-1 text-sm text-muted-foreground">
-                New notes, occasionally. No noise, no tracking, straight
-                to your reader. Free to read, RSS only.
+              <p className="mt-1 max-w-lg text-sm text-muted-foreground">
+                Prefer your reading in an RSS reader? Subscribe directly
+                to the feed.
               </p>
             </div>
             <div className="w-full max-w-md shrink-0">

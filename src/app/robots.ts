@@ -1,11 +1,8 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 
-/**
- * Explicitly welcome AI crawlers/search agents (the site is built to
- * be read by them: SSR content, llms.txt, structured data), while
- * keeping preview API routes out of the index.
- */
+// Welcome AI crawlers (SSR + llms.txt + structured data); keep
+// preview API routes out of the index.
 const AI_CRAWLERS = [
   "GPTBot",
   "OAI-SearchBot",
