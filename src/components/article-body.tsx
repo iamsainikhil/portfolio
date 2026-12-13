@@ -60,8 +60,16 @@ function RichTextField({ field }: { field: unknown }) {
           </li>
         ),
         strong: ({ children }) => (
-          <strong className="font-semibold text-ink">{children}</strong>
+          <strong className="font-bold text-ink">{children}</strong>
         ),
+        label: ({ node, children }) =>
+          node.data.label === "codespan" ? (
+            <code className="rounded-md bg-ink/[0.06] px-1.5 py-0.5 font-mono text-[0.85em] font-medium text-ink ring-1 ring-ink/10">
+              {children}
+            </code>
+          ) : (
+            <span className={node.data.label}>{children}</span>
+          ),
       }}
     />
   );
