@@ -62,13 +62,8 @@ function formatDate(value?: string | null): string {
       });
 }
 
-/**
- * Story section heading with a full hover performance: the icon
- * badge flips and fills, a halo glows behind the title, letters
- * wave upward in stagger, a gradient underline sweeps across with
- * a travelling dot, and the whole title tilts slightly. Global
- * reduced-motion CSS collapses the transitions when requested.
- */
+// Story heading hover: badge flips/fills, halo, staggered letters,
+// gradient underline sweep. Reduced-motion CSS collapses transitions.
 function StoryTitle({ title }: { title: string }) {
   const Icon = /behind/i.test(title)
     ? Clapperboard

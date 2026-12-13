@@ -1,19 +1,17 @@
 import Link from "next/link";
 import { MacbookScreenshot } from "@/components/macbook-screenshot";
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import type { Project } from "@/lib/firebase/types";
-import { simpleIconSrc, splitTags, techLogoSlug } from "@/lib/content";
+import {
+  PROJECT_CARD_BLURBS,
+  projectCardTags,
+  simpleIconSrc,
+  techLogoSlug,
+} from "@/lib/content";
 import { cn } from "@/lib/utils";
 
-/**
- * Accent cycle mirroring the notes cards: uniform paper surface with
- * per-card title-hover and link colours, a tinted fallback panel,
- * and a `data-cursor-accent` that recolours the custom cursor pill
- * as the pointer crosses cards. Colour is an accent, never a
- * full-bleed background, so screenshots stay the focus and every
- * card keeps identical height/width in the shared grid (h-full
- * flex column, link pinned to the bottom).
- */
+// Accent cycle mirroring notes cards: colour stays an accent (never
+// a full-bleed bg) so screenshots stay the focus at uniform height.
 const ACCENTS = [
   {
     link: "text-terracotta",
@@ -50,6 +48,11 @@ export function WorkCard({
 }) {
   const accent = ACCENTS[index % ACCENTS.length];
   const href = `/projects/${project.id}`;
+  // Cap the stack at the core tools: a badge wall buries the lead line.
+  const tags = projectCardTags(project).slice(0, 4);
+  // Card-first blurb (falls back to the Firestore intro when unmapped).
+  const blurb =
+    PROJECT_CARD_BLURBS[project.id ?? ""] ?? project.shortInfo;
 
   return (
     <article
@@ -57,9 +60,7 @@ export function WorkCard({
       data-cursor-accent={accent.cursor}
       className="project-card group relative flex h-full flex-col overflow-hidden rounded-[2rem] border border-ink/10 bg-paper p-7 text-ink shadow-sm transition duration-500 hover:-translate-y-1 hover:shadow-xl lg:p-9"
     >
-      {/* Stretched overlay link: the whole card (including the
-          description text) opens the project. The title link below
-          remains the accessible name for this destination. */}
+      {/* Stretched overlay link: whole card opens the project. */}
       <Link
         href={href}
         aria-hidden="true"
@@ -105,14 +106,14 @@ export function WorkCard({
             {project.title}
           </Link>
         </h3>
-        <p className="mt-3 line-clamp-3 min-h-[4.5rem] max-w-lg text-sm leading-6 text-muted-foreground">
+        <p className="mt-3 line-clamp-2 min-h-[3.25rem] max-w-lg text-sm leading-6 text-muted-foreground">
           <Link href={href} className="block">
-            {project.shortInfo}
+            {blurb}
           </Link>
         </p>
-        {splitTags(project.tags).length ? (
+        {tags.length ? (
           <div className="mt-4 flex flex-wrap gap-1.5">
-            {splitTags(project.tags).map((tag) => {
+            {tags.map((tag) => {
               const slug = techLogoSlug(tag);
               return (
                 <span
@@ -146,7 +147,6 @@ export function WorkCard({
           )}
         >
           View project
-          <ArrowUpRight className="size-4" />
         </Link>
       </div>
     </article>
