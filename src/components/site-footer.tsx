@@ -74,7 +74,7 @@ export function SiteFooter() {
       />
       <div
         aria-hidden="true"
-        className="float-delay absolute -bottom-24 right-16 h-48 w-48 rounded-full opacity-20 blur-3xl"
+        className="float-delay absolute inset-0 m-auto h-48 w-48 rounded-full opacity-20 blur-3xl"
         style={{ backgroundColor: theme.glow }}
       />
 
@@ -86,10 +86,13 @@ export function SiteFooter() {
         }}
       />
 
+      {/* xl+ only: below that the centred word would overlap the
+          footer links on either side (measured: still ~95px into
+          the right cluster at lg for the longest word, "journey"). */}
       <span
         key={theme.word}
         aria-hidden="true"
-        className="grow pointer-events-none absolute -bottom-8 right-5 hidden select-none font-script text-[6.5rem] leading-none text-ink/[0.08] rotate-[-4deg] sm:block"
+        className="grow pointer-events-none absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 select-none font-display text-[6.5rem] font-bold whitespace-nowrap leading-none text-ink/[0.05] rotate-[-4deg] xl:block"
       >
         {theme.word}
       </span>
