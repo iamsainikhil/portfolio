@@ -13,7 +13,7 @@ import {
 import { WindingTimeline } from "@/components/winding-timeline";
 import { getAboutCards } from "@/lib/data/firestore";
 import { getGithubStats } from "@/lib/github";
-import { AWARDS, EXPERIENCE } from "@/lib/content";
+import { AWARDS, EXPERIENCE, RESUME_HERO } from "@/lib/content";
 import { StackPanels } from "@/components/stack-panels";
 import { SITE } from "@/lib/site";
 import { HeroEyebrow, HeroVisual, Squiggle } from "@/components/decorations";
@@ -35,12 +35,29 @@ export default async function ResumePage() {
     getAboutCards(),
     getGithubStats(),
   ]);
-  // Job-agnostic, self-explaining numbers: career span, public
-  // products and stars from GitHub (live, daily-cached), and the
-  // AI tooling output count. Percentages tied to one employer live
-  // inside the Squarespace role bullets, where they have context.
+  // Verified outcomes from the role bullets, plus live GitHub counts
+  // (daily-cached; snapshot fallback in lib/github.ts).
   const STATS = [
-    { value: "8+", label: "Years of experience", className: "text-terracotta" },
+    {
+      value: "8+",
+      label: "Years shipping production software",
+      className: "text-terracotta",
+    },
+    {
+      value: "+12%",
+      label: "Trial-to-subscription conversion lift",
+      className: "text-moss",
+    },
+    {
+      value: "−40%",
+      label: "Faster PR turnarounds with AI tooling",
+      className: "text-clay",
+    },
+    {
+      value: "14",
+      label: "Engineers adopted my AI tooling",
+      className: "text-terracotta",
+    },
     {
       value: github.repos.toLocaleString("en-US"),
       label: "Products built on GitHub",
@@ -51,7 +68,6 @@ export default async function ResumePage() {
       label: "GitHub stars earned",
       className: "text-clay",
     },
-    { value: "63", label: "AI commands shipped", className: "text-terracotta" },
   ];
   const aboutCard = aboutCards[0];
   const resumeUrl = process.env.NEXT_PUBLIC_RESUME_URL || "";
@@ -59,33 +75,29 @@ export default async function ResumePage() {
 
   return (
     <>
-      {/* ---------- Hero ---------- */}
       <section className="relative overflow-hidden border-b border-ink/10">
         <div className="absolute -right-24 -top-20 h-96 w-96 rounded-full bg-gold/20 blur-3xl" aria-hidden="true" />
         <div className="absolute bottom-0 left-20 h-80 w-80 rounded-full bg-sage/20 blur-3xl" aria-hidden="true" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 pb-24 pt-12 lg:grid-cols-[1fr_.8fr] lg:px-10 lg:pb-32 lg:pt-20">
           <div className="relative z-10">
             <MotionReveal y={16}>
-              <HeroEyebrow icon={Route}>The path so far</HeroEyebrow>
+              <HeroEyebrow icon={Route}>{RESUME_HERO.eyebrow}</HeroEyebrow>
             </MotionReveal>
             <MotionReveal delay={0.1}>
               <h1 className="max-w-4xl font-display text-6xl font-bold leading-[.9] tracking-[-.07em] text-ink sm:text-7xl lg:text-[7.8rem]">
-                A living
+                {RESUME_HERO.titleTop}
                 <br />
                 <span className="relative inline-block font-script font-normal tracking-normal text-moss">
-                  record
+                  {RESUME_HERO.titleAccent}
                   <Squiggle />
                 </span>
                 <br />
-                of the work.
+                {RESUME_HERO.titleBottom}
               </h1>
             </MotionReveal>
             <MotionReveal delay={0.2}>
               <p className="mt-10 max-w-xl text-lg leading-8 text-muted-foreground">
-                Eight years building high-performance, full-stack web
-                applications. Architecture leadership and experimentation
-                that turn into measurable growth, from startup scale to
-                enterprise scale.
+                {RESUME_HERO.subcopy}
               </p>
             </MotionReveal>
             <MotionReveal delay={0.3}>
@@ -97,10 +109,10 @@ export default async function ResumePage() {
                     : {})}
                   className={buttonVariants({
                     className:
-                      "min-h-12 gap-4 rounded-full bg-terracotta px-6 text-sm font-semibold text-bone dark:text-[#140c0a] hover:bg-clay",
+                      "min-h-12 gap-2 rounded-full bg-terracotta px-6 text-sm font-semibold text-bone dark:text-[#140c0a] hover:bg-clay",
                   })}
                 >
-                  Download CV
+                  Download Resume
                   <Download className="size-4" />
                 </a>
                 <Link
@@ -108,11 +120,10 @@ export default async function ResumePage() {
                   className={buttonVariants({
                     variant: "outline",
                     className:
-                      "min-h-12 gap-3 rounded-full border-ink/20 px-6 text-sm hover:border-moss hover:text-moss",
+                      "min-h-12 gap-2 rounded-full border-ink/20 px-6 text-sm hover:border-moss hover:text-moss",
                   })}
                 >
-                  Work together
-                  <ArrowUpRight className="size-4" />
+                  Start a conversation
                 </Link>
               </div>
             </MotionReveal>
@@ -121,33 +132,32 @@ export default async function ResumePage() {
           <MotionReveal delay={0.25} y={32}>
             <HeroVisual
               size="about"
-              centerTop="career path"
+              centerTop="my"
               centerScript="journey"
               badgeText={
                 <>
-                  data over
+                  8+ years ·
                   <br />
-                  opinions
+                  shipped
                 </>
               }
-              noteScript="keep"
-              noteText="growing gently."
+              noteScript="craft"
+              noteText="built to last."
             >
               <HeroWebGL />
             </HeroVisual>
           </MotionReveal>
         </div>
       </section>
-
-      {/* ---------- Stats (from the resume) ---------- */}
       <section className="border-b border-ink/10 bg-paper">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-ink/10 sm:grid-cols-4 lg:px-10">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-ink/10 sm:grid-cols-3 lg:grid-cols-6 lg:px-10">
           {STATS.map((stat, index) => (
             <div
               key={stat.label}
               className={cn(
                 "px-6 py-8",
                 index >= 2 && "border-t border-ink/10 sm:border-t-0",
+                index >= 3 && "sm:border-t sm:border-ink/10 lg:border-t-0",
               )}
             >
               <div className={cn("font-display text-3xl font-bold", stat.className)}>
@@ -160,8 +170,6 @@ export default async function ResumePage() {
           ))}
         </div>
       </section>
-
-      {/* ---------- Experience ---------- */}
       <section id="experience" className="mx-auto max-w-7xl px-6 py-28 lg:px-10">
         <MotionReveal>
           <div className="mb-16 flex flex-col justify-between gap-7 md:flex-row md:items-end">
@@ -173,22 +181,19 @@ export default async function ResumePage() {
                 The work
                 <br />
                 <span className="font-script font-normal tracking-normal text-moss">
-                  between lines.
+                  behind the lines.
                 </span>
               </h2>
             </div>
             <p className="max-w-sm text-base leading-7 text-muted-foreground">
-              From building a web application for an early-stage,
-              two-person startup to shipping at enterprise scale for
-              Squarespace, here is the path so far.
+              Roles, architectural ownership, and measurable outcomes
+              across product teams.
             </p>
           </div>
         </MotionReveal>
 
         <WindingTimeline items={EXPERIENCE} variant="resume" />
       </section>
-
-      {/* ---------- Tools are seeds (skills taxonomy) ---------- */}
       <section id="skills" className="border-y border-ink/10 bg-moss text-bone">
         <div className="mx-auto max-w-7xl px-6 py-28 lg:px-10">
           <MotionReveal>
@@ -205,39 +210,23 @@ export default async function ResumePage() {
                   </span>
                 </h2>
               </div>
-              <div className="flex items-center gap-8">
-                <p className="max-w-md text-lg leading-8 text-bone/70">
-                  I choose tools based on the problem, engineering rigor
-                  across architecture, experimentation, and observability,
-                  with the judgment to keep systems simple, measurable, and
-                  fast.
-                </p>
-                <div className="float hidden h-28 w-28 shrink-0 lg:block">
-                  <div
-                    className="flex h-full w-full items-center justify-center bg-gold px-3 text-center text-sm font-semibold leading-snug text-bone dark:text-[#140c0a]"
-                    style={{
-                      borderRadius: "62% 38% 55% 45% / 42% 58% 42% 58%",
-                    }}
-                  >
-                    always
-                    <br />
-                    learning
-                  </div>
-                </div>
-              </div>
+              <p className="max-w-md text-lg leading-8 text-bone/70">
+                I choose tools based on the problem, engineering rigor
+                across architecture, experimentation, and observability,
+                with the judgment to keep systems simple, measurable, and
+                fast.
+              </p>
             </div>
           </MotionReveal>
 
           <StackPanels />
         </div>
       </section>
-
-      {/* ---------- Roots / education ---------- */}
       <section id="education" className="mx-auto max-w-7xl px-6 py-28 lg:px-10">
         <MotionReveal>
           <div className="mb-14">
             <div className="mb-5 font-mono text-xs uppercase tracking-[.18em] text-terracotta">
-              Foundations
+              Education
             </div>
             <h2 className="font-display text-5xl font-bold leading-none tracking-[-.06em] text-ink sm:text-6xl">
               Where the
@@ -256,7 +245,7 @@ export default async function ResumePage() {
                 <GraduationCap className="size-6" aria-hidden="true" />
               </div>
               <div className="mt-8 font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                Education
+                Master’s Degree
               </div>
               <h3 className="mt-3 min-h-[6rem] font-display text-2xl font-bold text-ink">
                 {aboutCard?.university || "Computer Science"}
@@ -274,7 +263,7 @@ export default async function ResumePage() {
                 <GraduationCap className="size-6" aria-hidden="true" />
               </div>
               <div className="mt-8 font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                Education
+                Bachelor’s Degree
               </div>
               <h3 className="mt-3 min-h-[6rem] font-display text-2xl font-bold text-ink">
                 Jawaharlal Nehru Technological University
@@ -292,32 +281,29 @@ export default async function ResumePage() {
                 <BadgeCheck className="size-6" aria-hidden="true" />
               </div>
               <div className="mt-8 font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                Practice
+                Self-Directed · Ongoing
               </div>
               <h3 className="mt-3 min-h-[6rem] font-display text-2xl font-bold text-ink">
                 Continuous learning
               </h3>
               <p className="mt-3 text-sm leading-6 text-muted-foreground">
-                Mentoring junior engineers, interviewing candidates, and
-                staying close to emerging AI, experimentation, and the open
-                web.
+                Systems design, experimentation statistics, local LLMs,
+                and self-hosted infrastructure.
               </p>
             </article>
           </MotionReveal>
         </div>
       </section>
-
-      {/* ---------- Awards & notable signals ---------- */}
       <section id="achievements" className="border-y border-ink/10 bg-gold/10">
         <div className="mx-auto max-w-7xl px-6 py-28 lg:px-10">
           <MotionReveal>
             <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div>
                 <div className="mb-5 font-mono text-xs uppercase tracking-[.18em] text-terracotta">
-                  Awards &amp; honors
+                  Recognition &amp; Highlights
                 </div>
                 <h2 className="font-display text-5xl font-bold leading-none tracking-[-.06em] text-ink sm:text-6xl">
-                  A few milestones
+                  Milestones
                   <br />
                   <span className="font-script font-normal tracking-normal text-moss">
                     worth noting.
@@ -329,12 +315,11 @@ export default async function ResumePage() {
                 className="inline-flex items-center gap-2 text-sm text-terracotta transition hover:text-clay"
               >
                 See projects
-                <ArrowUpRight className="size-4" />
               </Link>
             </div>
           </MotionReveal>
 
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             <MotionReveal>
               <article className="h-full rounded-[1.75rem] border border-ink/10 bg-paper p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
                 <div className="mb-10 flex items-center justify-between">
@@ -378,23 +363,49 @@ export default async function ResumePage() {
                   <Bot className="size-6 text-terracotta" aria-hidden="true" />
                 </div>
                 <div className="font-mono text-[10px] uppercase tracking-widest text-terracotta">
-                  Squarespace · AI tooling
+                  {AWARDS[2].meta}
                 </div>
                 <h3 className="mt-3 font-display text-2xl font-bold">
-                  Adopted by 14 engineers
+                  {AWARDS[2].title}
                 </h3>
                 <p className="mt-4 text-sm leading-6 text-muted-foreground">
-                  63 custom commands, 26 agent skills, and 5 MCP
-                  integrations across 3 teams, median PR turnaround down
-                  by roughly 40%.
+                  {AWARDS[2].copy}
                 </p>
+              </article>
+            </MotionReveal>
+
+            <MotionReveal delay={0.24}>
+              <article className="h-full rounded-[1.75rem] border border-ink/10 bg-paper p-7 text-ink shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+                <div className="mb-10 flex items-center justify-between">
+                  <span className="font-mono text-xs text-clay">04</span>
+                  <GraduationCap
+                    className="size-6 text-moss"
+                    aria-hidden="true"
+                  />
+                </div>
+                <div className="font-mono text-[10px] uppercase tracking-widest text-terracotta">
+                  {AWARDS[3].meta}
+                </div>
+                <h3 className="mt-3 font-display text-2xl font-bold">
+                  {AWARDS[3].title}
+                </h3>
+                <p className="mt-4 text-sm leading-6 text-muted-foreground">
+                  {AWARDS[3].copy}
+                </p>
+                <a
+                  href="https://scholar.google.com/citations?user=2XPiJxgAAAAJ"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-terracotta transition hover:text-clay"
+                >
+                  View on Google Scholar
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </a>
               </article>
             </MotionReveal>
           </div>
         </div>
       </section>
-
-      {/* ---------- Download CTA ---------- */}
       <section id="resume-download" className="relative overflow-hidden bg-terracotta text-bone">
         <div className="absolute -right-24 -top-32 h-96 w-96 rounded-full border border-bone/20" aria-hidden="true" />
         <div className="absolute -bottom-44 left-20 h-96 w-96 rounded-full border border-bone/10" aria-hidden="true" />
@@ -402,49 +413,49 @@ export default async function ResumePage() {
           <MotionReveal>
             <div className="max-w-3xl">
               <div className="mb-6 font-mono text-xs uppercase tracking-[.18em] text-bone/70">
-                Take the next step
+                Next Steps
               </div>
               <h2 className="font-display text-6xl font-bold leading-[.9] tracking-[-.07em] sm:text-8xl">
-                Let’s make
+                Ready to build
                 <br />
-                something{" "}
                 <span className="font-script font-normal tracking-normal text-sand">
-                  useful.
+                  together?
                 </span>
               </h2>
               <p className="mt-8 max-w-xl text-lg leading-8 text-bone/75">
-                Download a concise version of my experience, or send me a
-                note if you have an idea worth growing.
+                If you’re hiring for Senior or Staff frontend and
+                full-stack roles (or want to talk architecture,
+                experimentation, and AI developer workflows), I’d love to
+                connect.
               </p>
               <div className="mt-10 flex flex-wrap gap-4">
+                <Link
+                  href="/#contact"
+                  className={buttonVariants({
+                    className:
+                      "min-h-12 gap-2 rounded-full bg-paper px-6 text-sm font-semibold text-terracotta hover:bg-gold hover:text-bone dark:hover:text-[#140c0a]",
+                  })}
+                >
+                  Get in touch
+                </Link>
                 <a
                   href={resumeUrl || `mailto:${SITE.email}?subject=Resume%20request`}
                   {...(resumeUrl
                     ? { target: "_blank", rel: "noopener noreferrer" }
                     : {})}
                   className={buttonVariants({
-                    className:
-                      "min-h-12 gap-4 rounded-full bg-paper px-6 text-sm font-semibold text-terracotta hover:bg-gold hover:text-bone dark:hover:text-[#140c0a]",
-                  })}
-                >
-                  Download CV
-                  <Download className="size-4" />
-                </a>
-                <Link
-                  href="/#contact"
-                  className={buttonVariants({
                     variant: "outline",
                     className:
-                      "min-h-12 gap-3 rounded-full border-bone/40 bg-transparent px-6 text-sm text-bone hover:border-bone hover:bg-bone/10 hover:text-bone",
+                      "min-h-12 gap-2 rounded-full border-bone/40 bg-transparent px-6 text-sm text-bone hover:border-bone hover:bg-bone/10 hover:text-bone",
                   })}
                 >
-                  Send a note
-                  <ArrowUpRight className="size-4" />
-                </Link>
+                  Download Resume
+                  <Download className="size-4" />
+                </a>
               </div>
               {!resumeUrl ? (
                 <p className="mt-5 text-sm text-bone/70">
-                  CV file link activates with the `NEXT_PUBLIC_RESUME_URL`
+                  PDF link activates with the `NEXT_PUBLIC_RESUME_URL`
                   env var, email works meanwhile.
                 </p>
               ) : null}

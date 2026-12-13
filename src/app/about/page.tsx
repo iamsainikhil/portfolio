@@ -2,17 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowDownRight,
-  ArrowUpRight,
   CodeXml,
+  FileText,
+  NotebookPen,
   Sparkles,
 } from "lucide-react";
 import {
+  ABOUT_HERO,
   ABOUT_INTRO,
   ABOUT_INTRO_2,
   ABOUT_INTRO_3,
-  CAPABILITIES,
 } from "@/lib/content";
-import { TinkerStrip } from "@/components/tinker-strip";
+import { TinkererWorkbench } from "@/components/tinkerer-workbench";
 import { HeroWebGL } from "@/components/hero-webgl";
 import { HeroEyebrow, HeroVisual, Squiggle } from "@/components/decorations";
 import { MotionReveal } from "@/components/motion-reveal";
@@ -30,32 +31,30 @@ export default function AboutPage() {
 
   return (
     <>
-      {/* ---------- Hero ---------- */}
       <section className="relative overflow-hidden">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 pb-20 pt-12 lg:grid-cols-[1fr_.9fr] lg:px-10 lg:pb-24 lg:pt-20">
           <div className="relative z-10">
             <MotionReveal y={16}>
-              <HeroEyebrow icon={Sparkles}>About</HeroEyebrow>
+              <HeroEyebrow icon={Sparkles}>{ABOUT_HERO.eyebrow}</HeroEyebrow>
             </MotionReveal>
 
             <MotionReveal delay={0.1}>
               <h1 className="max-w-4xl font-display text-6xl font-bold leading-[.92] tracking-[-.065em] text-ink sm:text-7xl lg:text-[7rem]">
-                Engineer by{" "}
-                <span className="relative inline-block font-script font-normal tracking-normal text-moss">
-                  trade,
-                  <Squiggle path="M4 14C52 4 128 4 214 11" />
+                {ABOUT_HERO.titleTop}{" "}
+                <span className="relative inline-block text-terracotta">
+                  {ABOUT_HERO.titleAccent}
+                  <Squiggle />
                 </span>
                 <br />
-                tinkerer at heart.
+                <span className="font-script font-normal tracking-normal text-moss">
+                  {ABOUT_HERO.titleBottom}
+                </span>
               </h1>
             </MotionReveal>
 
             <MotionReveal delay={0.2}>
               <p className="mt-10 max-w-xl text-lg leading-8 text-muted-foreground">
-                Full-stack engineer focused on architecture,
-                experimentation, and developer tooling. Eight years in,
-                the work still feels like a craft: plan carefully,
-                measure honestly, ship, learn, repeat.
+                {ABOUT_HERO.subcopy}
               </p>
             </MotionReveal>
 
@@ -65,7 +64,7 @@ export default function AboutPage() {
                   href="/#work"
                   className={buttonVariants({
                     className:
-                      "min-h-12 gap-4 rounded-full bg-terracotta px-6 text-sm font-semibold text-bone dark:text-[#140c0a] hover:bg-clay",
+                      "min-h-12 gap-2 rounded-full bg-terracotta px-6 text-sm font-semibold text-bone dark:text-[#140c0a] hover:bg-clay",
                   })}
                 >
                   Explore my work
@@ -76,11 +75,10 @@ export default function AboutPage() {
                   className={buttonVariants({
                     variant: "outline",
                     className:
-                      "min-h-12 gap-3 rounded-full border-ink/20 px-6 text-sm hover:border-moss hover:text-moss",
+                      "min-h-12 gap-2 rounded-full border-ink/20 px-6 text-sm hover:border-moss hover:text-moss",
                   })}
                 >
                   View resume
-                  <ArrowUpRight className="size-4" />
                 </Link>
               </div>
             </MotionReveal>
@@ -106,8 +104,6 @@ export default function AboutPage() {
           </MotionReveal>
         </div>
       </section>
-
-      {/* ---------- Facts strip ---------- */}
       <section className="border-b border-ink/10 bg-paper">
         <div className="mx-auto grid max-w-7xl gap-6 px-6 py-8 sm:grid-cols-2 lg:px-10">
           <div className="flex items-center gap-4">
@@ -119,7 +115,7 @@ export default function AboutPage() {
                 Focus
               </div>
               <div className="mt-1 font-semibold text-moss">
-                Architecture · Experimentation · AI
+                Architecture · Experimentation · AI Tooling
               </div>
             </div>
           </div>
@@ -129,19 +125,18 @@ export default function AboutPage() {
             </span>
             <div>
               <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                Currently exploring
+                Currently
               </div>
               <div className="mt-1 font-semibold text-moss">
-                AI developer tooling
+                Senior Software Engineer at Squarespace
               </div>
             </div>
           </div>
         </div>
       </section>
-
-      {/* ---------- The short version ---------- */}
       <section className="mx-auto max-w-7xl px-6 py-28 lg:px-10">
-        <div className="max-w-3xl">
+        <div className="grid items-center gap-16 lg:grid-cols-[1.05fr_.95fr]">
+          <div className="max-w-3xl">
           <MotionReveal>
             <div>
               <div className="mb-5 font-mono text-xs uppercase tracking-[.18em] text-terracotta">
@@ -162,51 +157,125 @@ export default function AboutPage() {
               <p className="mt-6">{ABOUT_INTRO_2}</p>
               <p className="mt-6">{ABOUT_INTRO_3}</p>
             </div>
+          </div>
+
+          {/* Interactive workbench (desktop only). */}
+          <MotionReveal delay={0.15} y={32} className="hidden lg:block">
+            <TinkererWorkbench />
+          </MotionReveal>
         </div>
       </section>
-
-      {/* ---------- Skill matrix (capabilities) ---------- */}
       <section className="border-y border-ink/10 bg-moss text-bone">
         <div className="mx-auto max-w-7xl px-6 py-28 lg:px-10">
           <MotionReveal>
-            <div className="mb-14">
-              <div className="mb-5 font-mono text-xs uppercase tracking-[.18em] text-sand">
-                Skill matrix
+            <div className="grid gap-6 lg:grid-cols-[1.15fr_.85fr] lg:items-start">
+              <div>
+                <div className="mb-5 font-mono text-xs uppercase tracking-[.18em] text-sand">
+                  Where to next
+                </div>
+                <h2 className="font-display text-5xl font-bold leading-none tracking-[-.055em] sm:text-6xl">
+                  See the work{" "}
+                  <span className="font-serif font-normal italic text-sand">
+                    in practice.
+                  </span>
+                </h2>
               </div>
-              <h2 className="font-display text-5xl font-bold leading-none tracking-[-.055em] sm:text-6xl">
-                What I know{" "}
-                <span className="font-script font-normal tracking-normal text-sand">
-                  well.
-                </span>
-              </h2>
+              <p className="max-w-md text-base leading-7 text-bone/75 lg:justify-self-end lg:pt-8">
+                Now that you know how I think and tinker, dive into the
+                shipped code, career milestones, or technical notes
+                behind it.
+              </p>
             </div>
           </MotionReveal>
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {CAPABILITIES.map((capability, index) => {
-              const Icon = capability.icon;
-              return (
-                <MotionReveal key={capability.title} delay={index * 0.08}>
-                  <div className="h-full rounded-[1.5rem] border border-bone/15 bg-bone/5 p-6 transition duration-300 hover:-translate-y-1 hover:border-bone/35 hover:bg-bone/10 hover:shadow-xl">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-bone/10 text-sand">
-                      <Icon className="size-6" aria-hidden="true" />
-                    </span>
-                    <h3 className="mt-6 font-display text-2xl font-bold">
-                      {capability.title}
-                    </h3>
-                    <p className="mt-3 text-sm leading-6 text-bone/70">
-                      {capability.copy}
-                    </p>
-                  </div>
-                </MotionReveal>
-              );
-            })}
+          <div className="mt-12 border-t border-bone/20" />
+
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            <MotionReveal delay={0} className="h-full">
+              <Link
+                href="/projects"
+                data-cursor="Explore"
+                className="group flex h-full flex-col rounded-[1.5rem] border border-bone/15 bg-bone/5 p-7 transition duration-300 hover:-translate-y-1 hover:border-bone/35 hover:bg-bone/10 hover:shadow-xl"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[10px] uppercase tracking-[.22em] text-bone/60">
+                    01 · Selected Work
+                  </span>
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-terracotta/20 text-terracotta">
+                    <CodeXml className="size-4" aria-hidden="true" />
+                  </span>
+                </div>
+                <h3 className="mt-10 font-display text-2xl font-bold leading-tight">
+                  Explore shipped products
+                </h3>
+                <p className="mt-3 pb-8 text-sm leading-6 text-bone/70">
+                  Inspect full-stack web apps, developer tools, and side
+                  builds—with live demos and architecture choices.
+                </p>
+                <div className="mt-auto flex items-center justify-between border-t border-bone/15 pt-5">
+                  <span className="text-sm font-semibold">Browse projects</span>
+                </div>
+              </Link>
+            </MotionReveal>
+
+            <MotionReveal delay={0.08} className="h-full">
+              <Link
+                href="/blog"
+                data-cursor="Read"
+                className="group flex h-full flex-col rounded-[1.5rem] border border-bone/15 bg-bone/5 p-7 transition duration-300 hover:-translate-y-1 hover:border-bone/35 hover:bg-bone/10 hover:shadow-xl"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[10px] uppercase tracking-[.22em] text-bone/60">
+                    02 · Writing
+                  </span>
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gold/20 text-gold">
+                    <NotebookPen className="size-4" aria-hidden="true" />
+                  </span>
+                </div>
+                <h3 className="mt-10 font-display text-2xl font-bold leading-tight">
+                  Read build guides &amp; notes
+                </h3>
+                <p className="mt-3 pb-8 text-sm leading-6 text-bone/70">
+                  Practical writeups on frontend architecture,
+                  experimentation, AI developer tooling, and self-hosted
+                  homelab setups.
+                </p>
+                <div className="mt-auto flex items-center justify-between border-t border-bone/15 pt-5">
+                  <span className="text-sm font-semibold">Open notes</span>
+                </div>
+              </Link>
+            </MotionReveal><MotionReveal delay={0.16} className="h-full">
+              <Link
+                href="/resume"
+                data-cursor="Resume"
+                className="group flex h-full flex-col rounded-[1.5rem] border border-bone/15 bg-bone/5 p-7 transition duration-300 hover:-translate-y-1 hover:border-bone/35 hover:bg-bone/10 hover:shadow-xl"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[10px] uppercase tracking-[.22em] text-bone/60">
+                    03 · Track Record
+                  </span>
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-bone/10 text-sand">
+                    <FileText className="size-4" aria-hidden="true" />
+                  </span>
+                </div>
+                <h3 className="mt-10 font-display text-2xl font-bold leading-tight">
+                  Review career &amp; impact
+                </h3>
+                <p className="mt-3 pb-8 text-sm leading-6 text-bone/70">
+                  See 8+ years of frontend architecture, conversion
+                  experiments, AI SDLC workflows, and leadership across
+                  Squarespace, QOMPLX, and Pepulab.
+                </p>
+                <div className="mt-auto flex items-center justify-between border-t border-bone/15 pt-5">
+                  <span className="text-sm font-semibold">View resume</span>
+                </div>
+              </Link>
+            </MotionReveal>
+
+            
           </div>
         </div>
       </section>
-
-      {/* ---------- Off the clock: tinkering marquee ---------- */}
-      <TinkerStrip />
 
     </>
   );
