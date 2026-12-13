@@ -13,12 +13,8 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import "./globals.css";
 
-/**
- * Mono family, self-hosted at build time via next/font (Fira Code is
- * not on Fontshare): used for every mono role site-wide (labels,
- * chips, cursor) and for code/shell text in notes. Exposed as
- * --font-fira-code, consumed by the --font-mono token in globals.css.
- */
+// Fira Code via next/font (not on Fontshare), exposed as --font-fira-code
+// for the --font-mono token in globals.css.
 const firaCode = Fira_Code({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
@@ -34,6 +30,8 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL || "https://iamsainikhil.com",
   ),
   applicationName: "Sai Nikhil",
+  appleWebApp: { title: "Sai Nikhil" },
+  manifest: "/site.webmanifest",
   authors: [{ name: "Sai Nikhil", url: "https://github.com/iamsainikhil" }],
   creator: "Sai Nikhil",
   publisher: "Sai Nikhil",
@@ -51,7 +49,8 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   icons: {
     icon: [
-      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
       { url: "/favicon.ico", sizes: "any" },
     ],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
@@ -96,9 +95,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  // Media-scoped chrome colours follow the OS scheme (the in-page
-  // toggle can diverge from it, which is fine: this only tints the
-  // browser UI when the OS preference itself changes).
+  // Media-scoped chrome colours follow the OS scheme.
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#F5EFE5" },
     { media: "(prefers-color-scheme: dark)", color: "#0E100F" },
@@ -106,13 +103,8 @@ export const viewport: Viewport = {
   colorScheme: "light dark",
 };
 
-/**
- * Site-wide structured data (schema.org): a Person profile and the
- * WebSite, so AI agents and search engines can answer who Sai is,
- * what he does, where he works/studied, and where else he is found
- * without having to infer it from prose. Article/Project pages add
- * their own BlogPosting/CreativeWork graphs referencing #person.
- */
+// Site-wide schema.org Person + WebSite graph; article/project pages
+// add their own entries referencing #person.
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
@@ -171,9 +163,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={firaCode.variable}>
       <head>
-        {/* Pre-paint theme resolution: a saved manual choice always
-            wins; with none saved, follow the OS colour scheme. Runs
-            before first paint so there is no light flash. */}
+        {/* Pre-paint theme: saved choice wins, else OS scheme (no flash). */}
         <script
           dangerouslySetInnerHTML={{
             __html: `try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}}catch(e){}`,

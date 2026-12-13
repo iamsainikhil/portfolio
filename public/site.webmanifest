@@ -1,0 +1,23 @@
+{
+  "name": "Sai Nikhil",
+  "short_name": "Sai Nikhil",
+  "description": "Portfolio of Sai Nikhil, Senior Software Engineer — projects, blog posts, résumé, build. Ship. Automate.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5EFE5",
+  "theme_color": "#F5EFE5",
+  "icons": [
+    {
+      "src": "/web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
