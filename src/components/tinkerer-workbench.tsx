@@ -215,8 +215,6 @@ export function TinkererWorkbench() {
   const selectedTinker =
     TINKER_ITEMS.find((item) => item.id === selectedTinkerId) ||
     TINKER_ITEMS[0];
-  const n8nItem =
-    TINKER_ITEMS.find((item) => item.id === "n8n") || TINKER_ITEMS[0];
 
   const handleSelectTinker = (item: TinkerItem) => {
     setSelectedTinkerId(item.id);
@@ -274,7 +272,7 @@ export function TinkererWorkbench() {
               Beyond the IDE · Off the Clock
             </span>
 
-            <div className="flex items-center gap-1 rounded-lg border border-ink/10 bg-cream p-0.5">
+            <div className="flex flex-wrap items-center gap-1 rounded-lg border border-ink/10 bg-cream p-0.5">
               {CATEGORIES.map((cat) => {
                 const active = activeCategory === cat.id;
                 return (
@@ -284,7 +282,7 @@ export function TinkererWorkbench() {
                     onClick={() => setActiveCategory(cat.id)}
                     aria-pressed={active}
                     className={cn(
-                      "rounded-md px-2 py-0.5 text-[10px] font-medium transition-all",
+                      "whitespace-nowrap rounded-md px-2 py-0.5 text-[10px] font-medium transition-all",
                       active
                         ? "bg-ink text-cream shadow-sm"
                         : "text-muted-foreground hover:text-ink",
@@ -297,7 +295,11 @@ export function TinkererWorkbench() {
             </div>
           </div>
 
-          <div className="flex min-h-[164px] flex-wrap content-start gap-1.5">
+          {/* Reserve fits the unfiltered (tallest) pill grid at each
+              width band, so switching category never shifts the
+              drawer/footer below. Values measured from the All view;
+              a fixed 164px only held from ~440px up. */}
+          <div className="flex min-h-[400px] flex-wrap content-start gap-1.5 min-[300px]:min-h-[298px] min-[340px]:min-h-[232px] min-[400px]:min-h-[198px] min-[440px]:min-h-[164px]">
             {filteredItems.map((item) => {
               const Icon = item.icon;
               const isSelected = item.id === selectedTinker.id;
@@ -328,7 +330,7 @@ export function TinkererWorkbench() {
                       />
                     )
                   )}
-                  <span className="font-medium leading-none">
+                  <span className="whitespace-nowrap font-medium leading-none">
                     {item.shortLabel}
                   </span>
                 </button>
@@ -336,77 +338,92 @@ export function TinkererWorkbench() {
             })}
           </div>
 
-          {/* Reserved height so drawer/banner swaps don't shift layout. */}
-          <div className="min-h-[96px]">
-          {/* Spotlight drawer (hidden while the featured banner below is
-              the selection, since the banner shows its note itself) */}
-          {selectedTinker.id !== "n8n" && (
-            <div className="mt-3 rounded-md border border-ink/10 bg-cream p-3 shadow-sm">
-              <div className="flex items-start justify-between gap-2">
-                <div className="flex min-w-0 items-center gap-2">
-                  <span className="inline-flex shrink-0 items-center rounded-md border border-sage/40 bg-sage/20 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-moss">
-                    {selectedTinker.tag}
-                  </span>
-                  <h4 className="truncate text-xs font-semibold text-ink">
-                    {selectedTinker.label}
-                  </h4>
+          {/* Every detail stacked in one grid cell, only the selected
+              one visible: the cell is as tall as the tallest detail at
+              the current width, so pill swaps never shift the footer
+              below. A fixed reserve (the old min-h-[96px]) undershot
+              on mobile, where longer notes wrap to 3-4 lines and
+              pushed the footer down. Invisible copies are inert and
+              aria-hidden so they stay out of tab order/assistive tech.
+              The title wraps instead of truncating: full-width on its
+              own row below the tag/CTA on mobile (long labels like
+              NAS have room instead of clipping), inline from sm: up
+              (still wrapping, never overflowing, if space is tight). */}
+          <div className="grid">
+            {TINKER_ITEMS.map((item) => {
+              const isSelected = item.id === selectedTinker.id;
+              const isBanner = item.id === "n8n";
+              return (
+                <div
+                  key={item.id}
+                  aria-hidden={!isSelected}
+                  inert={!isSelected}
+                  onClick={
+                    isBanner ? () => handleSelectTinker(item) : undefined
+                  }
+                  role={isBanner ? "button" : undefined}
+                  tabIndex={isBanner ? 0 : undefined}
+                  onKeyDown={
+                    isBanner
+                      ? (e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            handleSelectTinker(item);
+                          }
+                        }
+                      : undefined
+                  }
+                  className={cn(
+                    "col-start-1 row-start-1 mt-3 rounded-md border shadow-sm",
+                    isBanner
+                      ? "cursor-pointer border-moss bg-sage/20 p-3.5 transition-all duration-200"
+                      : "border-ink/10 bg-cream p-3",
+                    !isSelected && "invisible",
+                  )}
+                >
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
+                    <span
+                      className={cn(
+                        "order-1 inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider",
+                        isBanner
+                          ? "bg-moss text-bone dark:text-[#140c0a]"
+                          : "border border-sage/40 bg-sage/20 text-moss",
+                      )}
+                    >
+                      {isBanner && <Workflow className="h-3 w-3 text-gold" />}
+                      <span>{item.tag}</span>
+                    </span>
+
+                    {item.href && (
+                      <a
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="order-2 ml-auto inline-flex shrink-0 items-center gap-1 rounded-md bg-ink px-2.5 py-0.5 text-[10.5px] font-medium text-cream transition-colors hover:bg-terracotta hover:text-bone sm:order-3 dark:hover:text-[#140c0a]"
+                      >
+                        <span>{item.cta || "Open"}</span>
+                        <ArrowUpRight className="h-3 w-3" />
+                      </a>
+                    )}
+
+                    <h4
+                      className="order-3 min-w-0 basis-full text-xs font-semibold leading-snug text-ink sm:order-2 sm:basis-auto sm:flex-1"
+                      title={item.label}
+                    >
+                      {item.label}
+                    </h4>
+                  </div>
+
+                  <p className="mt-1.5 text-[12px] leading-relaxed text-ink/80">
+                    {item.note}
+                  </p>
                 </div>
-
-                {selectedTinker.href && (
-                  <a
-                    href={selectedTinker.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex shrink-0 items-center gap-1 rounded-md bg-ink px-2.5 py-0.5 text-[10.5px] font-medium text-cream transition-colors hover:bg-terracotta hover:text-bone dark:hover:text-[#140c0a]"
-                  >
-                    <span>{selectedTinker.cta || "Open"}</span>
-                    <ArrowUpRight className="h-3 w-3" />
-                  </a>
-                )}
-              </div>
-
-              <p className="mt-1.5 text-[12px] leading-relaxed text-ink/80">
-                {selectedTinker.note}
-              </p>
-            </div>
-          )}
-
-          {/* Featured banner — only shown while its pill is the
-              selection (the drawer above covers every other one). */}
-          {selectedTinker.id === "n8n" && (
-            <div
-              onClick={() => handleSelectTinker(n8nItem)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  handleSelectTinker(n8nItem);
-                }
-              }}
-              className="mt-3 cursor-pointer rounded-md border border-moss bg-sage/20 p-3.5 shadow-sm transition-all duration-200"
-            >
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex min-w-0 items-center gap-2">
-                <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-moss px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-bone dark:text-[#140c0a]">
-                  <Workflow className="h-3 w-3 text-gold" />
-                  <span>{n8nItem.tag}</span>
-                </span>
-                <h4 className="truncate text-xs font-semibold text-ink">
-                  {n8nItem.label}
-                </h4>
-              </div>
-            </div>
-
-            <p className="mt-1.5 text-[12px] leading-relaxed text-ink/80">
-              {n8nItem.note}
-            </p>
-            </div>
-          )}
+              );
+            })}
           </div>
         </div>
 
-        <div className="relative z-10 mt-4 flex items-center justify-between border-t border-ink/10 pt-3 text-[11px] text-muted-foreground">
+        <div className="relative z-10 mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-ink/10 pt-3 text-[11px] text-muted-foreground">
           <span>
             <strong className="font-semibold text-moss">Day:</strong>{" "}
             Architecture &amp; Growth

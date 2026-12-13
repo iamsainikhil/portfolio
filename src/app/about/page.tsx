@@ -135,7 +135,7 @@ export default function AboutPage() {
         </div>
       </section>
       <section className="mx-auto max-w-7xl px-6 py-28 lg:px-10">
-        <div className="grid items-center gap-16 lg:grid-cols-[1.05fr_.95fr]">
+        <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-[1.05fr_.95fr]">
           <div className="max-w-3xl">
           <MotionReveal>
             <div>
@@ -159,8 +159,8 @@ export default function AboutPage() {
             </div>
           </div>
 
-          {/* Interactive workbench (desktop only). */}
-          <MotionReveal delay={0.15} y={32} className="hidden lg:block">
+          {/* Interactive workbench (all viewports). */}
+          <MotionReveal delay={0.15} y={32} className="min-w-0">
             <TinkererWorkbench />
           </MotionReveal>
         </div>
