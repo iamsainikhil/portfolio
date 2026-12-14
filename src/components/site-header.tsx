@@ -48,7 +48,7 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 border-b border-ink/10 bg-cream/95 backdrop-blur transition-shadow",
+        "sticky top-0 z-40 bg-cream/95 backdrop-blur transition-shadow",
         scrolled && "shadow-[0_8px_30px_var(--shadow-header)]",
       )}
       style={{ viewTransitionName: "main-nav" }}
