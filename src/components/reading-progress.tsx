@@ -34,6 +34,8 @@ function statusFor(percent: number): string {
 
 // Reading progress ribbon under the header: winding path draws in
 // a terracotta→gold→moss gradient, ending with a check + confetti.
+// Solid paper band (matching the blog) so it reads as its own section
+// beneath the header instead of a translucent header sub-row.
 export function ReadingProgress({ children }: { children: React.ReactNode }) {
   const targetRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
@@ -80,7 +82,7 @@ export function ReadingProgress({ children }: { children: React.ReactNode }) {
         initial={{ y: -16, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className="fixed inset-x-0 top-24 z-40 border-b border-ink/10 bg-cream/90 backdrop-blur"
+        className="fixed inset-x-0 top-24 z-40 border-b border-ink/10 bg-paper"
       >
         <div className="mx-auto flex h-10 max-w-7xl items-center gap-4 px-6 lg:px-10">
           <motion.span
