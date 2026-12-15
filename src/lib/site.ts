@@ -46,3 +46,14 @@ export const NAV_ITEMS: NavItem[] = [
 ];
 
 export const CONTACT_HREF = "/#contact";
+
+/** Cal.com booking link as a `username/event-slug` path. Override with
+ * NEXT_PUBLIC_CALCOM_LINK (slug or full cal.com URL) per environment. */
+export const CALCOM_LINK = (
+  process.env.NEXT_PUBLIC_CALCOM_LINK || "iamsainikhil/30min"
+)
+  .trim()
+  .replace(/^https?:\/\/[^/]+/i, "")
+  .replace(/^\/+|\/+$/g, "");
+
+export const CALCOM_URL = `https://cal.com/${CALCOM_LINK}`;

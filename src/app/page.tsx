@@ -2,6 +2,7 @@ import Link from "next/link";
 import {
   ArrowDownRight,
   CodeXml,
+  Mail,
 } from "lucide-react";
 import { getProjects } from "@/lib/data/firestore";
 import { getArticles } from "@/lib/prismic/queries";
@@ -9,6 +10,7 @@ import { isFirebaseConfigured, missingFirebaseEnv } from "@/lib/firebase/client"
 import { EXPERIENCE, HERO } from "@/lib/content";
 import { SITE } from "@/lib/site";
 import { ArticleCard } from "@/components/article-card";
+import { BookCallButton } from "@/components/book-call-button";
 import { ContactForm } from "@/components/contact-form";
 import { HeroWebGL } from "@/components/hero-webgl";
 import { HeroEyebrow, HeroVisual, Squiggle } from "@/components/decorations";
@@ -282,15 +284,24 @@ export default async function Home() {
               <p className="mt-8 max-w-xl text-lg leading-8 text-bone/75">
                 Open to senior/staff software engineering roles and thoughtful collaborations.
               </p>
-              <p className="mt-6 text-base text-bone/75">
-                Prefer email?{" "}
+              <div className="mt-9 flex flex-wrap items-center gap-3">
+                <BookCallButton />
                 <a
                   href={`mailto:${SITE.email}`}
-                  className="font-medium text-sand underline decoration-bone/40 underline-offset-4 transition hover:text-bone"
+                  aria-label={`Email ${SITE.name} at ${SITE.email}`}
+                  title="Email me"
+                  data-cursor="Email me"
+                  data-cursor-accent="#EFD9A7"
+                  className={buttonVariants({
+                    variant: "outline",
+                    size: "icon",
+                    className:
+                      "size-12 shrink-0 rounded-full border-bone/40 bg-transparent text-bone transition hover:border-bone hover:bg-bone/10 hover:text-bone",
+                  })}
                 >
-                  {SITE.email}
+                  <Mail className="size-5" aria-hidden="true" />
                 </a>
-              </p>
+              </div>
             </div>
           </MotionReveal>
 
