@@ -3,6 +3,12 @@ import * as prismic from "@prismicio/client";
 import { ArrowDownRight, ArrowUpRight, NotebookPen } from "lucide-react";
 import { BLOG_HERO } from "@/lib/content";
 import { getArticles } from "@/lib/prismic/queries";
+import {
+  articleCategory,
+  articleExcerpt,
+  articleTags,
+  articleTitle,
+} from "@/lib/prismic/display";
 import { BlogSearch, type BlogListItem } from "@/components/blog-search";
 import { RssSubscribe } from "@/components/rss-subscribe";
 import { SITE_URL } from "@/lib/site";
@@ -27,9 +33,9 @@ function toListItem(article: Awaited<ReturnType<typeof getArticles>>[number]): B
   return {
     id: article.id,
     uid: article.uid ?? "",
-    title: prismic.asText(article.data.title) || article.uid || "Untitled",
-    excerpt: prismic.asText(article.data.excerpt),
-    categoryLabel: article.tags?.[0] ?? "Notes",
+    title: articleTitle(article) || article.uid || "Untitled",
+    excerpt: articleExcerpt(article),
+    categoryLabel: articleCategory(article, "Notes"),
     readLabel: article.data.read_time ? `${article.data.read_time} min read` : "",
     dateLabel: created
       ? created.toLocaleDateString("en-US", {
@@ -39,7 +45,7 @@ function toListItem(article: Awaited<ReturnType<typeof getArticles>>[number]): B
         })
       : "",
     dateShort,
-    tags: article.tags ?? [],
+    tags: articleTags(article),
     imageUrl:
       prismic.isFilled.image(image) && image.url ? image.url : undefined,
     imageAlt: prismic.isFilled.image(image) ? image.alt ?? undefined : undefined,

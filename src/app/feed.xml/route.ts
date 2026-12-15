@@ -1,5 +1,6 @@
 import * as prismic from "@prismicio/client";
 import { getArticles } from "@/lib/prismic/queries";
+import { articleExcerpt, articleTitle } from "@/lib/prismic/display";
 import { SITE, SITE_URL } from "@/lib/site";
 
 export const revalidate = 3600;
@@ -35,8 +36,8 @@ export async function GET() {
     .filter((article) => article.uid)
     .map((article) => {
       const link = `${SITE_URL}/blog/${article.uid}`;
-      const title = prismic.asText(article.data.title) || article.uid || "Untitled";
-      const excerpt = prismic.asText(article.data.excerpt);
+      const title = articleTitle(article) || article.uid || "Untitled";
+      const excerpt = articleExcerpt(article);
       const dateRaw = article.data.created ?? article.first_publication_date;
       const date = dateRaw ? new Date(dateRaw) : null;
       const pubDate =

@@ -15,6 +15,11 @@ import { SITE, SITE_URL } from "@/lib/site";
 import { ArticleBody } from "@/components/article-body";
 import { ReadingProgress } from "@/components/reading-progress";
 import { linkResolver } from "@/lib/prismic/client";
+import {
+  articleExcerpt,
+  articleTags,
+  articleTitle,
+} from "@/lib/prismic/display";
 import type { ArticleSlice } from "@/lib/prismic/types";
 import { Badge } from "@/components/ui/badge";
 
@@ -33,8 +38,8 @@ export async function generateMetadata({
   const article = await getArticle(uid);
   if (!article) return { title: "Article | Sai Nikhil" };
 
-  const title = prismic.asText(article.data.title);
-  const description = prismic.asText(article.data.excerpt);
+  const title = articleTitle(article);
+  const description = articleExcerpt(article);
   const image = prismic.isFilled.image(article.data.article_image)
     ? article.data.article_image.url
     : undefined;
@@ -69,7 +74,8 @@ export default async function ArticlePage({
       ? allArticles[currentIndex + 1]
       : undefined;
 
-  const title = prismic.asText(article.data.title);
+  const title = articleTitle(article);
+  const tags = articleTags(article);
   const image = article.data.article_image;
   const dateLabel = article.data.created
     ? new Date(article.data.created).toLocaleDateString("en-US", {
@@ -83,7 +89,7 @@ export default async function ArticlePage({
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: title,
-    description: prismic.asText(article.data.excerpt),
+    description: articleExcerpt(article),
     ...(prismic.isFilled.image(image) && image.url
       ? { image: [image.url] }
       : {}),
@@ -134,9 +140,9 @@ export default async function ArticlePage({
               </PrismicNextLink>
             ))}
           </div>
-        ) : article.tags?.length ? (
+        ) : tags.length ? (
           <div className="mt-10 flex flex-wrap justify-center gap-2">
-            {article.tags.map((tag) => (
+            {tags.map((tag) => (
               <Badge
                 key={tag}
                 variant="outline"
@@ -246,7 +252,7 @@ export default async function ArticlePage({
                 Previous
               </span>
               <span className="mt-3 block font-display text-xl font-bold text-ink group-hover:text-terracotta">
-                {prismic.asText(prevArticle.data.title) || prevArticle.uid}
+                {articleTitle(prevArticle) || prevArticle.uid}
               </span>
             </Link>
           ) : (
@@ -263,7 +269,7 @@ export default async function ArticlePage({
                 <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
               </span>
               <span className="mt-3 block font-display text-xl font-bold text-ink group-hover:text-terracotta">
-                {prismic.asText(nextArticle.data.title) || nextArticle.uid}
+                {articleTitle(nextArticle) || nextArticle.uid}
               </span>
             </Link>
           ) : null}

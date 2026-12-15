@@ -40,49 +40,9 @@ const FEATURED_OVERRIDES: Record<string, ArticleOverride> = {
   },
 };
 
-const ARTICLE_OVERRIDES: Record<string, ArticleOverride> = {
-  "build-a-blog-using-nextjs-and-prismic": {
-    title: "Build a Blog with Next.js & Prismic",
-    excerpt:
-      "How to structure reusable Slice Machine components, dynamic routing, and fast static builds with Next.js and Prismic.",
-    category: "Next.js",
-  },
-  "serverless-functions-vercel": {
-    excerpt:
-      "Practical patterns for building lightweight API routes, managing environment secrets, and deploying zero-config serverless endpoints on Vercel.",
-    category: "Architecture",
-  },
-  "prismic-webhooks": {
-    title: "Automating Builds with Prismic Webhooks",
-    excerpt:
-      "Connecting Prismic publishing events to automated deployment hooks so content updates trigger fresh builds with zero manual steps.",
-    category: "Automation",
-  },
-  "build-a-blog-using-gatsby-and-prismic": {
-    title: "Build a Blog with Gatsby & Prismic",
-    excerpt:
-      "A walkthrough on wiring Gatsby’s GraphQL data layer to Prismic content slices for fast, statically generated editorial sites.",
-    category: "Gatsby",
-  },
-  "themes-using-theme-ui": {
-    title: "Build Custom Themes with Theme UI",
-    excerpt:
-      "Designing token-driven color palettes, typography scales, and dark-mode switches using Theme UI’s constraint-based styling spec.",
-    category: "Design Systems",
-  },
-  "weather-react-app": {
-    title: "Build a Weather Dashboard with React",
-    excerpt:
-      "Fetching live forecast telemetry from the OpenWeather API, handling async loading states cleanly, and rendering responsive weather cards in React.",
-    category: "React",
-  },
-};
-
 function ArchiveCard({ item }: { item: BlogListItem }) {
-  const override = ARTICLE_OVERRIDES[item.uid];
-  const title = override?.title ?? item.title;
-  const excerpt = override?.excerpt ?? item.excerpt;
-  const category = override?.category ?? item.categoryLabel;
+  const { title, excerpt } = item;
+  const category = item.categoryLabel;
   return (
     <article
       data-cursor="Read"

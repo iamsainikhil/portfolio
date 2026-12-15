@@ -1,6 +1,7 @@
 import { AWARDS, EXPERIENCE, STACK_GROUPS } from "@/lib/content";
 import { getAboutCards } from "@/lib/data/firestore";
 import { getArticles } from "@/lib/prismic/queries";
+import { articleTitle } from "@/lib/prismic/display";
 import { getProjects } from "@/lib/data/firestore";
 import { SITE, SITE_URL } from "@/lib/site";
 
@@ -15,17 +16,8 @@ export async function GET() {
     getAboutCards(),
   ]);
 
-  // Title/excerpt are rich-text fields; the data layer types them
-  // loosely, so read text defensively via the raw field shape.
-  const titleOf = (article: (typeof articles)[number]): string => {
-    const titleField = article.data.title as unknown as Array<{
-      text?: string;
-    }>;
-    const text = Array.isArray(titleField)
-      ? titleField.map((n) => n.text ?? "").join(" ").trim()
-      : "";
-    return text || article.uid || "Untitled";
-  };
+  const titleOf = (article: (typeof articles)[number]): string =>
+    articleTitle(article) || article.uid || "Untitled";
   const latestArticle = articles.find((a) => a.uid);
   const latestLabel = latestArticle
     ? `${titleOf(latestArticle)}${

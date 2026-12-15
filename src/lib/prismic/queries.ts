@@ -27,6 +27,26 @@ export async function getArticles(pageSize = 10): Promise<ArticleDocument[]> {
   }
 }
 
+/** Newest `limit` articles. `getAllByType` walks every page, so a pageSize
+ * cap there still returns the whole archive; `getByType` honours the cap. */
+export async function getLatestArticles(
+  limit = 3,
+): Promise<ArticleDocument[]> {
+  if (!isPrismicConfigured) return [];
+  try {
+    const client = createPrismicClient();
+    const response = await client.getByType<ArticleDocument>("article", {
+      orderings: articleOrderings,
+      pageSize: limit,
+      page: 1,
+    });
+    return response.results;
+  } catch (error) {
+    console.warn("[prismic] getLatestArticles failed:", error);
+    return [];
+  }
+}
+
 export async function getArticle(uid: string): Promise<ArticleDocument | null> {
   if (!isPrismicConfigured) return null;
   try {

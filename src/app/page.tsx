@@ -5,7 +5,7 @@ import {
   Mail,
 } from "lucide-react";
 import { getProjects } from "@/lib/data/firestore";
-import { getArticles } from "@/lib/prismic/queries";
+import { getLatestArticles } from "@/lib/prismic/queries";
 import { isFirebaseConfigured, missingFirebaseEnv } from "@/lib/firebase/client";
 import { EXPERIENCE, HERO } from "@/lib/content";
 import { SITE } from "@/lib/site";
@@ -25,7 +25,7 @@ export const revalidate = 60;
 export default async function Home() {
   const [projects, articles] = await Promise.all([
     getProjects(),
-    getArticles(3),
+    getLatestArticles(3),
   ]);
 
   const resumeHref = process.env.NEXT_PUBLIC_RESUME_URL || "/resume";

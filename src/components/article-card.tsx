@@ -1,6 +1,10 @@
-import * as prismic from "@prismicio/client";
 import { PrismicNextLink } from "@prismicio/next";
 import { linkResolver } from "@/lib/prismic/client";
+import {
+  articleCategory,
+  articleExcerpt,
+  articleTitle,
+} from "@/lib/prismic/display";
 import type { ArticleDocument } from "@/lib/prismic/types";
 import { cn } from "@/lib/utils";
 
@@ -11,7 +15,7 @@ const ACCENTS = [
 ] as const;
 
 function articleMeta(article: ArticleDocument): string {
-  const label = article.tags?.[0] ?? "Note";
+  const label = articleCategory(article);
   const readTime = article.data.read_time ? ` · ${article.data.read_time} min read` : "";
   return `${label}${readTime}`;
 }
@@ -25,8 +29,8 @@ export function ArticleCard({
   index?: number;
 }) {
   const accent = ACCENTS[index % ACCENTS.length];
-  const title = prismic.asText(article.data.title);
-  const excerpt = prismic.asText(article.data.excerpt);
+  const title = articleTitle(article);
+  const excerpt = articleExcerpt(article);
 
 
   return (
