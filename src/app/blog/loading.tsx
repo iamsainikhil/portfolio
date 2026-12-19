@@ -5,6 +5,7 @@ import {
   BlogListSkeleton,
   NoteDetailSkeleton,
 } from "@/components/page-skeletons";
+import { ScrollReset } from "@/components/scroll-reset";
 
 // Detail routes are nested under this segment, so this boundary can
 // be the first one shown when navigating to /blog/[uid]. Pick the
@@ -16,5 +17,10 @@ export default function BlogLoading() {
     /^\/blog\/[^/]+/.test(pathname) &&
     segment !== "category" &&
     segment !== "tag";
-  return isDetail ? <NoteDetailSkeleton /> : <BlogListSkeleton />;
+  return (
+    <>
+      <ScrollReset />
+      {isDetail ? <NoteDetailSkeleton /> : <BlogListSkeleton />}
+    </>
+  );
 }
