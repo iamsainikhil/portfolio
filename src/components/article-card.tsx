@@ -60,12 +60,12 @@ export function ArticleCard({
         tabIndex={-1}
         className="absolute inset-0"
       />
-      <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+      <div className="pointer-events-none font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
         {articleMeta(article)}
       </div>
       <h3
         className={cn(
-          "mt-6 line-clamp-2 min-h-[4.5rem] font-display text-3xl font-bold leading-tight tracking-tight transition",
+          "pointer-events-none mt-6 line-clamp-2 min-h-[4.5rem] font-display text-3xl font-bold leading-tight tracking-tight transition",
           accent.hoverTitle,
         )}
       >
@@ -75,19 +75,20 @@ export function ArticleCard({
         onMouseEnter={warm}
         onFocus={warm}
           prefetch={true}
+          className="pointer-events-auto"
         >
           {title || article.uid}
         </PrismicNextLink>
       </h3>
       {excerpt ? (
-        <p className="mt-5 line-clamp-2 min-h-[3.25rem] text-sm leading-6 text-muted-foreground">
+        <p className="pointer-events-none mt-5 line-clamp-2 min-h-[3.25rem] text-sm leading-6 text-muted-foreground">
           <PrismicNextLink
             document={article}
             linkResolver={linkResolver}
         onMouseEnter={warm}
         onFocus={warm}
             prefetch={true}
-            className="block"
+            className="pointer-events-auto block"
           >
             {excerpt}
           </PrismicNextLink>
@@ -99,7 +100,7 @@ export function ArticleCard({
         onMouseEnter={warm}
         onFocus={warm}
         prefetch={true}
-        className="relative z-10 mt-auto inline-flex items-center gap-2 pt-8 text-sm font-semibold text-moss transition hover:text-terracotta"
+        className="pointer-events-auto relative z-10 mt-auto inline-flex items-center gap-2 pt-8 text-sm font-semibold text-moss transition hover:text-terracotta"
       >
         Read note
       </PrismicNextLink>

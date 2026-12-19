@@ -99,13 +99,18 @@ export function WorkCard({
         )}
       </PrefetchLink>
 
-      <div className="relative z-10 flex flex-1 flex-col">
+      {/* pointer-events-none: this block sits above the stretched
+          overlay link, so without it every empty gap in the text
+          area (right of the title, above "View project", around
+          the chips) swallowed clicks. Only the real links opt back
+          in; gaps fall through to the overlay and navigate. */}
+      <div className="pointer-events-none relative z-10 flex flex-1 flex-col">
         <h3 className="line-clamp-2 min-h-[4.5rem] font-display text-3xl font-bold leading-[1.125] tracking-tight">
           <PrefetchLink
             href={href}
         prefetch={true}
             className={cn(
-              "transition group-hover:underline",
+              "pointer-events-auto transition group-hover:underline",
               accent.link,
             )}
           >
@@ -114,7 +119,7 @@ export function WorkCard({
         </h3>
         <p className="mt-3 line-clamp-2 min-h-[3.25rem] max-w-lg text-sm leading-6 text-muted-foreground">
           <PrefetchLink href={href}
-        prefetch={true} className="block">
+        prefetch={true} className="pointer-events-auto block">
             {blurb}
           </PrefetchLink>
         </p>
@@ -150,7 +155,7 @@ export function WorkCard({
           href={href}
         prefetch={true}
           className={cn(
-            "project-link relative z-10 mt-auto inline-flex items-center gap-2 pt-7 text-sm font-semibold transition hover:text-clay",
+            "project-link pointer-events-auto relative z-10 mt-auto inline-flex items-center gap-2 pt-7 text-sm font-semibold transition hover:text-clay",
             accent.link,
           )}
         >

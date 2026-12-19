@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useMotionValue, useSpring } from "motion/react";
+import { motion, useMotionValue } from "motion/react";
 import { cn } from "@/lib/utils";
 
 type CursorVariant = "default" | "interactive" | "label" | "pressed";
@@ -95,6 +95,10 @@ export function CustomCursor() {
   >([]);
   const lastThemeElementRef = useRef<Element | null>(null);
   const idleTimerRef = useRef<number | null>(null);
+  const idleRef = useRef(false);
+  const visibleRef = useRef(false);
+  const themeRafRef = useRef<number | null>(null);
+  const pendingThemeTargetRef = useRef<Element | null>(null);
   const accentRef = useRef(accent);
   const themeRef = useRef(theme);
   accentRef.current = accent;
@@ -102,8 +106,10 @@ export function CustomCursor() {
 
   const x = useMotionValue(-100);
   const y = useMotionValue(-100);
-  const ringX = useSpring(x, { stiffness: 400, damping: 28, mass: 0.6 });
-  const ringY = useSpring(y, { stiffness: 400, damping: 28, mass: 0.6 });
+  // No spring on position: the old trailing spring (stiffness 400,
+  // mass 0.6) lagged the ring ~170ms behind the pointer, which read
+  // as dragging a slow cursor. The ring now tracks the pointer 1:1;
+  // only its size/label transitions animate.
 
   useEffect(() => {
     const finePointer = window.matchMedia("(pointer: fine)").matches;
@@ -118,15 +124,34 @@ export function CustomCursor() {
     const onPointerMove = (event: PointerEvent) => {
       x.set(event.clientX);
       y.set(event.clientY);
-      setVisible(true);
-      setIdle(false);
+      if (!visibleRef.current) {
+        visibleRef.current = true;
+        setVisible(true);
+      }
+      if (idleRef.current) {
+        idleRef.current = false;
+        setIdle(false);
+      }
       if (idleTimerRef.current) window.clearTimeout(idleTimerRef.current);
-      idleTimerRef.current = window.setTimeout(() => setIdle(true), 2500);
+      idleTimerRef.current = window.setTimeout(() => {
+        idleRef.current = true;
+        setIdle(true);
+      }, 2500);
 
+      // Theme measurement walks getComputedStyle up the ancestor
+      // chain; throttle it to one measurement per animation frame
+      // instead of running it on every pointermove target change.
       const target = event.target as Element | null;
       if (target && target !== lastThemeElementRef.current) {
         lastThemeElementRef.current = target;
-        setTheme(themeForElement(target));
+        pendingThemeTargetRef.current = target;
+        if (themeRafRef.current === null) {
+          themeRafRef.current = window.requestAnimationFrame(() => {
+            themeRafRef.current = null;
+            const pending = pendingThemeTargetRef.current;
+            if (pending) setTheme(themeForElement(pending));
+          });
+        }
       }
     };
 
@@ -172,9 +197,15 @@ export function CustomCursor() {
       );
     };
     const onPointerUp = () => setVariant("default");
-    const onPointerLeave = () => setVisible(false);
+    const onPointerLeave = () => {
+      visibleRef.current = false;
+      setVisible(false);
+    };
     const onVisibility = () => {
-      if (document.hidden) setVisible(false);
+      if (document.hidden) {
+        visibleRef.current = false;
+        setVisible(false);
+      }
     };
 
     window.addEventListener("pointermove", onPointerMove, { passive: true });
@@ -186,6 +217,9 @@ export function CustomCursor() {
 
     return () => {
       if (idleTimerRef.current) window.clearTimeout(idleTimerRef.current);
+      if (themeRafRef.current !== null) {
+        window.cancelAnimationFrame(themeRafRef.current);
+      }
       document.documentElement.classList.remove("custom-cursor-active");
       window.removeEventListener("pointermove", onPointerMove);
       document.removeEventListener("pointerover", onPointerOver);
@@ -205,7 +239,7 @@ export function CustomCursor() {
       <motion.div
         aria-hidden="true"
         className="pointer-events-none fixed left-0 top-0 z-[70]"
-        style={{ x: ringX, y: ringY }}
+        style={{ x, y }}
         animate={{
           opacity: visible ? (idle && variant !== "label" ? 0.3 : 1) : 0,
         }}

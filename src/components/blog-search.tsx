@@ -58,7 +58,7 @@ function ArchiveCard({ item }: { item: BlogListItem }) {
         tabIndex={-1}
         className="absolute inset-0"
       />
-      <div className="flex items-center justify-between gap-3">
+      <div className="pointer-events-none flex items-center justify-between gap-3">
         <span className="rounded-full bg-terracotta/10 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-terracotta">
           {category}
         </span>
@@ -90,18 +90,18 @@ function ArchiveCard({ item }: { item: BlogListItem }) {
         )}
       </PrefetchLink>
 
-      <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+      <div className="pointer-events-none font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
         {item.readLabel || "Note"}
         {item.dateLabel ? ` · ${item.dateLabel}` : ""}
       </div>
-      <h3 className="mt-4 line-clamp-2 min-h-[4.5rem] font-display text-3xl font-bold leading-tight tracking-tight text-ink transition group-hover:text-terracotta">
+      <h3 className="pointer-events-none mt-4 line-clamp-2 min-h-[4.5rem] font-display text-3xl font-bold leading-tight tracking-tight text-ink transition group-hover:text-terracotta">
         <PrefetchLink href={`/blog/${item.uid}`}
-        prefetch={true}>{title}</PrefetchLink>
+        prefetch={true} className="pointer-events-auto">{title}</PrefetchLink>
       </h3>
       {excerpt ? (
-        <p className="mt-4 line-clamp-2 min-h-[3.25rem] text-sm leading-6 text-muted-foreground">
+        <p className="pointer-events-none mt-4 line-clamp-2 min-h-[3.25rem] text-sm leading-6 text-muted-foreground">
           <PrefetchLink href={`/blog/${item.uid}`}
-        prefetch={true} className="block">
+        prefetch={true} className="pointer-events-auto block">
             {excerpt}
           </PrefetchLink>
         </p>
@@ -109,7 +109,7 @@ function ArchiveCard({ item }: { item: BlogListItem }) {
       <PrefetchLink
         href={`/blog/${item.uid}`}
         prefetch={true}
-        className="read-link relative z-10 mt-auto inline-flex items-center gap-2 pt-7 text-sm font-semibold text-moss transition hover:text-terracotta"
+        className="read-link pointer-events-auto relative z-10 mt-auto inline-flex items-center gap-2 pt-7 text-sm font-semibold text-moss transition hover:text-terracotta"
       >
         Read note
       </PrefetchLink>
@@ -137,7 +137,7 @@ function FeaturedCard({ item, total }: { item: BlogListItem; total: number }) {
         tabIndex={-1}
         className="absolute inset-0"
       />
-      <div className="grid items-center gap-8 p-7 lg:grid-cols-[1.05fr_.95fr] lg:gap-12 lg:p-10">
+      <div className="pointer-events-none grid items-center gap-8 p-7 lg:grid-cols-[1.05fr_.95fr] lg:gap-12 lg:p-10">
         <div>
           <div className="flex flex-wrap items-center gap-3">
             <span className="rounded-full bg-terracotta/10 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-terracotta">
@@ -151,12 +151,12 @@ function FeaturedCard({ item, total }: { item: BlogListItem; total: number }) {
           </div>
           <h3 className="mt-6 font-display text-4xl font-bold leading-[1.02] tracking-[-.04em] transition group-hover:text-terracotta lg:text-5xl">
             <PrefetchLink href={`/blog/${item.uid}`}
-        prefetch={true}>{title}</PrefetchLink>
+        prefetch={true} className="pointer-events-auto">{title}</PrefetchLink>
           </h3>
           {excerpt ? (
             <p className="mt-5 max-w-xl text-base leading-7 text-muted-foreground">
               <PrefetchLink href={`/blog/${item.uid}`}
-        prefetch={true} className="block">
+        prefetch={true} className="pointer-events-auto block">
                 {excerpt}
               </PrefetchLink>
             </p>
@@ -164,7 +164,7 @@ function FeaturedCard({ item, total }: { item: BlogListItem; total: number }) {
           <PrefetchLink
             href={`/blog/${item.uid}`}
         prefetch={true}
-            className="relative z-10 mt-8 inline-flex items-center gap-1.5 border-b-2 border-gold pb-2 text-sm font-semibold text-moss transition hover:text-terracotta"
+            className="pointer-events-auto relative z-10 mt-8 inline-flex items-center gap-1.5 border-b-2 border-gold pb-2 text-sm font-semibold text-moss transition hover:text-terracotta"
           >
             Read the full note
           </PrefetchLink>
@@ -173,7 +173,7 @@ function FeaturedCard({ item, total }: { item: BlogListItem; total: number }) {
         <PrefetchLink
           href={`/blog/${item.uid}`}
         prefetch={true}
-          className="relative block aspect-[16/10] overflow-hidden rounded-[1.5rem] bg-cream ring-1 ring-ink/10"
+          className="pointer-events-auto relative block aspect-[16/10] overflow-hidden rounded-[1.5rem] bg-cream ring-1 ring-ink/10"
           aria-label={`${title}, read note`}
         >
           {item.imageUrl ? (
