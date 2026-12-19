@@ -2,10 +2,11 @@
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import { PrefetchLink } from "@/components/prefetch-link";
 import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { BLOG_HERO } from "@/lib/content";
+import { useHashScroll } from "@/lib/use-hash-scroll";
 import { cn } from "@/lib/utils";
 
 export interface BlogListItem {
@@ -45,11 +46,14 @@ function ArchiveCard({ item }: { item: BlogListItem }) {
   const category = item.categoryLabel;
   return (
     <article
+      // Anchor target for the note page's "All notes" back link.
+      id={`note-${item.uid}`}
       data-cursor="Read"
-      className="article-card group relative flex h-full flex-col overflow-hidden rounded-[2rem] border border-ink/10 bg-paper p-7 text-ink shadow-sm transition duration-500 hover:-translate-y-1 hover:shadow-xl"
+      className="article-card group relative flex h-full scroll-mt-28 flex-col overflow-hidden rounded-[2rem] border border-ink/10 bg-paper p-7 text-ink shadow-sm transition duration-500 hover:-translate-y-1 hover:shadow-xl"
     >
-      <Link
+      <PrefetchLink
         href={`/blog/${item.uid}`}
+        prefetch={true}
         aria-hidden="true"
         tabIndex={-1}
         className="absolute inset-0"
@@ -63,8 +67,9 @@ function ArchiveCard({ item }: { item: BlogListItem }) {
         </span>
       </div>
 
-      <Link
+      <PrefetchLink
         href={`/blog/${item.uid}`}
+        prefetch={true}
         className="relative my-8 block aspect-[16/10] overflow-hidden rounded-[1.5rem] bg-cream ring-1 ring-ink/10"
         aria-label={`${title}, read note`}
       >
@@ -83,28 +88,31 @@ function ArchiveCard({ item }: { item: BlogListItem }) {
             <span className="absolute left-1/2 top-1/2 h-10 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold" />
           </span>
         )}
-      </Link>
+      </PrefetchLink>
 
       <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
         {item.readLabel || "Note"}
         {item.dateLabel ? ` · ${item.dateLabel}` : ""}
       </div>
       <h3 className="mt-4 line-clamp-2 min-h-[4.5rem] font-display text-3xl font-bold leading-tight tracking-tight text-ink transition group-hover:text-terracotta">
-        <Link href={`/blog/${item.uid}`}>{title}</Link>
+        <PrefetchLink href={`/blog/${item.uid}`}
+        prefetch={true}>{title}</PrefetchLink>
       </h3>
       {excerpt ? (
         <p className="mt-4 line-clamp-2 min-h-[3.25rem] text-sm leading-6 text-muted-foreground">
-          <Link href={`/blog/${item.uid}`} className="block">
+          <PrefetchLink href={`/blog/${item.uid}`}
+        prefetch={true} className="block">
             {excerpt}
-          </Link>
+          </PrefetchLink>
         </p>
       ) : null}
-      <Link
+      <PrefetchLink
         href={`/blog/${item.uid}`}
+        prefetch={true}
         className="read-link relative z-10 mt-auto inline-flex items-center gap-2 pt-7 text-sm font-semibold text-moss transition hover:text-terracotta"
       >
         Read note
-      </Link>
+      </PrefetchLink>
     </article>
   );
 }
@@ -117,11 +125,14 @@ function FeaturedCard({ item, total }: { item: BlogListItem; total: number }) {
   const meta = [item.readLabel, item.dateLabel].filter(Boolean).join(" · ");
   return (
     <article
+      // Anchor target for the note page's "All notes" back link.
+      id={`note-${item.uid}`}
       data-cursor="Read"
-      className="group relative overflow-hidden rounded-[2rem] border border-ink/10 bg-paper text-ink shadow-sm transition hover:shadow-xl"
+      className="group relative scroll-mt-28 overflow-hidden rounded-[2rem] border border-ink/10 bg-paper text-ink shadow-sm transition hover:shadow-xl"
     >
-      <Link
+      <PrefetchLink
         href={`/blog/${item.uid}`}
+        prefetch={true}
         aria-hidden="true"
         tabIndex={-1}
         className="absolute inset-0"
@@ -139,25 +150,29 @@ function FeaturedCard({ item, total }: { item: BlogListItem; total: number }) {
             ) : null}
           </div>
           <h3 className="mt-6 font-display text-4xl font-bold leading-[1.02] tracking-[-.04em] transition group-hover:text-terracotta lg:text-5xl">
-            <Link href={`/blog/${item.uid}`}>{title}</Link>
+            <PrefetchLink href={`/blog/${item.uid}`}
+        prefetch={true}>{title}</PrefetchLink>
           </h3>
           {excerpt ? (
             <p className="mt-5 max-w-xl text-base leading-7 text-muted-foreground">
-              <Link href={`/blog/${item.uid}`} className="block">
+              <PrefetchLink href={`/blog/${item.uid}`}
+        prefetch={true} className="block">
                 {excerpt}
-              </Link>
+              </PrefetchLink>
             </p>
           ) : null}
-          <Link
+          <PrefetchLink
             href={`/blog/${item.uid}`}
+        prefetch={true}
             className="relative z-10 mt-8 inline-flex items-center gap-1.5 border-b-2 border-gold pb-2 text-sm font-semibold text-moss transition hover:text-terracotta"
           >
             Read the full note
-          </Link>
+          </PrefetchLink>
         </div>
 
-        <Link
+        <PrefetchLink
           href={`/blog/${item.uid}`}
+        prefetch={true}
           className="relative block aspect-[16/10] overflow-hidden rounded-[1.5rem] bg-cream ring-1 ring-ink/10"
           aria-label={`${title}, read note`}
         >
@@ -177,7 +192,7 @@ function FeaturedCard({ item, total }: { item: BlogListItem; total: number }) {
               <span className="organic-blob absolute left-1/2 top-1/2 h-16 w-16 -translate-x-1/2 -translate-y-1/2 bg-terracotta shadow-[0_0_45px_rgba(201,111,82,.45)]" />
             </span>
           )}
-        </Link>
+        </PrefetchLink>
       </div>
       <span className="sr-only">Featured guide 1 of {total}</span>
     </article>
@@ -186,6 +201,9 @@ function FeaturedCard({ item, total }: { item: BlogListItem; total: number }) {
 
 // Search strip + tag chips + featured/archive listings (client filtering).
 export function BlogSearch({ items }: { items: BlogListItem[] }) {
+  // Landing from a note page's "All notes" link carries a
+  // `#note-<uid>` hash; scroll back to that card instead of the top.
+  useHashScroll();
   const [query, setQuery] = useState("");
   const [tag, setTag] = useState<string | null>(null);
 

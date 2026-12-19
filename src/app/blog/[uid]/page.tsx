@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { PrefetchLink } from "@/components/prefetch-link";
 import * as prismic from "@prismicio/client";
 import { PrismicNextImage, PrismicNextLink } from "@prismicio/next";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
@@ -114,13 +114,14 @@ export default async function ArticlePage({
   return (
     <article className="relative mx-auto max-w-7xl px-6 pb-28 pt-12 lg:px-10 lg:pt-20">
       <ReadingProgress>
-      <Link
-        href="/blog"
+      <PrefetchLink
+        href={`/blog#note-${uid}`}
+        prefetch={true}
         className="inline-flex items-center gap-2 text-sm font-medium text-moss transition hover:text-terracotta"
       >
         <ArrowLeft className="size-4" />
         All notes
-      </Link>
+      </PrefetchLink>
 
       <div className="mx-auto max-w-3xl text-center">
         {categories.length ? (
@@ -243,8 +244,9 @@ export default async function ArticlePage({
           className="mx-auto mt-12 grid max-w-2xl gap-4 sm:grid-cols-2"
         >
           {prevArticle ? (
-            <Link
+            <PrefetchLink
               href={`/blog/${prevArticle.uid}`}
+              prefetch={true}
               className="group rounded-[1.5rem] border border-ink/10 bg-paper p-6 transition hover:-translate-y-1 hover:shadow-lg"
             >
               <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
@@ -254,13 +256,14 @@ export default async function ArticlePage({
               <span className="mt-3 block font-display text-xl font-bold text-ink group-hover:text-terracotta">
                 {articleTitle(prevArticle) || prevArticle.uid}
               </span>
-            </Link>
+            </PrefetchLink>
           ) : (
             <span />
           )}
           {nextArticle ? (
-            <Link
+            <PrefetchLink
               href={`/blog/${nextArticle.uid}`}
+              prefetch={true}
               data-cursor="Next"
               className="group rounded-[1.5rem] border border-ink/10 bg-paper p-6 text-right transition hover:-translate-y-1 hover:shadow-lg"
             >
@@ -271,7 +274,7 @@ export default async function ArticlePage({
               <span className="mt-3 block font-display text-xl font-bold text-ink group-hover:text-terracotta">
                 {articleTitle(nextArticle) || nextArticle.uid}
               </span>
-            </Link>
+            </PrefetchLink>
           ) : null}
         </nav>
       ) : null}

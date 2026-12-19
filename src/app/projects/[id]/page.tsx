@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { MacbookScreenshot } from "@/components/macbook-screenshot";
+import { PrefetchLink } from "@/components/prefetch-link";
 import { CompletionConfetti } from "@/components/completion-confetti";
 import { notFound } from "next/navigation";
 import {
@@ -21,7 +21,6 @@ import {
   getProjectStory,
   getProjects,
 } from "@/lib/data/firestore";
-import { MotionReveal } from "@/components/motion-reveal";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 
@@ -154,15 +153,18 @@ export default async function ProjectPage({
       {/* Single centered column so header, artwork, story, and project
           navigation all share the same left/right edges. */}
       <div className="mx-auto max-w-4xl">
-        <Link
-          href="/projects"
+        <PrefetchLink
+          href={`/projects#project-${id}`}
+          prefetch={true}
           className="inline-flex items-center gap-2 text-sm font-medium text-moss transition hover:text-terracotta"
         >
           <ArrowLeft className="size-4" />
           All projects
-        </Link>
+        </PrefetchLink>
 
-        <MotionReveal>
+        {/* No entrance animation on the arriving page header: the
+            0.7s fade-in read as click lag on top of the data wait. */}
+        <div>
           <div className="mt-10">
           <div className="flex flex-wrap items-center gap-2">
             {splitTags(project.tags).map((tag) => {
@@ -242,19 +244,17 @@ export default async function ProjectPage({
             />
           </div>
         </div>
-      </MotionReveal>
+        </div>
 
       {project.imageUrl ? (
-        <MotionReveal delay={0.1}>
-          <div className="mt-12">
-            <MacbookScreenshot
-              src={project.imageUrl}
-              alt={`${project.title} screenshot`}
-              priority
-              className="max-w-4xl"
-            />
-          </div>
-        </MotionReveal>
+        <div className="mt-12">
+          <MacbookScreenshot
+            src={project.imageUrl}
+            alt={`${project.title} screenshot`}
+            priority
+            className="max-w-4xl"
+          />
+        </div>
       ) : null}
 
       <div>
@@ -342,8 +342,9 @@ export default async function ProjectPage({
           className="mt-20 grid gap-4 sm:grid-cols-2"
         >
           {prevProject ? (
-            <Link
+            <PrefetchLink
               href={`/projects/${prevProject.id}`}
+              prefetch={true}
               className="group rounded-[1.5rem] border border-ink/10 bg-paper p-6 transition hover:-translate-y-1 hover:shadow-lg"
             >
               <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
@@ -353,13 +354,14 @@ export default async function ProjectPage({
               <span className="mt-3 block font-display text-xl font-bold text-ink group-hover:text-terracotta">
                 {prevProject.title}
               </span>
-            </Link>
+            </PrefetchLink>
           ) : (
             <span />
           )}
           {nextProject ? (
-            <Link
+            <PrefetchLink
               href={`/projects/${nextProject.id}`}
+              prefetch={true}
               data-cursor="Next"
               className="group rounded-[1.5rem] border border-ink/10 bg-paper p-6 text-right transition hover:-translate-y-1 hover:shadow-lg"
             >
@@ -370,7 +372,7 @@ export default async function ProjectPage({
               <span className="mt-3 block font-display text-xl font-bold text-ink group-hover:text-terracotta">
                 {nextProject.title}
               </span>
-            </Link>
+            </PrefetchLink>
           ) : null}
         </nav>
       ) : null}

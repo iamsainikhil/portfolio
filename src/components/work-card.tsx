@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { MacbookScreenshot } from "@/components/macbook-screenshot";
+import { PrefetchLink } from "@/components/prefetch-link";
 import { Sparkles } from "lucide-react";
 import type { Project } from "@/lib/firebase/types";
 import {
@@ -56,19 +56,24 @@ export function WorkCard({
 
   return (
     <article
+      // Anchor target for the detail page's "All projects" back link
+      // (`/projects#project-<id>`), so returning lands on this card.
+      id={project.id ? `project-${project.id}` : undefined}
       data-cursor="View"
       data-cursor-accent={accent.cursor}
-      className="project-card group relative flex h-full flex-col overflow-hidden rounded-[2rem] border border-ink/10 bg-paper p-7 text-ink shadow-sm transition duration-500 hover:-translate-y-1 hover:shadow-xl lg:p-9"
+      className="project-card group relative flex h-full scroll-mt-28 flex-col overflow-hidden rounded-[2rem] border border-ink/10 bg-paper p-7 text-ink shadow-sm transition duration-500 hover:-translate-y-1 hover:shadow-xl lg:p-9"
     >
       {/* Stretched overlay link: whole card opens the project. */}
-      <Link
+      <PrefetchLink
         href={href}
+        prefetch={true}
         aria-hidden="true"
         tabIndex={-1}
         className="absolute inset-0"
       />
-      <Link
+      <PrefetchLink
         href={href}
+        prefetch={true}
         className="relative z-10 mb-8 mt-2 block"
         aria-label={`${project.title}, view project`}
       >
@@ -92,24 +97,26 @@ export function WorkCard({
             </span>
           </span>
         )}
-      </Link>
+      </PrefetchLink>
 
       <div className="relative z-10 flex flex-1 flex-col">
         <h3 className="line-clamp-2 min-h-[4.5rem] font-display text-3xl font-bold leading-[1.125] tracking-tight">
-          <Link
+          <PrefetchLink
             href={href}
+        prefetch={true}
             className={cn(
               "transition group-hover:underline",
               accent.link,
             )}
           >
             {project.title}
-          </Link>
+          </PrefetchLink>
         </h3>
         <p className="mt-3 line-clamp-2 min-h-[3.25rem] max-w-lg text-sm leading-6 text-muted-foreground">
-          <Link href={href} className="block">
+          <PrefetchLink href={href}
+        prefetch={true} className="block">
             {blurb}
-          </Link>
+          </PrefetchLink>
         </p>
         {tags.length ? (
           <div className="mt-4 flex flex-wrap gap-1.5">
@@ -139,15 +146,16 @@ export function WorkCard({
         ) : (
           <p className="mt-4 min-h-[1.75rem]" aria-hidden="true" />
         )}
-        <Link
+        <PrefetchLink
           href={href}
+        prefetch={true}
           className={cn(
             "project-link relative z-10 mt-auto inline-flex items-center gap-2 pt-7 text-sm font-semibold transition hover:text-clay",
             accent.link,
           )}
         >
           View project
-        </Link>
+        </PrefetchLink>
       </div>
     </article>
   );

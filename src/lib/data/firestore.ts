@@ -1,3 +1,4 @@
+import { cache } from "react";
 import {
   collection,
   doc,
@@ -9,6 +10,7 @@ import {
   type QueryConstraint,
 } from "firebase/firestore";
 import { db, isFirebaseConfigured } from "@/lib/firebase/client";
+import { memoizeServer } from "@/lib/server-memo";
 import type {
   AboutCard,
   Comment,
@@ -20,6 +22,14 @@ import type {
 // Server data layer: mirrors the Angular services' queries and degrades
 // to null/[] when env is missing or reads fail. Server Components only —
 // client writes use `db` from firebase/client.ts.
+//
+// Every getter is wrapped twice: React `cache()` de-dupes identical
+// calls within one request (e.g. `generateMetadata` + page both asking
+// for the project), and `memoizeServer` reuses successful results for
+// 60s across requests in this process. The second layer matters in
+// `next dev`, where Next does not prefetch routes or reuse its data
+// cache, so each card click re-ran every Firestore query over the web
+// SDK. Empty/error results are never memoized (see server-memo.ts).
 
 // Timestamps -> ISO strings for server/client serialization.
 function normalizeValue<T>(value: T): T {
@@ -60,94 +70,134 @@ async function getCollection<T>(
 }
 
 /** Angular: AboutService, collection `about-card`. */
-export async function getAboutCards(): Promise<AboutCard[]> {
-  if (!isFirebaseConfigured) return [];
-  try {
-    return await getCollection<AboutCard>("about-card");
-  } catch (error) {
-    console.warn("[firestore] getAboutCards failed:", error);
-    return [];
-  }
+const getAboutCardsImpl = cache(
+  async function getAboutCardsImpl(): Promise<AboutCard[]> {
+    if (!isFirebaseConfigured) return [];
+    try {
+      return await getCollection<AboutCard>("about-card");
+    } catch (error) {
+      console.warn("[firestore] getAboutCards failed:", error);
+      return [];
+    }
+  },
+);
+
+export function getAboutCards(): Promise<AboutCard[]> {
+  return memoizeServer("firestore:about-card", getAboutCardsImpl);
 }
 
 /**
  * Angular ProjectsService.getProjectsData: display == true, dateAdded desc.
  * Falls back to in-memory sort if the composite index is missing.
  */
-export async function getProjects(): Promise<Project[]> {
-  if (!isFirebaseConfigured) return [];
-  try {
-    return await getCollection<Project>("projects", [
-      where("display", "==", true),
-      orderBy("dateAdded", "desc"),
-    ]);
-  } catch (error) {
-    console.warn(
-      "[firestore] getProjects composite query failed, falling back:",
-      error,
-    );
+const getProjectsImpl = cache(
+  async function getProjectsImpl(): Promise<Project[]> {
+    if (!isFirebaseConfigured) return [];
     try {
-      const projects = await getCollection<Project>("projects", [
+      return await getCollection<Project>("projects", [
         where("display", "==", true),
+        orderBy("dateAdded", "desc"),
       ]);
-      return projects.sort((a, b) =>
-        (b.dateAdded ?? "").localeCompare(a.dateAdded ?? ""),
+    } catch (error) {
+      console.warn(
+        "[firestore] getProjects composite query failed, falling back:",
+        error,
       );
-    } catch (fallbackError) {
-      console.warn("[firestore] getProjects fallback failed:", fallbackError);
-      return [];
+      try {
+        const projects = await getCollection<Project>("projects", [
+          where("display", "==", true),
+        ]);
+        return projects.sort((a, b) =>
+          (b.dateAdded ?? "").localeCompare(a.dateAdded ?? ""),
+        );
+      } catch (fallbackError) {
+        console.warn("[firestore] getProjects fallback failed:", fallbackError);
+        return [];
+      }
     }
-  }
+  },
+);
+
+export function getProjects(): Promise<Project[]> {
+  return memoizeServer("firestore:projects", getProjectsImpl);
 }
 
 /** Angular: ProjectsService.getProjectData, doc `projects/{id}`. */
-export async function getProject(id: string): Promise<Project | null> {
-  if (!db) return null;
-  try {
-    const snap = await getDoc(doc(db, "projects", id));
-    return snap.exists() ? withId<Project>(snap.id, snap.data()) : null;
-  } catch (error) {
-    console.warn("[firestore] getProject failed:", error);
-    return null;
-  }
+const getProjectImpl = cache(
+  async function getProjectImpl(id: string): Promise<Project | null> {
+    if (!db) return null;
+    try {
+      const snap = await getDoc(doc(db, "projects", id));
+      return snap.exists() ? withId<Project>(snap.id, snap.data()) : null;
+    } catch (error) {
+      console.warn("[firestore] getProject failed:", error);
+      return null;
+    }
+  },
+);
+
+export function getProject(id: string): Promise<Project | null> {
+  return memoizeServer(`firestore:project:${id}`, () => getProjectImpl(id));
 }
 
 /** Angular: ProjectsService.getStoryData, subcollection `projects/{id}/story`. */
-export async function getProjectStory(id: string): Promise<Story[]> {
-  if (!isFirebaseConfigured) return [];
-  try {
-    return await getCollection<Story>(`projects/${id}/story`);
-  } catch (error) {
-    console.warn("[firestore] getProjectStory failed:", error);
-    return [];
-  }
+const getProjectStoryImpl = cache(
+  async function getProjectStoryImpl(id: string): Promise<Story[]> {
+    if (!isFirebaseConfigured) return [];
+    try {
+      return await getCollection<Story>(`projects/${id}/story`);
+    } catch (error) {
+      console.warn("[firestore] getProjectStory failed:", error);
+      return [];
+    }
+  },
+);
+
+export function getProjectStory(id: string): Promise<Story[]> {
+  return memoizeServer(`firestore:story:${id}`, () =>
+    getProjectStoryImpl(id),
+  );
 }
 
 /** Angular: LikesCommentsService, subcollection `projects/{id}/likes`. */
-export async function getProjectLikes(id: string): Promise<Like[]> {
-  if (!isFirebaseConfigured) return [];
-  try {
-    return await getCollection<Like>(`projects/${id}/likes`);
-  } catch (error) {
-    console.warn("[firestore] getProjectLikes failed:", error);
-    return [];
-  }
+const getProjectLikesImpl = cache(
+  async function getProjectLikesImpl(id: string): Promise<Like[]> {
+    if (!isFirebaseConfigured) return [];
+    try {
+      return await getCollection<Like>(`projects/${id}/likes`);
+    } catch (error) {
+      console.warn("[firestore] getProjectLikes failed:", error);
+      return [];
+    }
+  },
+);
+
+export function getProjectLikes(id: string): Promise<Like[]> {
+  return memoizeServer(`firestore:likes:${id}`, () => getProjectLikesImpl(id));
 }
 
 // Angular LikesCommentsService.getOrderedCommentsData: approved comments.
-export async function getApprovedProjectComments(
-  id: string,
-): Promise<Comment[]> {
-  if (!isFirebaseConfigured) return [];
-  try {
-    const comments = await getCollection<Comment>(`projects/${id}/comments`, [
-      where("approved", "==", true),
-    ]);
-    return comments.sort((a, b) =>
-      (b.dateAdded ?? "").localeCompare(a.dateAdded ?? ""),
-    );
-  } catch (error) {
-    console.warn("[firestore] getApprovedProjectComments failed:", error);
-    return [];
-  }
+const getApprovedProjectCommentsImpl = cache(
+  async function getApprovedProjectCommentsImpl(
+    id: string,
+  ): Promise<Comment[]> {
+    if (!isFirebaseConfigured) return [];
+    try {
+      const comments = await getCollection<Comment>(`projects/${id}/comments`, [
+        where("approved", "==", true),
+      ]);
+      return comments.sort((a, b) =>
+        (b.dateAdded ?? "").localeCompare(a.dateAdded ?? ""),
+      );
+    } catch (error) {
+      console.warn("[firestore] getApprovedProjectComments failed:", error);
+      return [];
+    }
+  },
+);
+
+export function getApprovedProjectComments(id: string): Promise<Comment[]> {
+  return memoizeServer(`firestore:comments:${id}`, () =>
+    getApprovedProjectCommentsImpl(id),
+  );
 }

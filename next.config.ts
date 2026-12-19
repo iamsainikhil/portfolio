@@ -3,6 +3,15 @@ import type { NextConfig } from "next";
 // Apex routing (ex-gateway): rewrites proxy sibling apps under this
 // domain; redirects send the browser to their deployments.
 const nextConfig: NextConfig = {
+  experimental: {
+    // Keep recently visited routes in the client router cache so
+    // returning to a list or re-opening a card does not refetch the
+    // RSC payload (defaults: dynamic 0s, static 5min).
+    staleTimes: {
+      dynamic: 30,
+      static: 300,
+    },
+  },
   images: {
     remotePatterns: [
       // Prismic-hosted article/author images (see blog/next.config.js)

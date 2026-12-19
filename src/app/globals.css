@@ -258,12 +258,12 @@
   mix-blend-mode: normal;
 }
 
-::view-transition-old(main-content) {
-  animation: 0.25s ease-out both fade-out;
-}
-
+/* No fade on the page swap: the snapshot + animation added a visible
+   beat between click and the new page. Nav/brand stay put (above). */
+::view-transition-old(main-content),
 ::view-transition-new(main-content) {
-  animation: 0.25s ease-in 0.1s both fade-in;
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 @keyframes fade-out {

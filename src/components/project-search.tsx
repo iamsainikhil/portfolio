@@ -7,10 +7,14 @@ import { MotionReveal } from "@/components/motion-reveal";
 import { WorkCard } from "@/components/work-card";
 import { PROJECT_EXTRA_TAGS, projectCardTags } from "@/lib/content";
 import type { Project } from "@/lib/firebase/types";
+import { useHashScroll } from "@/lib/use-hash-scroll";
 import { cn } from "@/lib/utils";
 
 // /projects search + tag filter, mirroring BlogSearch (client-side).
 export function ProjectSearch({ projects }: { projects: Project[] }) {
+  // Landing from a project page's "All projects" link carries a
+  // `#project-<id>` hash; scroll back to that card instead of the top.
+  useHashScroll();
   const [query, setQuery] = useState("");
   const [tag, setTag] = useState<string | null>(null);
 

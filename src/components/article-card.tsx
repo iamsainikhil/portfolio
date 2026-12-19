@@ -1,4 +1,7 @@
+"use client";
+
 import { PrismicNextLink } from "@prismicio/next";
+import { useRouteWarmer } from "@/components/prefetch-link";
 import { linkResolver } from "@/lib/prismic/client";
 import {
   articleCategory,
@@ -29,18 +32,30 @@ export function ArticleCard({
   index?: number;
 }) {
   const accent = ACCENTS[index % ACCENTS.length];
+  const warmRoute = useRouteWarmer();
+  const warm = () =>
+    warmRoute(article.uid ? `/blog/${article.uid}` : null);
   const title = articleTitle(article);
   const excerpt = articleExcerpt(article);
 
 
   return (
     <article
+      // Anchor target for the note page's "All notes" back link
+      // (`/blog#note-<uid>`), so returning lands on this card.
+      id={article.uid ? `note-${article.uid}` : undefined}
       data-cursor="Read"
-      className={cn("group relative flex h-full flex-col border-t-2 pt-6", accent.border)}
+      className={cn(
+        "group relative flex h-full scroll-mt-28 flex-col border-t-2 pt-6",
+        accent.border,
+      )}
     >
       <PrismicNextLink
         document={article}
         linkResolver={linkResolver}
+        onMouseEnter={warm}
+        onFocus={warm}
+        prefetch={true}
         aria-hidden="true"
         tabIndex={-1}
         className="absolute inset-0"
@@ -54,7 +69,13 @@ export function ArticleCard({
           accent.hoverTitle,
         )}
       >
-        <PrismicNextLink document={article} linkResolver={linkResolver}>
+        <PrismicNextLink
+          document={article}
+          linkResolver={linkResolver}
+        onMouseEnter={warm}
+        onFocus={warm}
+          prefetch={true}
+        >
           {title || article.uid}
         </PrismicNextLink>
       </h3>
@@ -63,6 +84,9 @@ export function ArticleCard({
           <PrismicNextLink
             document={article}
             linkResolver={linkResolver}
+        onMouseEnter={warm}
+        onFocus={warm}
+            prefetch={true}
             className="block"
           >
             {excerpt}
@@ -72,6 +96,9 @@ export function ArticleCard({
       <PrismicNextLink
         document={article}
         linkResolver={linkResolver}
+        onMouseEnter={warm}
+        onFocus={warm}
+        prefetch={true}
         className="relative z-10 mt-auto inline-flex items-center gap-2 pt-8 text-sm font-semibold text-moss transition hover:text-terracotta"
       >
         Read note

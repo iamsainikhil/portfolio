@@ -1,5 +1,7 @@
+import { cache } from "react";
 import * as prismic from "@prismicio/client";
 import { createPrismicClient, isPrismicConfigured } from "./client";
+import { memoizeServer } from "@/lib/server-memo";
 import type {
   ArticleDocument,
   AuthorDocument,
@@ -8,95 +10,151 @@ import type {
 
 // Prismic queries mirroring blog/pages. Helpers degrade to null/[]
 // on missing config/fetch failure so builds never break on CMS outage.
+//
+// Every getter is wrapped twice: React `cache()` de-dupes identical
+// calls within one request (e.g. `generateMetadata` + page both asking
+// for the article), and `memoizeServer` reuses successful results for
+// 60s across requests in this process. The second layer matters in
+// `next dev`, where Next does not prefetch routes or reuse its data
+// cache, so each card click re-ran every Prismic query. Empty/error
+// results are never memoized (see server-memo.ts).
 
 const articleOrderings: prismic.Ordering[] = [
   { field: "my.article.created", direction: "desc" },
 ];
 
-export async function getArticles(pageSize = 10): Promise<ArticleDocument[]> {
-  if (!isPrismicConfigured) return [];
-  try {
-    const client = createPrismicClient();
-    return await client.getAllByType<ArticleDocument>("article", {
-      orderings: articleOrderings,
-      pageSize,
-    });
-  } catch (error) {
-    console.warn("[prismic] getArticles failed:", error);
-    return [];
-  }
+const getArticlesImpl = cache(
+  async function getArticlesImpl(pageSize = 10): Promise<ArticleDocument[]> {
+    if (!isPrismicConfigured) return [];
+    try {
+      const client = createPrismicClient();
+      return await client.getAllByType<ArticleDocument>("article", {
+        orderings: articleOrderings,
+        pageSize,
+      });
+    } catch (error) {
+      console.warn("[prismic] getArticles failed:", error);
+      return [];
+    }
+  },
+);
+
+export function getArticles(pageSize = 10): Promise<ArticleDocument[]> {
+  return memoizeServer(`prismic:articles:${pageSize}`, () =>
+    getArticlesImpl(pageSize),
+  );
 }
 
 /** Newest `limit` articles. `getAllByType` walks every page, so a pageSize
  * cap there still returns the whole archive; `getByType` honours the cap. */
-export async function getLatestArticles(
-  limit = 3,
-): Promise<ArticleDocument[]> {
-  if (!isPrismicConfigured) return [];
-  try {
-    const client = createPrismicClient();
-    const response = await client.getByType<ArticleDocument>("article", {
-      orderings: articleOrderings,
-      pageSize: limit,
-      page: 1,
-    });
-    return response.results;
-  } catch (error) {
-    console.warn("[prismic] getLatestArticles failed:", error);
-    return [];
-  }
+const getLatestArticlesImpl = cache(
+  async function getLatestArticlesImpl(
+    limit = 3,
+  ): Promise<ArticleDocument[]> {
+    if (!isPrismicConfigured) return [];
+    try {
+      const client = createPrismicClient();
+      const response = await client.getByType<ArticleDocument>("article", {
+        orderings: articleOrderings,
+        pageSize: limit,
+        page: 1,
+      });
+      return response.results;
+    } catch (error) {
+      console.warn("[prismic] getLatestArticles failed:", error);
+      return [];
+    }
+  },
+);
+
+export function getLatestArticles(limit = 3): Promise<ArticleDocument[]> {
+  return memoizeServer(`prismic:latest:${limit}`, () =>
+    getLatestArticlesImpl(limit),
+  );
 }
 
-export async function getArticle(uid: string): Promise<ArticleDocument | null> {
-  if (!isPrismicConfigured) return null;
-  try {
-    const client = createPrismicClient();
-    return await client.getByUID<ArticleDocument>("article", uid);
-  } catch (error) {
-    console.warn("[prismic] getArticle failed:", error);
-    return null;
-  }
+const getArticleImpl = cache(
+  async function getArticleImpl(
+    uid: string,
+  ): Promise<ArticleDocument | null> {
+    if (!isPrismicConfigured) return null;
+    try {
+      const client = createPrismicClient();
+      return await client.getByUID<ArticleDocument>("article", uid);
+    } catch (error) {
+      console.warn("[prismic] getArticle failed:", error);
+      return null;
+    }
+  },
+);
+
+export function getArticle(uid: string): Promise<ArticleDocument | null> {
+  return memoizeServer(`prismic:article:${uid}`, () => getArticleImpl(uid));
 }
 
-export async function getArticleUIDs(): Promise<Array<{ uid: string }>> {
-  const articles = await getArticles(100);
-  return articles
-    .map((article) => ({ uid: article.uid }))
-    .filter((entry): entry is { uid: string } => Boolean(entry.uid));
+const getArticleUIDsImpl = cache(
+  async function getArticleUIDsImpl(): Promise<Array<{ uid: string }>> {
+    const articles = await getArticles(100);
+    return articles
+      .map((article) => ({ uid: article.uid }))
+      .filter((entry): entry is { uid: string } => Boolean(entry.uid));
+  },
+);
+
+export function getArticleUIDs(): Promise<Array<{ uid: string }>> {
+  return memoizeServer("prismic:article-uids", getArticleUIDsImpl);
 }
 
-export async function getArticlesByCategoryUID(
+const getArticlesByCategoryUIDImpl = cache(
+  async function getArticlesByCategoryUIDImpl(
+    categoryUID: string,
+  ): Promise<ArticleDocument[]> {
+    if (!isPrismicConfigured) return [];
+    try {
+      const client = createPrismicClient();
+      const category =
+        await client.getByUID<CategoryDocument>("category", categoryUID);
+      return await client.getAllByType<ArticleDocument>("article", {
+        predicates: [
+          prismic.predicate.at("my.article.categories.category", category.id),
+        ],
+        orderings: articleOrderings,
+      });
+    } catch (error) {
+      console.warn("[prismic] getArticlesByCategoryUID failed:", error);
+      return [];
+    }
+  },
+);
+
+export function getArticlesByCategoryUID(
   categoryUID: string,
 ): Promise<ArticleDocument[]> {
-  if (!isPrismicConfigured) return [];
-  try {
-    const client = createPrismicClient();
-    const category =
-      await client.getByUID<CategoryDocument>("category", categoryUID);
-    return await client.getAllByType<ArticleDocument>("article", {
-      predicates: [
-        prismic.predicate.at("my.article.categories.category", category.id),
-      ],
-      orderings: articleOrderings,
-    });
-  } catch (error) {
-    console.warn("[prismic] getArticlesByCategoryUID failed:", error);
-    return [];
-  }
+  return memoizeServer(`prismic:category:${categoryUID}`, () =>
+    getArticlesByCategoryUIDImpl(categoryUID),
+  );
 }
 
-export async function getArticlesByTag(tag: string): Promise<ArticleDocument[]> {
-  if (!isPrismicConfigured) return [];
-  try {
-    const client = createPrismicClient();
-    return await client.getAllByType<ArticleDocument>("article", {
-      predicates: [prismic.predicate.at("document.tags", [tag])],
-      orderings: articleOrderings,
-    });
-  } catch (error) {
-    console.warn("[prismic] getArticlesByTag failed:", error);
-    return [];
-  }
+const getArticlesByTagImpl = cache(
+  async function getArticlesByTagImpl(
+    tag: string,
+  ): Promise<ArticleDocument[]> {
+    if (!isPrismicConfigured) return [];
+    try {
+      const client = createPrismicClient();
+      return await client.getAllByType<ArticleDocument>("article", {
+        predicates: [prismic.predicate.at("document.tags", [tag])],
+        orderings: articleOrderings,
+      });
+    } catch (error) {
+      console.warn("[prismic] getArticlesByTag failed:", error);
+      return [];
+    }
+  },
+);
+
+export function getArticlesByTag(tag: string): Promise<ArticleDocument[]> {
+  return memoizeServer(`prismic:tag:${tag}`, () => getArticlesByTagImpl(tag));
 }
 
 async function resolveLinkedDocument<T extends prismic.PrismicDocument>(
@@ -115,22 +173,42 @@ async function resolveLinkedDocument<T extends prismic.PrismicDocument>(
 }
 
 /** Resolve an article's `author` link field to the author mega-document. */
-export async function getArticleAuthor(
+const getArticleAuthorImpl = cache(
+  async function getArticleAuthorImpl(
+    article: ArticleDocument,
+  ): Promise<AuthorDocument | null> {
+    return resolveLinkedDocument<AuthorDocument>(article.data.author);
+  },
+);
+
+export function getArticleAuthor(
   article: ArticleDocument,
 ): Promise<AuthorDocument | null> {
-  return resolveLinkedDocument<AuthorDocument>(article.data.author);
+  return memoizeServer(`prismic:author:${article.id}`, () =>
+    getArticleAuthorImpl(article),
+  );
 }
 
 /** Resolve an article's grouped `categories` links to category documents. */
-export async function getArticleCategories(
+const getArticleCategoriesImpl = cache(
+  async function getArticleCategoriesImpl(
+    article: ArticleDocument,
+  ): Promise<CategoryDocument[]> {
+    const resolved = await Promise.all(
+      (article.data.categories ?? []).map((entry) =>
+        entry.category
+          ? resolveLinkedDocument<CategoryDocument>(entry.category)
+          : Promise.resolve(null),
+      ),
+    );
+    return resolved.filter((doc): doc is CategoryDocument => doc !== null);
+  },
+);
+
+export function getArticleCategories(
   article: ArticleDocument,
 ): Promise<CategoryDocument[]> {
-  const resolved = await Promise.all(
-    (article.data.categories ?? []).map((entry) =>
-      entry.category
-        ? resolveLinkedDocument<CategoryDocument>(entry.category)
-        : Promise.resolve(null),
-    ),
+  return memoizeServer(`prismic:categories:${article.id}`, () =>
+    getArticleCategoriesImpl(article),
   );
-  return resolved.filter((doc): doc is CategoryDocument => doc !== null);
 }
