@@ -36,11 +36,16 @@ export function SiteHeader() {
   // Same-page header clicks (e.g. the logo while already home, scrolled
   // down) do not trigger Next's scroll-to-top, which would leave the
   // visitor below the hero. Scroll to the top explicitly in that case.
+  // Any hash left by an earlier anchor click (e.g. #contact) is dropped
+  // so the URL reflects the top of the page again.
   const handleTopClick = (hrefPath: string) =>
     (event: React.MouseEvent) => {
       if (pathname === hrefPath) {
         event.preventDefault();
         setOpen(false);
+        if (window.location.hash) {
+          window.history.replaceState(null, "", hrefPath);
+        }
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
     };
