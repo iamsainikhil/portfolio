@@ -2,11 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
+  AnimatePresence,
   motion,
   useReducedMotion,
   useScroll,
   useSpring,
 } from "motion/react";
+import { ChevronDown } from "lucide-react";
 import type { ExperienceEntry } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
@@ -25,7 +27,39 @@ const PATH_D =
 
 interface WindingTimelineProps {
   items: ExperienceEntry[];
+  /** Home is a collapsible teaser; resume keeps every role open. */
   variant: "home" | "resume";
+}
+
+function ExperienceBullets({
+  bullets,
+  highlight = false,
+}: {
+  bullets: string[];
+  highlight?: boolean;
+}) {
+  return (
+    <ul className="mt-5 max-w-3xl space-y-2.5">
+      {bullets.map((bullet) => (
+        <li
+          key={bullet}
+          className={cn(
+            "flex gap-3 leading-7",
+            highlight ? "text-bone/70" : "text-muted-foreground",
+          )}
+        >
+          <span
+            aria-hidden="true"
+            className={cn(
+              "mt-[13px] h-1.5 w-1.5 shrink-0 rounded-full",
+              highlight ? "bg-sand" : "bg-terracotta",
+            )}
+          />
+          <span>{bullet}</span>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 // Winding-path timeline (Home teaser + Resume full). Scroll draws the
@@ -35,6 +69,18 @@ export function WindingTimeline({ items, variant }: WindingTimelineProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
   const [activated, setActivated] = useState<ReadonlySet<number>>(new Set());
+  // Accordion state for the home teaser: the current role starts open.
+  const [openItems, setOpenItems] = useState<ReadonlySet<number>>(
+    () => new Set(items.length ? [0] : []),
+  );
+
+  const toggle = (index: number) =>
+    setOpenItems((prev) => {
+      const next = new Set(prev);
+      if (next.has(index)) next.delete(index);
+      else next.add(index);
+      return next;
+    });
   // JS animations can't ride CSS tokens — track .dark live instead.
   const [isDark, setIsDark] = useState(false);
 
@@ -123,6 +169,9 @@ export function WindingTimeline({ items, variant }: WindingTimelineProps) {
               ? cardBg
               : dotFills[index % dotFills.length];
           const active = activated.has(index);
+          const open = openItems.has(index);
+          const toggleId = `timeline-toggle-${index}`;
+          const panelId = `timeline-panel-${index}`;
 
           return (
             <motion.article
@@ -222,55 +271,67 @@ export function WindingTimeline({ items, variant }: WindingTimelineProps) {
                 />
 
                 {isHome ? (
-                  <h3 className="font-display text-2xl font-bold text-ink">
-                    {entry.role} · {entry.company}
-                  </h3>
-                ) : (
                   <div>
-                      <div
-                        className={cn(
-                          "mb-3 font-mono text-[10px] uppercase tracking-widest",
-                          highlight ? "text-sand" : "text-muted-foreground",
-                        )}
+                    <h3 className="font-display text-2xl font-bold text-ink">
+                      <button
+                        type="button"
+                        id={toggleId}
+                        aria-expanded={open}
+                        aria-controls={panelId}
+                        onClick={() => toggle(index)}
+                        className="flex w-full items-center justify-between gap-4 text-left"
                       >
-                        {entry.company}
-                      </div>
-                      <h3
-                        className={cn(
-                          "font-display text-3xl font-bold",
-                          !highlight && "text-ink",
-                        )}
-                      >
-                        {entry.role}
-                      </h3>
+                        <span>
+                          {entry.role} at {entry.company}
+                        </span>
+                        <ChevronDown
+                          aria-hidden="true"
+                          className={cn(
+                            "size-5 shrink-0 text-muted-foreground transition-transform duration-300",
+                            open && "rotate-180",
+                          )}
+                        />
+                      </button>
+                    </h3>
+                    <AnimatePresence initial={false}>
+                      {open ? (
+                        <motion.div
+                          key="panel"
+                          id={panelId}
+                          role="region"
+                          aria-labelledby={toggleId}
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{
+                            duration: reducedMotion ? 0 : 0.35,
+                            ease: [0.22, 1, 0.36, 1],
+                          }}
+                          className="overflow-hidden"
+                        >
+                          <ExperienceBullets bullets={entry.bullets} />
+                        </motion.div>
+                      ) : null}
+                    </AnimatePresence>
                   </div>
+                ) : (
+                  <h3
+                    className={cn(
+                      "font-display text-3xl font-bold",
+                      !highlight && "text-ink",
+                    )}
+                  >
+                    {entry.role} at {entry.company}
+                  </h3>
                 )}
 
                 {/* Resume carries the full text as bullets; the Home
                     variant stays a compact teaser (no body copy). */}
                 {variant === "resume" ? (
-                  <ul className="mt-5 max-w-3xl space-y-2.5">
-                    {entry.bullets.map((bullet) => (
-                      <li
-                        key={bullet}
-                        className={cn(
-                          "flex gap-3 leading-7",
-                          highlight
-                            ? "text-bone/70"
-                            : "text-muted-foreground",
-                        )}
-                      >
-                        <span
-                          aria-hidden="true"
-                          className={cn(
-                            "mt-[13px] h-1.5 w-1.5 shrink-0 rounded-full",
-                            highlight ? "bg-sand" : "bg-terracotta",
-                          )}
-                        />
-                        <span>{bullet}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <ExperienceBullets
+                    bullets={entry.bullets}
+                    highlight={highlight}
+                  />
                 ) : null}
               </motion.div>
             </motion.article>

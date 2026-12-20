@@ -232,7 +232,7 @@ export default async function Home() {
           </div>
         </div>
       </section>
-      <section id="resume" className="hidden border-y border-ink/10 bg-gold/10 md:block">
+      <section id="resume" className="border-y border-ink/10 bg-gold/10">
           <div className="mx-auto max-w-7xl px-6 pb-16 pt-12 lg:px-10 lg:pb-20 lg:pt-14">
             <MotionReveal>
               <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
