@@ -19,6 +19,7 @@ import { StackPanels } from "@/components/stack-panels";
 import { SITE } from "@/lib/site";
 import { HeroEyebrow, HeroVisual, Squiggle } from "@/components/decorations";
 import { HeroWebGL } from "@/components/hero-webgl";
+import { ContactSection } from "@/components/contact-section";
 import { MotionReveal } from "@/components/motion-reveal";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -82,7 +83,7 @@ export default async function ResumePage() {
   ];
   const aboutCard = aboutCards[0];
   const resumeUrl = process.env.NEXT_PUBLIC_RESUME_URL || "";
-  const cvHref = resumeUrl || "#resume-download";
+  const cvHref = resumeUrl || `mailto:${SITE.email}?subject=Resume%20request`;
 
   return (
     <>
@@ -379,64 +380,7 @@ export default async function ResumePage() {
           </div>
         </div>
       </section>
-      <section id="resume-download" className="relative overflow-hidden bg-terracotta text-bone">
-        <div className="absolute -right-24 -top-32 h-96 w-96 rounded-full border border-bone/20" aria-hidden="true" />
-        <div className="absolute -bottom-44 left-20 h-96 w-96 rounded-full border border-bone/10" aria-hidden="true" />
-        <div className="relative mx-auto max-w-7xl px-6 py-28 lg:px-10">
-          <MotionReveal>
-            <div className="max-w-3xl">
-              <div className="mb-6 font-mono text-xs uppercase tracking-[.18em] text-bone/70">
-                Next Steps
-              </div>
-              <h2 className="font-display text-6xl font-bold leading-[.9] tracking-[-.07em] sm:text-8xl">
-                Ready to build
-                <br />
-                <span className="font-display text-sand">
-                  together?
-                </span>
-              </h2>
-              <p className="mt-8 max-w-xl text-lg leading-8 text-bone/75">
-                If you’re hiring for Senior or Staff frontend and
-                full-stack roles (or want to talk architecture,
-                experimentation, and AI developer workflows), I’d love to
-                connect.
-              </p>
-              <div className="mt-10 flex flex-wrap gap-4">
-                <Link
-                  href="/#contact"
-                  className={buttonVariants({
-                    className:
-                      "min-h-12 gap-2 rounded-full bg-paper px-6 text-sm font-semibold text-terracotta hover:bg-gold hover:text-bone dark:hover:text-[#140c0a]",
-                  })}
-                >
-                  Contact me
-                  <Mail className="size-4" aria-hidden="true" />
-                </Link>
-                <a
-                  href={resumeUrl || `mailto:${SITE.email}?subject=Resume%20request`}
-                  {...(resumeUrl
-                    ? { target: "_blank", rel: "noopener noreferrer" }
-                    : {})}
-                  className={buttonVariants({
-                    variant: "outline",
-                    className:
-                      "min-h-12 gap-2 rounded-full border-bone/40 bg-transparent px-6 text-sm text-bone hover:border-bone hover:bg-bone/10 hover:text-bone",
-                  })}
-                >
-                  Download Resume
-                  <FileText className="size-4" aria-hidden="true" />
-                </a>
-              </div>
-              {!resumeUrl ? (
-                <p className="mt-5 text-sm text-bone/70">
-                  PDF link activates with the `NEXT_PUBLIC_RESUME_URL`
-                  env var, email works meanwhile.
-                </p>
-              ) : null}
-            </div>
-          </MotionReveal>
-        </div>
-      </section>
+      <ContactSection />
     </>
   );
 }
