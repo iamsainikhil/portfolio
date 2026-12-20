@@ -34,7 +34,7 @@ export async function GET() {
   lines.push("# Sai Nikhil");
   lines.push("");
   lines.push(
-    "> Senior Software Engineer with 8+ years of experience building high-performance, full-stack web applications that deliver measurable growth. Combines architecture leadership (RFCs, ADRs, legacy migrations) with experimentation that lifted trial-to-subscription conversions by 12% and scheduling funnel conversions by 8% at Squarespace. Shipped AI developer tooling of custom commands and agent skills that cut median PR turnaround by roughly 40%. Drives projects end to end, from an early-stage startup to an enterprise platform, and mentors junior engineers.",
+    "> Senior Software Engineer with 9+ years of experience building high-performance, full-stack web applications that deliver measurable growth. Combines architecture leadership (RFCs, ADRs, legacy migrations) with experimentation that lifted trial-to-subscription conversions by 12% and scheduling funnel conversions by 8% at Squarespace. Shipped AI developer tooling of custom commands and agent skills that cut median PR turnaround by roughly 40%. Drives projects end to end, from an early-stage startup to an enterprise platform, and mentors junior engineers.",
   );
   lines.push("");
   lines.push(

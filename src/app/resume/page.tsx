@@ -39,7 +39,7 @@ export default async function ResumePage() {
   // (daily-cached; snapshot fallback in lib/github.ts).
   const STATS = [
     {
-      value: "8+",
+      value: "9+",
       label: "Years shipping production software",
       className: "text-terracotta",
     },
@@ -136,7 +136,7 @@ export default async function ResumePage() {
               centerScript="journey"
               badgeText={
                 <>
-                  8+ years ·
+                  9+ years ·
                   <br />
                   shipped
                 </>

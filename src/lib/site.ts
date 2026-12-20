@@ -8,7 +8,7 @@ export const SITE = {
   /** Default meta description: résumé summary without repeating the
    * name/title already carried by the page title tags. */
   description:
-    "8+ years building high-performance full-stack web apps: architecture leadership, experimentation, and AI tooling from early startup to enterprise scale.",
+    "9+ years building high-performance full-stack web apps: architecture leadership, experimentation, and AI tooling from early startup to enterprise scale.",
   email: "hello@iamsainikhil.com",
   archiveUrl: "https://iamsainikhil.github.io/",
   socials: [

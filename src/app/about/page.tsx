@@ -262,7 +262,7 @@ export default function AboutPage() {
                   Review career &amp; impact
                 </h3>
                 <p className="mt-3 pb-8 text-sm leading-6 text-bone/70">
-                  See 8+ years of frontend architecture, conversion
+                  See 9+ years of frontend architecture, conversion
                   experiments, AI SDLC workflows, and leadership across
                   Squarespace, QOMPLX, and Pepulab.
                 </p>

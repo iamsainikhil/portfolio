@@ -61,7 +61,7 @@ export const RESUME_HERO = {
   titleAccent: "record",
   titleBottom: "of the work.",
   subcopy:
-    "8+ years building scalable web applications, leading frontend architecture, running conversion experiments, and shipping AI-driven developer workflows across Squarespace, QOMPLX, and early-stage startups.",
+    "9+ years building scalable web applications, leading frontend architecture, running conversion experiments, and shipping AI-driven developer workflows across Squarespace, QOMPLX, and early-stage startups.",
 };
 
 /** About hero copy: headline parts + subcopy, wired into about/page.tsx. */
@@ -71,7 +71,7 @@ export const ABOUT_HERO = {
   titleAccent: "impact,",
   titleBottom: "wired to tinker.",
   subcopy:
-    "Full-stack engineer focused on frontend architecture, product experimentation, and AI-driven SDLC workflows. Eight years in, the work still comes down to a clear loop: define intent, design thoughtfully, measure honestly, ship, and refine.",
+    "Full-stack engineer focused on frontend architecture, product experimentation, and AI-driven SDLC workflows. Nine years in, the work still comes down to a clear loop: define intent, design thoughtfully, measure honestly, ship, and refine.",
 };
 
 export const ABOUT_INTRO =
