@@ -1,5 +1,11 @@
 import Link from "next/link";
-import { ArrowDownRight, ArrowUpRight, Layers } from "lucide-react";
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  FileText,
+  Layers,
+  NotebookPen,
+} from "lucide-react";
 import { PROJECTS_HERO } from "@/lib/content";
 import { getProjects } from "@/lib/data/firestore";
 import { MotionReveal } from "@/components/motion-reveal";
@@ -111,7 +117,8 @@ export default async function ProjectsPage() {
                     "min-h-12 gap-2 rounded-full border-ink/20 px-6 text-sm hover:border-moss hover:text-moss",
                 })}
               >
-                Read the blog
+                Read notes
+                <NotebookPen className="size-4" aria-hidden="true" />
               </Link>
               <Link
                 href="/resume"
@@ -121,6 +128,7 @@ export default async function ProjectsPage() {
                 })}
               >
                 View resume
+                <FileText className="size-4" aria-hidden="true" />
               </Link>
             </div>
           </MotionReveal>

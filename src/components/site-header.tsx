@@ -106,7 +106,7 @@ export function SiteHeader() {
                 "hidden min-h-11 rounded-full border-ink/20 px-5 text-sm hover:border-terracotta hover:bg-terracotta hover:text-bone dark:hover:text-[#140c0a] sm:inline-flex",
             })}
           >
-            Let’s connect
+            Contact me
           </Link>
 
           <button
@@ -150,7 +150,7 @@ export function SiteHeader() {
                 href={CONTACT_HREF}
                 className="mt-2 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-terracotta px-5 text-sm font-semibold text-bone transition dark:text-[#140c0a] hover:bg-clay"
               >
-                Let’s connect
+                Contact me
               </Link>
             </div>
           </motion.nav>

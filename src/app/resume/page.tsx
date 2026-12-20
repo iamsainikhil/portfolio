@@ -5,8 +5,9 @@ import {
   Award,
   BadgeCheck,
   Bot,
-  Download,
+  FileText,
   GraduationCap,
+  Mail,
   Route,
   Trophy,
 } from "lucide-react";
@@ -113,7 +114,7 @@ export default async function ResumePage() {
                   })}
                 >
                   Download Resume
-                  <Download className="size-4" />
+                  <FileText className="size-4" aria-hidden="true" />
                 </a>
                 <Link
                   href="/#contact"
@@ -123,7 +124,8 @@ export default async function ResumePage() {
                       "min-h-12 gap-2 rounded-full border-ink/20 px-6 text-sm hover:border-moss hover:text-moss",
                   })}
                 >
-                  Start a conversation
+                  Contact me
+                  <Mail className="size-4" aria-hidden="true" />
                 </Link>
               </div>
             </MotionReveal>
@@ -436,7 +438,8 @@ export default async function ResumePage() {
                       "min-h-12 gap-2 rounded-full bg-paper px-6 text-sm font-semibold text-terracotta hover:bg-gold hover:text-bone dark:hover:text-[#140c0a]",
                   })}
                 >
-                  Get in touch
+                  Contact me
+                  <Mail className="size-4" aria-hidden="true" />
                 </Link>
                 <a
                   href={resumeUrl || `mailto:${SITE.email}?subject=Resume%20request`}
@@ -450,7 +453,7 @@ export default async function ResumePage() {
                   })}
                 >
                   Download Resume
-                  <Download className="size-4" />
+                  <FileText className="size-4" aria-hidden="true" />
                 </a>
               </div>
               {!resumeUrl ? (

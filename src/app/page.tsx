@@ -2,6 +2,7 @@ import Link from "next/link";
 import {
   ArrowDownRight,
   CodeXml,
+  FileText,
   Mail,
 } from "lucide-react";
 import { getProjects } from "@/lib/data/firestore";
@@ -28,7 +29,7 @@ export default async function Home() {
     getLatestArticles(3),
   ]);
 
-  const resumeHref = process.env.NEXT_PUBLIC_RESUME_URL || "/resume";
+  const resumeHref = "/resume";
 
   return (
     <>
@@ -74,14 +75,15 @@ export default async function Home() {
                 <ArrowDownRight className="size-4" />
               </Link>
               <Link
-                href="/blog"
+                href={resumeHref}
                 className={buttonVariants({
                   variant: "outline",
                   className:
                     "min-h-12 gap-2 rounded-full border-ink/20 px-6 text-sm hover:border-moss hover:text-moss",
                 })}
               >
-                Read my notes
+                Resume
+                <FileText className="size-4" aria-hidden="true" />
               </Link>
             </div>
           </MotionReveal>
@@ -220,7 +222,7 @@ export default async function Home() {
                 href="/#contact"
                 className="mt-9 inline-flex items-center gap-1.5 border-b border-gold pb-2 text-sm text-sand transition hover:text-bone"
               >
-                Start a conversation
+                Contact me
               </Link>
             </div>
           </MotionReveal>
@@ -257,6 +259,7 @@ export default async function Home() {
                   })}
                 >
                   Resume
+                  <FileText className="size-4" aria-hidden="true" />
                 </Link>
               </div>
             </MotionReveal>
@@ -271,7 +274,7 @@ export default async function Home() {
           <MotionReveal>
             <div className="relative z-10 max-w-2xl">
               <div className="mb-6 font-mono text-xs uppercase tracking-[.18em] text-bone/70">
-                Get in Touch
+                Let’s work together
               </div>
               <h2 className="font-display text-6xl font-bold leading-[.9] tracking-[-.065em] sm:text-8xl">
                 Let’s build
@@ -308,7 +311,7 @@ export default async function Home() {
           <MotionReveal delay={0.15}>
             <div className="relative z-10 rounded-[2rem] bg-paper p-7 text-ink shadow-xl dark:shadow-[0_18px_45px_rgba(0,0,0,0.5)] lg:p-9">
               <div className="mb-6 font-mono text-xs uppercase tracking-[.18em] text-terracotta">
-                Send a note
+                Start a conversation
               </div>
               <ContactForm />
             </div>

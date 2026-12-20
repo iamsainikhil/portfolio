@@ -79,6 +79,7 @@ export default function AboutPage() {
                   })}
                 >
                   View resume
+                  <FileText className="size-4" aria-hidden="true" />
                 </Link>
               </div>
             </MotionReveal>
