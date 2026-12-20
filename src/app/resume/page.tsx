@@ -31,6 +31,16 @@ export const metadata: Metadata = {
     "Resume of Sai Nikhil, Senior Software Engineer. Experience at Squarespace and QOMPLX, skills, education, and awards.",
 };
 
+// Presentation config for the Recognition & Highlights list, matched
+// to AWARDS by index.
+const AWARD_ICONS = [Award, Trophy, Bot, GraduationCap] as const;
+const AWARD_ACCENTS = [
+  "text-clay",
+  "text-gold",
+  "text-terracotta",
+  "text-moss",
+] as const;
+
 export default async function ResumePage() {
   const [aboutCards, github] = await Promise.all([
     getAboutCards(),
@@ -321,90 +331,51 @@ export default async function ResumePage() {
             </div>
           </MotionReveal>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            <MotionReveal>
-              <article className="h-full rounded-[1.75rem] border border-ink/10 bg-paper p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
-                <div className="mb-10 flex items-center justify-between">
-                  <span className="font-mono text-xs text-terracotta">01</span>
-                  <Award className="size-6 text-clay" aria-hidden="true" />
-                </div>
-                <div className="font-mono text-[10px] uppercase tracking-widest text-terracotta">
-                  {AWARDS[0].meta}
-                </div>
-                <h3 className="mt-3 font-display text-2xl font-bold text-ink">
-                  {AWARDS[0].title}
-                </h3>
-                <p className="mt-4 text-sm leading-6 text-muted-foreground">
-                  {AWARDS[0].copy}
-                </p>
-              </article>
-            </MotionReveal>
-
-            <MotionReveal delay={0.08}>
-              <article className="h-full rounded-[1.75rem] border border-ink/10 bg-paper p-7 text-ink shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
-                <div className="mb-10 flex items-center justify-between">
-                  <span className="font-mono text-xs text-clay">02</span>
-                  <Trophy className="size-6 text-gold" aria-hidden="true" />
-                </div>
-                <div className="font-mono text-[10px] uppercase tracking-widest text-terracotta">
-                  {AWARDS[1].meta}
-                </div>
-                <h3 className="mt-3 font-display text-2xl font-bold">
-                  {AWARDS[1].title}
-                </h3>
-                <p className="mt-4 text-sm leading-6 text-muted-foreground">
-                  {AWARDS[1].copy}
-                </p>
-              </article>
-            </MotionReveal>
-
-            <MotionReveal delay={0.16}>
-              <article className="h-full rounded-[1.75rem] border border-ink/10 bg-paper p-7 text-ink shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
-                <div className="mb-10 flex items-center justify-between">
-                  <span className="font-mono text-xs text-terracotta">03</span>
-                  <Bot className="size-6 text-terracotta" aria-hidden="true" />
-                </div>
-                <div className="font-mono text-[10px] uppercase tracking-widest text-terracotta">
-                  {AWARDS[2].meta}
-                </div>
-                <h3 className="mt-3 font-display text-2xl font-bold">
-                  {AWARDS[2].title}
-                </h3>
-                <p className="mt-4 text-sm leading-6 text-muted-foreground">
-                  {AWARDS[2].copy}
-                </p>
-              </article>
-            </MotionReveal>
-
-            <MotionReveal delay={0.24}>
-              <article className="h-full rounded-[1.75rem] border border-ink/10 bg-paper p-7 text-ink shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
-                <div className="mb-10 flex items-center justify-between">
-                  <span className="font-mono text-xs text-clay">04</span>
-                  <GraduationCap
-                    className="size-6 text-moss"
-                    aria-hidden="true"
-                  />
-                </div>
-                <div className="font-mono text-[10px] uppercase tracking-widest text-terracotta">
-                  {AWARDS[3].meta}
-                </div>
-                <h3 className="mt-3 font-display text-2xl font-bold">
-                  {AWARDS[3].title}
-                </h3>
-                <p className="mt-4 text-sm leading-6 text-muted-foreground">
-                  {AWARDS[3].copy}
-                </p>
-                <a
-                  href="https://scholar.google.com/citations?user=2XPiJxgAAAAJ"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-terracotta transition hover:text-clay"
-                >
-                  View on Google Scholar
-                  <ArrowUpRight className="size-4" aria-hidden="true" />
-                </a>
-              </article>
-            </MotionReveal>
+          <div className="border-t border-ink/15">
+            {AWARDS.map((award, index) => {
+              const Icon = AWARD_ICONS[index % AWARD_ICONS.length];
+              return (
+                <MotionReveal key={award.title} delay={index * 0.06}>
+                  <article className="grid items-start gap-5 border-b border-ink/15 py-8 md:grid-cols-[1.1fr_1.15fr] md:gap-10 md:py-10">
+                    <div className="flex items-start gap-4">
+                      <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-paper shadow-sm">
+                        <Icon
+                          className={cn(
+                            "size-5",
+                            AWARD_ACCENTS[index % AWARD_ACCENTS.length],
+                          )}
+                          aria-hidden="true"
+                        />
+                      </span>
+                      <div>
+                        <div className="font-mono text-[10px] uppercase tracking-widest text-terracotta">
+                          {award.meta}
+                        </div>
+                        <h3 className="mt-3 font-display text-2xl font-bold leading-tight text-ink">
+                          {award.title}
+                        </h3>
+                      </div>
+                    </div>
+                    <div>
+                      <p className="text-sm leading-7 text-muted-foreground">
+                        {award.copy}
+                      </p>
+                      {award.link ? (
+                        <a
+                          href={award.link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-terracotta transition hover:text-clay"
+                        >
+                          {award.link.label}
+                          <ArrowUpRight className="size-4" aria-hidden="true" />
+                        </a>
+                      ) : null}
+                    </div>
+                  </article>
+                </MotionReveal>
+              );
+            })}
           </div>
         </div>
       </section>

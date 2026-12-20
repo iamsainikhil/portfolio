@@ -212,6 +212,7 @@ interface AwardEntry {
   title: string;
   meta: string;
   copy: string;
+  link?: { label: string; href: string };
 }
 
 /** Awards & honors from the resume. */
@@ -235,6 +236,10 @@ export const AWARDS: AwardEntry[] = [
     title: "Peer-Reviewed Publications",
     meta: "Research · Published",
     copy: "Co-authored an algorithm simulating spatial fold change of cell signaling in Discrete Mathematics, Algorithms and Applications (2022) and a systematic blockchain security review at the University of Cincinnati (2019).",
+    link: {
+      label: "View on Google Scholar",
+      href: "https://scholar.google.com/citations?user=2XPiJxgAAAAJ",
+    },
   },
 ];
 
