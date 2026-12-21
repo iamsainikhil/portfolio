@@ -7,14 +7,15 @@
 ## What's here
 
 - **Home** — WebGL hero, selected projects, the “How I Build” sage band
-  with an animated Spec → Ship loop, latest notes, career timeline
-  (≥md), and a working contact form
+  with an animated Spec → Ship loop, latest notes, an accordion career
+  timeline, and a working contact form
 - **Projects** — search + tag filters over live project cards with
   scrollable full-page screenshots; each project has a detail page with
-  its story, likes, and approved comments
+  its story, emoji reactions, and moderated comments
 - **Blog (Notes)** — posts from Prismic with search, tag filters, a
-  featured guide, category/tag archives, an RSS feed (`/feed.xml`), a
-  reading-progress ribbon, and a completion confetti burst
+  featured guide, category/tag archives, an RSS feed (`/feed.xml`),
+  reactions and a comment form on each note, a reading-progress ribbon,
+  and a completion confetti burst
 - **About** — the short version beside an interactive “Tinkerer
   Workbench” (filterable homelab/life inventory), closing with
   Where-to-next cards
@@ -44,8 +45,9 @@ that persists to `localStorage`.
 | Framework | Next.js 16 (App Router), React 19, TypeScript |
 | Styling | Tailwind CSS v4, shadcn/ui (Base UI primitives) |
 | Motion | Motion (`motion/react`), React Three Fiber + Three.js (hero), `lottie-react` (404 page) |
-| Content | Firebase/Firestore (projects, contact), Prismic (blog posts) |
-| Icons | Lucide, Simple Icons (tech brand logos) |
+| Content | Firebase/Firestore (projects, reactions, comments, contact), Prismic (blog posts) |
+| Avatars | DiceBear (local style definitions from `@dicebear/styles`) |
+| Icons | Lucide, Simple Icons (tech brand logos), Twemoji (reaction images) |
 | Fonts | Satoshi (display + body) via Fontshare; Fira Code (mono, ligatures) self-hosted via `next/font` |
 | Hosting | Vercel |
 
@@ -77,6 +79,7 @@ same values in Vercel for production.
 | `PRISMIC_ACCESS_TOKEN` | Server-only Prismic token (leave empty for a public repository) |
 | `NEXT_PUBLIC_SITE_URL` | Canonical site URL used for metadata |
 | `NEXT_PUBLIC_RESUME_URL` | Optional direct link to the hosted CV; download buttons fall back to email when unset |
+| `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` | Optional reCAPTCHA v3 site key for Firebase App Check; App Check is skipped when empty |
 
 The `NEXT_PUBLIC_FIREBASE_*` values are public client identifiers, not
 secrets, but they live in env so they can differ per environment.
@@ -89,9 +92,16 @@ so the site builds and renders before any backend is configured.
 
 - `about-card` — education/role cards on About and Résumé
 - `projects` — projects shown across the site (`display == true`),
-  each with `projects/{id}/story`, `projects/{id}/likes` and approved
-  `projects/{id}/comments` subcollections
+  each with a `projects/{id}/story` subcollection
+- `reactions` — emoji counts per project or note, as a `counts` map
+- `comments` — every new comment across projects and notes
+  (`pagePath`, `approved: false` until moderated)
 - `contact` — write-only collection behind the contact form
+
+Legacy approved comments under `projects/{id}/comments` and
+`articles/{uid}/comments` still render. The moderation workflow and
+Firestore rules are documented in
+[`docs/firebase-engagement.md`](docs/firebase-engagement.md).
 
 **Prismic** (`src/lib/prismic/`)
 
@@ -108,7 +118,8 @@ so the site builds and renders before any backend is configured.
 src/
   app/            Routes: home, about, resume, projects, blog, feed, sitemap, manifest, 404 (not-found)
   components/     Header/footer/cursor, hero visuals, build loop, workbench,
-                  timelines, search/filter listings, Prismic slice renderer, ui/
+                  timelines, engagement (reactions, comments, avatar
+                  picker), search/filter listings, Prismic slice renderer, ui/
   lib/
     data/         Firestore server queries
     prismic/      Prismic client, queries, and document types
@@ -118,6 +129,7 @@ src/
 public/
   404-error.json  Lottie animation for the 404 page (shared with short-links/qr-canvas)
   tech/           Self-hosted brand logos (Simple Icons CDN gaps)
+  reactions/      Twemoji SVGs for the reaction cluster
   logo-lockup*.svg, avatar.png, og-image.png   Brand assets
 ```
 
