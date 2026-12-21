@@ -9,6 +9,7 @@ import {
   where,
   type QueryConstraint,
 } from "firebase/firestore";
+import { commentAvatar } from "@/lib/avatar";
 import { db, isFirebaseConfigured } from "@/lib/firebase/client";
 import { memoizeServer } from "@/lib/server-memo";
 import type {
@@ -190,9 +191,12 @@ const getApprovedCommentsImpl = cache(
     for (const comment of [...legacy, ...current]) {
       if (comment.approved) byId.set(comment.id ?? comment.message, comment);
     }
-    return [...byId.values()].sort((a, b) =>
-      (b.dateAdded ?? "").localeCompare(a.dateAdded ?? ""),
-    );
+    // Avatars are generated here on the server and passed down as data
+    // URIs, so the client bundle never imports DiceBear definitions
+    // just to render the comment list.
+    return [...byId.values()]
+      .sort((a, b) => (b.dateAdded ?? "").localeCompare(a.dateAdded ?? ""))
+      .map((comment) => ({ ...comment, avatarUrl: commentAvatar(comment) }));
   },
 );
 

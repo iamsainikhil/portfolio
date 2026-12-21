@@ -1,15 +1,27 @@
-import { Avatar, Style } from "@dicebear/core";
-import avataaarsNeutralDefinition from "@dicebear/styles/avataaars-neutral.json";
-import botttsDefinition from "@dicebear/styles/bottts.json";
+import { Avatar, OptionsDescriptor, Style } from "@dicebear/core";
+import gaze3dDefinition from "@dicebear/styles/gaze-3d.json";
+import initialFaceDefinition from "@dicebear/styles/initial-face.json";
+import moodsDefinition from "@dicebear/styles/moods.json";
 import notionistsDefinition from "@dicebear/styles/notionists.json";
 import pixelArtDefinition from "@dicebear/styles/pixel-art.json";
 import thumbsDefinition from "@dicebear/styles/thumbs.json";
+import {
+  parseAvatarOptions,
+  type AvatarOptions,
+} from "@/lib/avatar-options";
+
+export {
+  parseAvatarOptions,
+  serializeAvatarOptions,
+  type AvatarOptions,
+} from "@/lib/avatar-options";
 
 const STYLE_DEFINITIONS = {
   notionists: notionistsDefinition,
-  "avataaars-neutral": avataaarsNeutralDefinition,
   thumbs: thumbsDefinition,
-  bottts: botttsDefinition,
+  "gaze-3d": gaze3dDefinition,
+  "initial-face": initialFaceDefinition,
+  moods: moodsDefinition,
   "pixel-art": pixelArtDefinition,
 };
 
@@ -17,9 +29,10 @@ export type AvatarStyleKey = keyof typeof STYLE_DEFINITIONS;
 
 export const AVATAR_STYLES: Record<AvatarStyleKey, { label: string }> = {
   notionists: { label: "Notionists" },
-  "avataaars-neutral": { label: "Avataaars" },
   thumbs: { label: "Thumbs" },
-  bottts: { label: "Bottts" },
+  "gaze-3d": { label: "Gaze 3D" },
+  "initial-face": { label: "Initial Face" },
+  moods: { label: "Moods" },
   "pixel-art": { label: "Pixel" },
 };
 
@@ -43,6 +56,73 @@ function styleFor(key: AvatarStyleKey): Style<unknown> {
   return style;
 }
 
+/** Named animation moves a style offers (empty when it is static). */
+export function avatarAnimationNames(key: AvatarStyleKey): string[] {
+  return [...styleFor(key).animationNames()];
+}
+
+function optionLabel(key: string): string {
+  const spaced = key.replace(/([A-Z])/g, " $1").toLowerCase().trim();
+  return spaced.charAt(0).toUpperCase() + spaced.slice(1);
+}
+
+export interface AvatarVariantField {
+  key: string;
+  label: string;
+  values: string[];
+}
+
+/** Per-feature variant choices for a style (eyes, hair, mouth, ...),
+ * excluding global enums. Drives the playground-style pickers. */
+export function avatarVariantFields(
+  key: AvatarStyleKey,
+): AvatarVariantField[] {
+  const descriptor = new OptionsDescriptor(styleFor(key)).toJSON();
+  const fields: AvatarVariantField[] = [];
+  for (const [fieldKey, field] of Object.entries(descriptor)) {
+    if (field.type !== "enum" || !field.list) continue;
+    if (/^(flip|tags)$/.test(fieldKey) || /Color(Fill|Order)$/.test(fieldKey)) {
+      continue;
+    }
+    fields.push({
+      key: fieldKey,
+      label: optionLabel(fieldKey),
+      values: [...field.values],
+    });
+  }
+  return fields;
+}
+
+export interface AvatarColorField {
+  key: string;
+  label: string;
+  /** Hex values without #, in definition order. */
+  palette: string[];
+}
+
+/** Color choices for a style other than background (handled separately
+ * with the site palette). */
+export function avatarColorFields(key: AvatarStyleKey): AvatarColorField[] {
+  const style = styleFor(key);
+  const descriptor = new OptionsDescriptor(style).toJSON();
+  const colors = style.colors();
+  const fields: AvatarColorField[] = [];
+  for (const fieldKey of Object.keys(descriptor)) {
+    if (!/Color$/.test(fieldKey) || fieldKey === "backgroundColor") continue;
+    const base = fieldKey.slice(0, -"Color".length).toLowerCase();
+    const palette: string[] = [];
+    for (const [colorName, color] of colors) {
+      if (colorName.toLowerCase() === base) {
+        palette.push(
+          ...color.values().map((value) => value.replace(/^#/, "")),
+        );
+      }
+    }
+    fields.push({ key: fieldKey, label: optionLabel(fieldKey), palette });
+  }
+  return fields;
+}
+
 // Palette pulled from the site tokens (DiceBear wants hex without #).
 export const AVATAR_BACKGROUNDS = [
   "e8dfd0",
@@ -52,33 +132,6 @@ export const AVATAR_BACKGROUNDS = [
   "d9cbb8",
 ];
 
-export type AvatarOptions = Record<string, string | number>;
-
-/** Parse the stored `key=value&...` option string. Values come from
- * clients, so unknown shapes are dropped and lengths are capped. */
-export function parseAvatarOptions(value?: string | null): AvatarOptions {
-  if (!value) return {};
-  const options: AvatarOptions = {};
-  for (const [key, raw] of new URLSearchParams(value)) {
-    if (!/^[a-zA-Z]{1,40}$/.test(key)) continue;
-    if (/probability/i.test(key)) {
-      const number = Number(raw);
-      if (Number.isFinite(number)) {
-        options[key] = Math.max(0, Math.min(100, Math.round(number)));
-      }
-    } else {
-      options[key] = raw.slice(0, 40);
-    }
-  }
-  return options;
-}
-
-export function serializeAvatarOptions(options: AvatarOptions): string {
-  return new URLSearchParams(
-    Object.entries(options).map(([key, value]) => [key, String(value)]),
-  ).toString();
-}
-
 /** Deterministic avatar data URI. The seed can be user input, so keep
  * only letters, numbers, spaces, hyphens, and apostrophes. */
 export function avatarDataUri(
@@ -87,18 +140,45 @@ export function avatarDataUri(
   optionsString = "",
 ): string {
   const safeSeed = seed.replace(/[^\p{L}\p{N}\s'-]/gu, "").trim() || "?";
-  // DiceBear expects arrays for list options, numbers for probabilities.
+  const style = styleFor(styleKey);
+  // DiceBear expects arrays for list options, numbers for probabilities,
+  // and real booleans for animation switches. Stored list values are
+  // comma-separated (`eyesVariant=happy,round,tall`), so split them.
   const custom: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(
     parseAvatarOptions(optionsString),
   )) {
-    custom[key] = typeof value === "number" ? value : [value];
+    if (/animation$/i.test(key) && (value === "true" || value === "false")) {
+      custom[key] = value === "true";
+    } else if (typeof value === "number") {
+      custom[key] = value;
+    } else {
+      custom[key] = value
+        .split(",")
+        .map((part) => part.trim())
+        .filter(Boolean);
+    }
   }
-  return new Avatar(styleFor(styleKey), {
-    seed: safeSeed,
-    backgroundColor: AVATAR_BACKGROUNDS,
-    ...custom,
-  }).toDataUri();
+  // Animated styles play by default; an explicit stored `animation`
+  // option (from the picker toggle) always wins.
+  if (style.hasAnimations() && !("animation" in custom)) {
+    custom.animation = true;
+  }
+  try {
+    return new Avatar(style, {
+      seed: safeSeed,
+      backgroundColor: AVATAR_BACKGROUNDS,
+      ...custom,
+    }).toDataUri();
+  } catch (error) {
+    // A hand-edited or outdated options string must never break the
+    // page: fall back to the plain seed rendering.
+    console.warn("[avatar] invalid options, falling back:", error);
+    return new Avatar(style, {
+      seed: safeSeed,
+      backgroundColor: AVATAR_BACKGROUNDS,
+    }).toDataUri();
+  }
 }
 
 // The site owner's avatar, matching the DiceBear playground config
@@ -125,12 +205,20 @@ function ownerAvatar(): string {
 
 // Stable per-seed style choice for comments whose stored style is
 // missing or no longer offered, so old comments keep a varied look.
+// A fixed subset (not every offered style), so adding styles never
+// reshuffles legacy avatars.
+const FALLBACK_STYLE_KEYS: AvatarStyleKey[] = [
+  "notionists",
+  "thumbs",
+  "pixel-art",
+];
+
 function fallbackStyle(seed: string): AvatarStyleKey {
   let hash = 0;
   for (const char of seed) {
     hash = (hash * 31 + (char.codePointAt(0) ?? 0)) >>> 0;
   }
-  return AVATAR_STYLE_KEYS[hash % AVATAR_STYLE_KEYS.length];
+  return FALLBACK_STYLE_KEYS[hash % FALLBACK_STYLE_KEYS.length];
 }
 
 /** Avatar for a stored comment. Legacy docs (no style) and docs that

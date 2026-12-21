@@ -1,18 +1,25 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { doc, serverTimestamp, setDoc } from "firebase/firestore";
+import { useEffect, useRef, useState } from "react";
+import {
+  collection,
+  doc,
+  onSnapshot,
+  query,
+  serverTimestamp,
+  setDoc,
+  where,
+} from "firebase/firestore";
 import { Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import {
-  commentAvatar,
   serializeAvatarOptions,
   type AvatarOptions,
-  type AvatarStyleKey,
-} from "@/lib/avatar";
+} from "@/lib/avatar-options";
+import type { AvatarStyleKey } from "@/lib/avatar";
 import { AvatarPicker } from "@/components/avatar-picker";
 import { timestampDocId } from "@/lib/doc-id";
 import { db, isFirebaseConfigured } from "@/lib/firebase/client";
@@ -23,6 +30,28 @@ const MIN_SUBMIT_MS = 4000;
 // One comment per browser per minute.
 const COOLDOWN_MS = 60_000;
 const COOLDOWN_KEY = "last-comment";
+
+function toComment(
+  id: string,
+  data: Record<string, unknown>,
+): Comment {
+  const rawDate = data.dateAdded as
+    | { toDate?: () => Date }
+    | string
+    | null
+    | undefined;
+  const dateAdded =
+    rawDate && typeof rawDate === "object" && typeof rawDate.toDate === "function"
+      ? rawDate.toDate().toISOString()
+      : typeof rawDate === "string"
+        ? rawDate
+        : null;
+  // Drop any stored avatarUrl: legacy docs point at the old site's
+  // avatar files. Server-rendered comments carry a freshly generated
+  // avatarUrl, which publish() below carries over by id.
+  const { avatarUrl: _storedAvatarUrl, ...rest } = data;
+  return { ...rest, id, dateAdded } as Comment;
+}
 
 function formatDate(value?: string | null): string {
   if (!value) return "";
@@ -36,8 +65,9 @@ function formatDate(value?: string | null): string {
       });
 }
 
-// Shared comments block for project and note pages. Comments land in
-// `<path>/comments` with approved: false and only render after moderation.
+// Shared comments block for project and note pages. New comments land
+// in the top-level `comments` collection with approved: false and only
+// render after moderation. Approved comments update live via listeners.
 export function CommentSection({
   path,
   comments,
@@ -57,7 +87,132 @@ export function CommentSection({
   // null means "derive the seed from the name until shuffled".
   const [avatarSeed, setAvatarSeed] = useState<string | null>(null);
   const [avatarOptions, setAvatarOptions] = useState<AvatarOptions>({});
+  // Initial Face shows the first letter of its seed, so prefix the seed
+  // with the typed name: the letter follows the name while a chosen
+  // look suffix still changes the face variant.
+  const effectiveAvatarSeed =
+    avatarStyle === "initial-face"
+      ? avatarSeed
+        ? `${namePreview.trim() || "You"}-${avatarSeed}`
+        : null
+      : avatarSeed;
   const mountedAt = useRef(Date.now());
+  // Live approved comments replace the server-rendered list once both
+  // snapshot sources have reported, so approvals appear without a
+  // refresh instead of waiting out the page cache.
+  const [liveComments, setLiveComments] = useState<Comment[] | null>(null);
+  // Avatars for live comments arrive without a server-generated URL, so
+  // they are generated after lazily loading DiceBear (only then, never
+  // in the initial bundle). Server-rendered comments carry avatarUrl.
+  const [liveAvatarUrls, setLiveAvatarUrls] = useState<
+    Record<string, string>
+  >({});
+  // Server-generated avatars by comment id, carried over when the live
+  // listener republishes the same comments without one.
+  const ssrAvatarByIdRef = useRef(
+    new Map(
+      comments
+        .filter((comment) => comment.id && comment.avatarUrl)
+        .map((comment) => [comment.id as string, comment.avatarUrl as string]),
+    ),
+  );
+
+  useEffect(() => {
+    const missing = (liveComments ?? []).filter(
+      (comment) => comment.id && !comment.avatarUrl,
+    );
+    if (!missing.length) return;
+    let cancelled = false;
+    void import("@/lib/avatar").then((mod) => {
+      if (cancelled) return;
+      setLiveAvatarUrls((prev) => {
+        const next = { ...prev };
+        for (const comment of missing) {
+          if (comment.id && !next[comment.id]) {
+            next[comment.id] = mod.commentAvatar(comment);
+          }
+        }
+        return next;
+      });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [liveComments]);
+
+  useEffect(() => {
+    if (!db) return;
+    let legacy: Comment[] = [];
+    let current: Comment[] = [];
+    let legacyReady = false;
+    let currentReady = false;
+
+    const publish = () => {
+      if (!legacyReady || !currentReady) return;
+      const byId = new Map<string, Comment>();
+      for (const comment of [...legacy, ...current]) {
+        const ssrAvatarUrl = comment.id
+          ? ssrAvatarByIdRef.current.get(comment.id)
+          : undefined;
+        byId.set(comment.id ?? comment.message, {
+          ...comment,
+          ...(ssrAvatarUrl ? { avatarUrl: ssrAvatarUrl } : {}),
+        });
+      }
+      setLiveComments(
+        [...byId.values()].sort((a, b) =>
+          (b.dateAdded ?? "").localeCompare(a.dateAdded ?? ""),
+        ),
+      );
+    };
+
+    const listen = (
+      liveQuery: ReturnType<typeof query>,
+      onReady: (docs: Comment[]) => void,
+    ) =>
+      onSnapshot(
+        liveQuery,
+        (snap) => {
+          onReady(
+            snap.docs.map((d) =>
+              toComment(d.id, d.data() as Record<string, unknown>),
+            ),
+          );
+          publish();
+        },
+        (error) => {
+          console.warn("[comments] listener failed:", error);
+          onReady([]);
+          publish();
+        },
+      );
+
+    const unsubscribeLegacy = listen(
+      query(collection(db, path, "comments"), where("approved", "==", true)),
+      (docs) => {
+        legacy = docs;
+        legacyReady = true;
+      },
+    );
+    const unsubscribeCurrent = listen(
+      query(
+        collection(db, "comments"),
+        where("pagePath", "==", path),
+        where("approved", "==", true),
+      ),
+      (docs) => {
+        current = docs;
+        currentReady = true;
+      },
+    );
+
+    return () => {
+      unsubscribeLegacy();
+      unsubscribeCurrent();
+    };
+  }, [path]);
+
+  const displayedComments = liveComments ?? comments;
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -120,7 +275,13 @@ export function CommentSection({
         approved: false,
         dateAdded: serverTimestamp(),
         avatarStyle,
-        avatarSeed: (avatarSeed || name).slice(0, 80),
+        avatarSeed: (
+          avatarStyle === "initial-face"
+            ? avatarSeed
+              ? `${name}-${avatarSeed}`
+              : name
+            : avatarSeed || name
+        ).slice(0, 80),
         avatarOptions: serializeAvatarOptions(avatarOptions),
       });
       try {
@@ -145,13 +306,13 @@ export function CommentSection({
         id="comments-heading"
         className="border-b border-ink/15 pb-4 font-display text-2xl font-bold text-ink"
       >
-        {comments.length} {comments.length === 1 ? "Comment" : "Comments"}
+        {displayedComments.length} {displayedComments.length === 1 ? "Comment" : "Comments"}
       </h2>
 
       <div className="mt-6 flex gap-4">
         <AvatarPicker
           styleKey={avatarStyle}
-          seed={avatarSeed}
+          seed={effectiveAvatarSeed}
           name={namePreview}
           options={avatarOptions}
           onStyleChange={(key) => {
@@ -160,6 +321,9 @@ export function CommentSection({
             setAvatarOptions({});
           }}
           onSeedChange={setAvatarSeed}
+          onShuffle={() =>
+            setAvatarSeed(Math.random().toString(36).slice(2, 10))
+          }
           onOptionChange={(key, value) =>
             setAvatarOptions((current) => {
               const next = { ...current };
@@ -273,18 +437,31 @@ export function CommentSection({
         </div>
       </div>
 
-      {comments.length ? (
+      {displayedComments.length ? (
         <ul className="mt-10 grid gap-8">
-          {comments.map((comment) => (
+          {displayedComments.map((comment) => {
+            const avatarSrc =
+              comment.avatarUrl ??
+              (comment.id ? liveAvatarUrls[comment.id] : undefined);
+            return (
             <li key={comment.id} className="flex gap-4">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={commentAvatar(comment)}
-                alt=""
-                width={36}
-                height={36}
-                className="size-9 shrink-0 rounded-full"
-              />
+              {avatarSrc ? (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  src={avatarSrc}
+                  alt=""
+                  width={36}
+                  height={36}
+                  className="size-9 shrink-0 rounded-full"
+                />
+              ) : (
+                <span
+                  aria-hidden="true"
+                  className="flex size-9 shrink-0 items-center justify-center rounded-full bg-moss/10 font-display text-sm font-bold text-moss"
+                >
+                  {(comment.name?.trim().charAt(0) || "?").toUpperCase()}
+                </span>
+              )}
               <div className="min-w-0">
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                   <span className="font-semibold text-ink">
@@ -301,7 +478,8 @@ export function CommentSection({
                 </p>
               </div>
             </li>
-          ))}
+            );
+          })}
         </ul>
       ) : null}
     </section>

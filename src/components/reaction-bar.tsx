@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
-import { doc, runTransaction } from "firebase/firestore";
+import { doc, getDoc, onSnapshot, runTransaction } from "firebase/firestore";
 import { db } from "@/lib/firebase/client";
 import { REACTIONS } from "@/lib/engagement";
 import { cn } from "@/lib/utils";
@@ -60,7 +60,29 @@ export function ReactionBar({
   const [counts, setCounts] = useState(initialCounts);
   const [selected, setSelected] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
+  const busyRef = useRef(false);
   const cleanedRef = useRef(false);
+
+  // Live counts: approvals and other visitors' reactions appear without
+  // a refresh. Snapshots are ignored while our own transaction is in
+  // flight (optimistic state is ahead of the server until it commits);
+  // react() re-syncs with a getDoc once it settles.
+  useEffect(() => {
+    if (!db) return;
+    const unsubscribe = onSnapshot(
+      doc(db, "reactions", pageKey),
+      (snap) => {
+        if (busyRef.current) return;
+        setCounts(
+          snap.exists()
+            ? ((snap.data().counts as Record<string, number>) ?? {})
+            : {},
+        );
+      },
+      (error) => console.warn("[reactions] listener failed:", error),
+    );
+    return unsubscribe;
+  }, [pageKey]);
 
   // Restore the stored selection. Browsers from the multi-select era
   // may hold several; keep the most recent and decrement the extras
@@ -98,13 +120,8 @@ export function ReactionBar({
             transaction.set(ref, { counts: next }, { merge: true });
           });
         }
-        setCounts((current) => {
-          const next = { ...current };
-          for (const key of extras) {
-            next[key] = Math.max(0, (next[key] ?? 0) - 1);
-          }
-          return next;
-        });
+        // Counts converge via the snapshot listener above; applying a
+        // local decrement here as well would double-count.
       } catch (error) {
         console.error("[reactions] cleanup failed:", error);
       }
@@ -123,6 +140,7 @@ export function ReactionBar({
     if (previous && previous !== key) deltas[previous] = -1;
     deltas[key] = previous === key ? -1 : 1;
 
+    busyRef.current = true;
     setBusy(key);
     setCounts((current) => {
       const next = { ...current };
@@ -152,7 +170,21 @@ export function ReactionBar({
       setSelected(previous);
       persistSelected(pageKey, previous);
     } finally {
+      busyRef.current = false;
       setBusy(null);
+      // Snapshots ignored while busy may have missed the committed
+      // state; re-sync once from the server.
+      void getDoc(doc(db, "reactions", pageKey))
+        .then((snap) => {
+          if (!busyRef.current) {
+            setCounts(
+              snap.exists()
+                ? ((snap.data().counts as Record<string, number>) ?? {})
+                : {},
+            );
+          }
+        })
+        .catch(() => undefined);
     }
   }
 
