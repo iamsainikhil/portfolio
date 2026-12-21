@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { doc, runTransaction } from "firebase/firestore";
 import { db } from "@/lib/firebase/client";
@@ -8,6 +8,7 @@ import { REACTIONS } from "@/lib/engagement";
 import { cn } from "@/lib/utils";
 
 const STORAGE_KEY = "reactions";
+const REACTION_KEYS = new Set(REACTIONS.map(({ key }) => key));
 
 function readReacted(): string[] {
   try {
@@ -30,8 +31,25 @@ function persistReacted(ids: string[]) {
   }
 }
 
-// Disqus-style reaction cluster. One reaction per emoji per browser
-// (tracked in localStorage), counts stored in `reactions/{pageKey}`.
+/** Reaction keys stored for this page, in the order they were picked. */
+function storedReactionKeys(pageKey: string): string[] {
+  const prefix = `${pageKey}:`;
+  return readReacted()
+    .filter((id) => id.startsWith(prefix))
+    .map((id) => id.slice(prefix.length))
+    .filter((key) => REACTION_KEYS.has(key));
+}
+
+/** Replace this page's stored reactions with at most one selection. */
+function persistSelected(pageKey: string, selected: string | null) {
+  const prefix = `${pageKey}:`;
+  const rest = readReacted().filter((id) => !id.startsWith(prefix));
+  persistReacted(selected ? [...rest, `${prefix}${selected}`] : rest);
+}
+
+// Disqus-style reaction cluster. Exactly one reaction per page per
+// browser: clicking the selected emoji removes it, clicking another
+// switches to it. Counts live in `reactions/{pageKey}`.
 export function ReactionBar({
   pageKey,
   initialCounts,
@@ -40,24 +58,81 @@ export function ReactionBar({
   initialCounts: Record<string, number>;
 }) {
   const [counts, setCounts] = useState(initialCounts);
-  const [reacted, setReacted] = useState<ReadonlySet<string>>(new Set());
+  const [selected, setSelected] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
+  const cleanedRef = useRef(false);
 
+  // Restore the stored selection. Browsers from the multi-select era
+  // may hold several; keep the most recent and decrement the extras
+  // once so their counts do not linger.
   useEffect(() => {
-    setReacted(new Set(readReacted()));
-  }, []);
+    const stored = [...new Set(storedReactionKeys(pageKey))];
+    if (!stored.length) return;
+    const latest = stored[stored.length - 1];
+    setSelected(latest);
+    persistSelected(pageKey, latest);
+
+    const extras = stored.slice(0, -1);
+    if (!extras.length || !db || cleanedRef.current) return;
+    cleanedRef.current = true;
+    const cleanupKey = `reactions-cleaned:${pageKey}:${extras.join(",")}`;
+    try {
+      if (window.sessionStorage.getItem(cleanupKey)) return;
+      window.sessionStorage.setItem(cleanupKey, "1");
+    } catch {
+      // Session storage unavailable: the ref guard still applies.
+    }
+    void (async () => {
+      try {
+        const ref = doc(db, "reactions", pageKey);
+        // One write per extra: rules allow a total change of at most
+        // one per write.
+        for (const key of extras) {
+          await runTransaction(db, async (transaction) => {
+            const snap = await transaction.get(ref);
+            if (!snap.exists()) return;
+            const next = {
+              ...((snap.data().counts as Record<string, number>) ?? {}),
+            };
+            next[key] = Math.max(0, (next[key] ?? 0) - 1);
+            transaction.set(ref, { counts: next }, { merge: true });
+          });
+        }
+        setCounts((current) => {
+          const next = { ...current };
+          for (const key of extras) {
+            next[key] = Math.max(0, (next[key] ?? 0) - 1);
+          }
+          return next;
+        });
+      } catch (error) {
+        console.error("[reactions] cleanup failed:", error);
+      }
+    })();
+  }, [pageKey]);
 
   async function react(key: string) {
-    const storageId = `${pageKey}:${key}`;
-    if (!db || busy || reacted.has(storageId)) return;
+    if (!db || busy) return;
+
+    const previous = selected;
+    const nextSelected = previous === key ? null : key;
+    const previousCounts = counts;
+
+    // One transaction covers toggle-off (-1), switch (-1/+1), and add (+1).
+    const deltas: Record<string, number> = {};
+    if (previous && previous !== key) deltas[previous] = -1;
+    deltas[key] = previous === key ? -1 : 1;
 
     setBusy(key);
-    setCounts((current) => ({
-      ...current,
-      [key]: (current[key] ?? 0) + 1,
-    }));
-    setReacted((current) => new Set(current).add(storageId));
-    persistReacted([...readReacted(), storageId]);
+    setCounts((current) => {
+      const next = { ...current };
+      for (const [deltaKey, delta] of Object.entries(deltas)) {
+        next[deltaKey] = Math.max(0, (next[deltaKey] ?? 0) + delta);
+      }
+      return next;
+    });
+    setSelected(nextSelected);
+    persistSelected(pageKey, nextSelected);
 
     try {
       const ref = doc(db, "reactions", pageKey);
@@ -66,21 +141,16 @@ export function ReactionBar({
         const next = snap.exists()
           ? { ...((snap.data().counts as Record<string, number>) ?? {}) }
           : {};
-        next[key] = (next[key] ?? 0) + 1;
-        transaction.set(ref, { counts: next });
+        for (const [deltaKey, delta] of Object.entries(deltas)) {
+          next[deltaKey] = Math.max(0, (next[deltaKey] ?? 0) + delta);
+        }
+        transaction.set(ref, { counts: next }, { merge: true });
       });
     } catch (error) {
       console.error("[reactions] failed:", error);
-      setCounts((current) => ({
-        ...current,
-        [key]: Math.max(0, (current[key] ?? 1) - 1),
-      }));
-      setReacted((current) => {
-        const next = new Set(current);
-        next.delete(storageId);
-        return next;
-      });
-      persistReacted(readReacted().filter((id) => id !== storageId));
+      setCounts(previousCounts);
+      setSelected(previous);
+      persistSelected(pageKey, previous);
     } finally {
       setBusy(null);
     }
@@ -102,19 +172,19 @@ export function ReactionBar({
 
       <div className="mt-7 flex flex-wrap items-start justify-center gap-x-4 gap-y-5 sm:gap-x-8">
         {REACTIONS.map(({ key, image, label }) => {
-          const active = reacted.has(`${pageKey}:${key}`);
+          const active = selected === key;
           const count = counts[key] ?? 0;
           return (
             <button
               key={key}
               type="button"
               onClick={() => react(key)}
-              disabled={!db || busy === key || active}
+              disabled={!db || busy !== null}
               aria-pressed={active}
               aria-label={`${label} (${count})`}
+              title={label}
               className={cn(
-                "group flex w-16 flex-col items-center gap-1 rounded-2xl px-1 py-2 transition",
-                active ? "bg-terracotta/10" : "hover:bg-ink/5",
+                "group flex w-16 flex-col items-center gap-1 px-1 py-2",
                 busy === key && "opacity-60",
                 !db && "cursor-not-allowed opacity-60",
               )}
@@ -123,7 +193,7 @@ export function ReactionBar({
                 aria-hidden="true"
                 animate={
                   active
-                    ? { scale: [1, 1.45, 1], rotate: [0, -12, 12, 0] }
+                    ? { scale: [1, 1.5, 1], rotate: [0, -12, 12, 0] }
                     : { scale: 1, rotate: 0 }
                 }
                 transition={{ duration: 0.45, ease: "easeOut" }}
@@ -133,10 +203,13 @@ export function ReactionBar({
                 <img
                   src={image}
                   alt=""
-                  width={32}
-                  height={32}
+                  width={40}
+                  height={40}
                   draggable={false}
-                  className="size-8"
+                  className={cn(
+                    "transition-all duration-200 group-hover:scale-110",
+                    active ? "size-10" : "size-8",
+                  )}
                 />
               </motion.span>
               <span
@@ -147,7 +220,14 @@ export function ReactionBar({
               >
                 {count}
               </span>
-              <span className="text-[11px] leading-tight text-muted-foreground">
+              <span
+                className={cn(
+                  "text-[11px] leading-tight",
+                  active
+                    ? "font-semibold text-terracotta"
+                    : "text-muted-foreground",
+                )}
+              >
                 {label}
               </span>
             </button>
