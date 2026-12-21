@@ -1,0 +1,226 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function validComment() {
+      let data = request.resource.data;
+      return data.keys().hasOnly(
+          ["pagePath", "name", "email", "message", "approved", "dateAdded",
+           "avatarStyle", "avatarSeed", "avatarOptions"]
+        )
+        && data.pagePath is string
+        && data.pagePath.matches("^(projects|articles)/[a-zA-Z0-9_-]+$")
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 80
+        && data.email is string && data.email.size() <= 120
+        && data.message is string
+        && data.message.size() >= 3 && data.message.size() <= 2000
+        && data.avatarStyle in
+          ["notionists", "avataaars-neutral", "thumbs", "bottts", "pixel-art"]
+        && data.avatarSeed is string
+        && data.avatarSeed.size() > 0 && data.avatarSeed.size() <= 80
+        && data.avatarOptions is string && data.avatarOptions.size() <= 500
+        && data.approved == false
+        && data.dateAdded == request.time;
+    }
+
+    // Legacy Angular comment shape (archived site), including optional
+    // ipinfo fields the old form collected.
+    function validLegacyComment() {
+      let data = request.resource.data;
+      return data.keys().hasOnly(
+          ["name", "email", "message", "dateAdded", "approved", "gender",
+           "avatarUrl", "city", "country", "region", "latlong", "ip",
+           "zipCode"]
+        )
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 200
+        && data.email is string && data.email.size() <= 254
+        && data.message is string
+        && data.message.size() >= 1 && data.message.size() <= 5000
+        && data.dateAdded is timestamp
+        && data.approved == false;
+    }
+
+    function validSubscriber() {
+      let data = request.resource.data;
+      return data.keys().hasOnly(
+          ["email", "productSubscribed", "dateSubscribed", "city",
+           "country", "region", "latlong", "ip", "zipCode"]
+        )
+        && data.email is string && data.email.size() <= 254
+        && data.email.matches("^[^@\\s]+@[^@\\s]+$")
+        && data.productSubscribed is string
+        && data.productSubscribed.size() <= 100
+        && data.dateSubscribed is timestamp;
+    }
+
+    function validContact() {
+      let data = request.resource.data;
+      return data.keys().hasOnly(["name", "email", "message", "dateAdded"])
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 200
+        && data.email is string && data.email.size() <= 254
+        && data.email.matches("^[^@\\s]+@[^@\\s]+$")
+        && data.message is string
+        && data.message.size() >= 1 && data.message.size() <= 5000
+        && data.dateAdded == request.time;
+    }
+
+    function reactionKeys(counts) {
+      return counts.keys().hasOnly(
+        ["upvote", "funny", "love", "surprised", "angry", "sad"]
+      );
+    }
+
+    function reactionTotal(counts) {
+      return counts.get("upvote", 0) + counts.get("funny", 0)
+        + counts.get("love", 0) + counts.get("surprised", 0)
+        + counts.get("angry", 0) + counts.get("sad", 0);
+    }
+
+    function reactionCountsValid(counts) {
+      return reactionKeys(counts)
+        && counts.get("upvote", 0) is int && counts.get("upvote", 0) >= 0
+        && counts.get("funny", 0) is int && counts.get("funny", 0) >= 0
+        && counts.get("love", 0) is int && counts.get("love", 0) >= 0
+        && counts.get("surprised", 0) is int && counts.get("surprised", 0) >= 0
+        && counts.get("angry", 0) is int && counts.get("angry", 0) >= 0
+        && counts.get("sad", 0) is int && counts.get("sad", 0) >= 0;
+    }
+
+    // One write may add, switch, or remove a single reaction, so each
+    // count moves by at most one and the total by at most one.
+    function reactionDeltaValid(oldCounts, newCounts) {
+      return math.abs(newCounts.get("upvote", 0) - oldCounts.get("upvote", 0)) <= 1
+        && math.abs(newCounts.get("funny", 0) - oldCounts.get("funny", 0)) <= 1
+        && math.abs(newCounts.get("love", 0) - oldCounts.get("love", 0)) <= 1
+        && math.abs(newCounts.get("surprised", 0) - oldCounts.get("surprised", 0)) <= 1
+        && math.abs(newCounts.get("angry", 0) - oldCounts.get("angry", 0)) <= 1
+        && math.abs(newCounts.get("sad", 0) - oldCounts.get("sad", 0)) <= 1
+        && reactionTotal(newCounts) - reactionTotal(oldCounts) >= -1
+        && reactionTotal(newCounts) - reactionTotal(oldCounts) <= 1;
+    }
+
+    // Public content collections: intentionally world-readable (this
+    // is a public portfolio with no accounts). Writes happen from the
+    // Firebase console / Admin SDK only, except where validated below.
+    match /about/{docId} {
+      allow get, list: if true;
+    }
+
+    match /about-card/{docId} {
+      allow get, list: if true;
+    }
+
+    match /biography/{docId} {
+      allow get, list: if true;
+    }
+
+    match /photos/{docId} {
+      allow get, list: if true;
+    }
+
+    match /skills/{docId} {
+      allow get, list: if true;
+    }
+
+    match /achievements/{docId} {
+      allow get, list: if true;
+    }
+
+    match /avatars/{docId} {
+      allow get, list: if true;
+    }
+
+    // Contact form: create-only, validated. Never readable by clients.
+    match /contact/{docId} {
+      allow create: if validContact();
+    }
+
+    match /projects/{projectId} {
+      allow get, list: if true;
+
+      match /story/{storyId} {
+        allow get, list: if true;
+      }
+
+      // Legacy like counts: public reads, validated +1/-1 updates from
+      // the archived Angular site.
+      match /likes/{likeId} {
+        allow get, list: if true;
+        allow update: if request.resource.data.keys().hasOnly(["count"])
+          && request.resource.data.count is int
+          && request.resource.data.count >= 0
+          && math.abs(
+               request.resource.data.count
+                 - resource.data.get("count", 0),
+             ) <= 1;
+      }
+
+      // Legacy approved comments: moderated in the console.
+      match /comments/{commentId} {
+        allow get, list: if resource != null
+        && resource.data.get("approved", false) == true;
+        allow create: if validLegacyComment();
+      }
+    }
+
+    match /blogs/{blogId} {
+      allow get, list: if true;
+
+      match /content/{contentId} {
+        allow get, list: if true;
+      }
+
+      match /likes/{likeId} {
+        allow get, list: if true;
+        allow update: if request.resource.data.keys().hasOnly(["count"])
+          && request.resource.data.count is int
+          && request.resource.data.count >= 0
+          && math.abs(
+               request.resource.data.count
+                 - resource.data.get("count", 0),
+             ) <= 1;
+      }
+
+      match /comments/{commentId} {
+        allow get, list: if resource != null
+        && resource.data.get("approved", false) == true;
+        allow create: if validLegacyComment();
+      }
+    }
+
+    // Legacy approved note comments.
+    match /articles/{articleId}/comments/{commentId} {
+      allow get, list: if resource != null
+        && resource.data.get("approved", false) == true;
+      allow create: if validLegacyComment();
+    }
+
+    // Legacy newsletter signups from the archived site: create-only
+    // and validated, never readable by clients.
+    match /subscribers/{subscriberId} {
+      allow create: if validSubscriber();
+    }
+
+    // Emoji reactions on projects and notes.
+    match /reactions/{pageKey} {
+      allow get, list: if true;
+      allow create: if reactionCountsValid(request.resource.data.counts)
+        && reactionTotal(request.resource.data.counts) == 1;
+      allow update: if reactionCountsValid(request.resource.data.counts)
+        && reactionDeltaValid(
+             resource.data.get("counts", {}),
+             request.resource.data.counts,
+           );
+    }
+
+    // All new comments. Pending comments are invisible to clients:
+    // list queries must filter on approved == true.
+    match /comments/{commentId} {
+      allow get, list: if resource != null
+        && resource.data.get("approved", false) == true;
+      allow create: if validComment();
+    }
+
+    // Everything not matched above is denied.
+  }
+}

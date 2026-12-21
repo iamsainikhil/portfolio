@@ -172,15 +172,19 @@ async function readComments(
 
 // Approved comments for a page, from both storage generations:
 // legacy `<path>/comments` docs and the top-level `comments` collection
-// (newest first, de-duped by id). The top-level query filters by
-// pagePath only and checks `approved` in code, so no composite index
-// is needed; moderation uses the existing `approved` index.
+// (newest first, de-duped by id). Both queries filter on approved == true
+// because the rules only expose approved comments; the top-level one also
+// filters on pagePath. Two equality filters merge-join the automatic
+// single-field indexes, so no composite index is needed.
 const getApprovedCommentsImpl = cache(
   async function getApprovedCommentsImpl(path: string): Promise<Comment[]> {
     if (!isFirebaseConfigured) return [];
     const [legacy, current] = await Promise.all([
       readComments(`${path}/comments`, [where("approved", "==", true)]),
-      readComments("comments", [where("pagePath", "==", path)]),
+      readComments("comments", [
+        where("pagePath", "==", path),
+        where("approved", "==", true),
+      ]),
     ]);
     const byId = new Map<string, Comment>();
     for (const comment of [...legacy, ...current]) {

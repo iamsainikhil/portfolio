@@ -56,7 +56,7 @@ if (
 }
 
 // Firestore client: server reads (data/firestore.ts) + client writes
-// (contact form, likes).
+// (contact form, reactions, comments).
 export const db: Firestore | null = app ? getFirestore(app) : null;
 
 export { app as firebaseApp };

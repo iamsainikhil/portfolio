@@ -99,8 +99,9 @@ so the site builds and renders before any backend is configured.
 - `contact` — write-only collection behind the contact form
 
 Legacy approved comments under `projects/{id}/comments` and
-`articles/{uid}/comments` still render. The moderation workflow and
-Firestore rules are documented in
+`articles/{uid}/comments` still render. The canonical security rules
+live in [`firestore.rules`](firestore.rules) at the repo root, and the
+moderation workflow is documented in
 [`docs/firebase-engagement.md`](docs/firebase-engagement.md).
 
 **Prismic** (`src/lib/prismic/`)
@@ -131,6 +132,9 @@ public/
   tech/           Self-hosted brand logos (Simple Icons CDN gaps)
   reactions/      Twemoji SVGs for the reaction cluster
   logo-lockup*.svg, avatar.png, og-image.png   Brand assets
+firestore.rules   Firestore security rules (deployed separately, see below)
+firebase.json     Firebase CLI config, points at firestore.rules
+.firebaserc       Default Firebase project for the CLI
 ```
 
 ## Deployment
@@ -143,6 +147,20 @@ apps, so their paths keep working under this domain:
 |---|---|
 | `/qr-canvas/*`, `/short-links/*` | Rewritten to their own deployments |
 | `/weather-react/*`, `/trimtube/*` | Redirected to their own deployments |
+
+**Firestore rules** are deployed separately from the app. Vercel does
+not publish them. From the repo root, after a one-time
+`firebase login`:
+
+```bash
+firebase deploy --only firestore:rules
+```
+
+(or `npx firebase-tools deploy --only firestore:rules` without a
+global install). `firebase.json` points the CLI at the committed
+`firestore.rules`. No composite index is required for the comments
+query: its two equality filters merge the automatic single-field
+indexes. Service-account keys are never committed (gitignored).
 
 ## Brand assets
 
