@@ -32,3 +32,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Firebase
+*firebase-adminsdk*.json
+
+# Superdesign reference material (local only, not part of the app)
+/docs/superdesign/
+/docs/superdesign-revamp-plan.md
