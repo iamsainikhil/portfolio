@@ -461,6 +461,21 @@ html.custom-cursor-active [contenteditable="true"] {
   cursor: auto !important;
 }
 
+/* Native dialogs live in the top layer, above the custom cursor, so
+   show the real pointer again inside them. */
+html.custom-cursor-active dialog,
+html.custom-cursor-active dialog * {
+  cursor: auto !important;
+}
+
+html.custom-cursor-active dialog button,
+html.custom-cursor-active dialog summary,
+html.custom-cursor-active dialog [role="button"],
+html.custom-cursor-active dialog input[type="range"],
+html.custom-cursor-active dialog input[type="color"] {
+  cursor: pointer !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
