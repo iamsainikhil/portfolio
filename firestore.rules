@@ -15,7 +15,8 @@ service cloud.firestore {
         && data.message is string
         && data.message.size() >= 3 && data.message.size() <= 2000
         && data.avatarStyle in
-          ["notionists", "avataaars-neutral", "thumbs", "bottts", "pixel-art"]
+          ["notionists", "thumbs", "gaze-3d", "initial-face", "moods",
+           "pixel-art"]
         && data.avatarSeed is string
         && data.avatarSeed.size() > 0 && data.avatarSeed.size() <= 80
         && data.avatarOptions is string && data.avatarOptions.size() <= 500

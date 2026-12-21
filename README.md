@@ -11,10 +11,11 @@
   timeline, and a working contact form
 - **Projects** — search + tag filters over live project cards with
   scrollable full-page screenshots; each project has a detail page with
-  its story, emoji reactions, and moderated comments
+  its story, one toggleable emoji reaction per visitor, and live
+  moderated comments
 - **Blog (Notes)** — posts from Prismic with search, tag filters, a
   featured guide, category/tag archives, an RSS feed (`/feed.xml`),
-  reactions and a comment form on each note, a reading-progress ribbon,
+  live reactions and comments on each note, a reading-progress ribbon,
   and a completion confetti burst
 - **About** — the short version beside an interactive “Tinkerer
   Workbench” (filterable homelab/life inventory), closing with
@@ -46,7 +47,7 @@ that persists to `localStorage`.
 | Styling | Tailwind CSS v4, shadcn/ui (Base UI primitives) |
 | Motion | Motion (`motion/react`), React Three Fiber + Three.js (hero), `lottie-react` (404 page) |
 | Content | Firebase/Firestore (projects, reactions, comments, contact), Prismic (blog posts) |
-| Avatars | DiceBear (local style definitions from `@dicebear/styles`) |
+| Avatars | DiceBear v11 (lazily loaded `@dicebear/styles` definitions, animated styles supported) |
 | Icons | Lucide, Simple Icons (tech brand logos), Twemoji (reaction images) |
 | Fonts | Satoshi (display + body) via Fontshare; Fira Code (mono, ligatures) self-hosted via `next/font` |
 | Hosting | Vercel |
@@ -94,8 +95,10 @@ so the site builds and renders before any backend is configured.
 - `projects` — projects shown across the site (`display == true`),
   each with a `projects/{id}/story` subcollection
 - `reactions` — emoji counts per project or note, as a `counts` map
+  (one reaction per visitor per page, toggleable or switchable)
 - `comments` — every new comment across projects and notes
-  (`pagePath`, `approved: false` until moderated)
+  (`pagePath`, `approved: false` until moderated; approved comments
+  and reaction counts update live in the browser)
 - `contact` — write-only collection behind the contact form
 
 Legacy approved comments under `projects/{id}/comments` and
@@ -127,6 +130,9 @@ src/
     firebase/     Firebase client config and document types
     content.ts    Static copy, skills, experience, tech-logo mapping
     site.ts       Site name, socials, and navigation
+    engagement.ts Reaction definitions and page keys
+    avatar.ts     DiceBear avatar generation (lazy-loaded client-side)
+    avatar-options.ts  Stored avatar option parsing (lightweight)
 public/
   404-error.json  Lottie animation for the 404 page (shared with short-links/qr-canvas)
   tech/           Self-hosted brand logos (Simple Icons CDN gaps)
