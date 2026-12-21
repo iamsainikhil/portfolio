@@ -13,6 +13,8 @@
   "dependencies": {
     "@base-ui/react": "^1.9.0",
     "@calcom/embed-react": "^1.5.3",
+    "@dicebear/core": "^11.2.1",
+    "@dicebear/styles": "^11.2.1",
     "@prismicio/client": "^7.23.1",
     "@prismicio/next": "^3.0.0",
     "@prismicio/react": "^3.5.1",

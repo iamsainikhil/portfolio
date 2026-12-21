@@ -13,7 +13,11 @@ import {
 } from "@/lib/prismic/queries";
 import { SITE, SITE_URL } from "@/lib/site";
 import { ArticleBody } from "@/components/article-body";
+import { CommentSection } from "@/components/comment-section";
+import { ReactionBar } from "@/components/reaction-bar";
 import { ReadingProgress } from "@/components/reading-progress";
+import { getApprovedArticleComments, getReactions } from "@/lib/data/firestore";
+import { reactionPageKey } from "@/lib/engagement";
 import { linkResolver } from "@/lib/prismic/client";
 import {
   articleExcerpt,
@@ -60,11 +64,14 @@ export default async function ArticlePage({
   const article = await getArticle(uid);
   if (!article) notFound();
 
-  const [author, categories, allArticlesRaw] = await Promise.all([
-    getArticleAuthor(article),
-    getArticleCategories(article),
-    getArticles(100),
-  ]);
+  const [author, categories, allArticlesRaw, comments, reactions] =
+    await Promise.all([
+      getArticleAuthor(article),
+      getArticleCategories(article),
+      getArticles(100),
+      getApprovedArticleComments(uid),
+      getReactions(reactionPageKey("note", uid)),
+    ]);
   const allArticles = allArticlesRaw.filter((a) => a.uid);
   const currentIndex = allArticles.findIndex((a) => a.uid === uid);
   const prevArticle =
@@ -237,6 +244,14 @@ export default async function ArticlePage({
           ) : null}
         </div>
       ) : null}
+
+      <div className="mx-auto mt-16 max-w-2xl">
+        <ReactionBar
+          pageKey={reactionPageKey("note", uid)}
+          initialCounts={reactions}
+        />
+        <CommentSection path={`articles/${uid}`} comments={comments} />
+      </div>
 
       {(prevArticle || nextArticle) ? (
         <nav

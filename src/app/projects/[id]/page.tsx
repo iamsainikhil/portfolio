@@ -11,15 +11,17 @@ import {
   Clapperboard,
   Laugh,
 } from "lucide-react";
-import { LikeButton } from "@/components/like-button";
+import { CommentSection } from "@/components/comment-section";
+import { ReactionBar } from "@/components/reaction-bar";
 import { simpleIconSrc, splitTags, techLogoSlug } from "@/lib/content";
+import { reactionPageKey } from "@/lib/engagement";
 import { SITE, SITE_URL } from "@/lib/site";
 import {
   getApprovedProjectComments,
   getProject,
-  getProjectLikes,
   getProjectStory,
   getProjects,
+  getReactions,
 } from "@/lib/data/firestore";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
@@ -114,17 +116,15 @@ export default async function ProjectPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const [project, story, likes, comments, allProjects] = await Promise.all([
+  const [project, story, comments, allProjects, reactions] = await Promise.all([
     getProject(id),
     getProjectStory(id),
-    getProjectLikes(id),
     getApprovedProjectComments(id),
     getProjects(),
+    getReactions(reactionPageKey("project", id)),
   ]);
 
   if (!project) notFound();
-
-  const likeTotal = likes.reduce((sum, like) => sum + (like.count ?? 0), 0);
   const year = project.dateAdded
     ? new Date(project.dateAdded).getFullYear()
     : null;
@@ -237,11 +237,6 @@ export default async function ProjectPage({
                 <ArrowUpRight className="size-4" />
               </a>
             ) : null}
-            <LikeButton
-              projectId={id}
-              likeDocId={likes[0]?.id ?? null}
-              initialCount={likeTotal}
-            />
           </div>
         </div>
         </div>
@@ -311,29 +306,13 @@ export default async function ProjectPage({
           </section>
         ) : null}
 
-        {comments.length ? (
-          <section className="mt-16">
-            <h2 className="font-display text-3xl font-bold tracking-tight text-ink">
-              Comments
-            </h2>
-            <div className="mt-6 grid gap-4">
-              {comments.map((comment) => (
-                <blockquote
-                  key={comment.id}
-                  className="rounded-[1.5rem] border border-ink/10 bg-paper p-6"
-                >
-                  <p className="leading-7 text-ink/85">{comment.message}</p>
-                  <footer className="mt-4 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-                    <span className="font-semibold text-moss">{comment.name}</span>
-                    {comment.dateAdded ? (
-                      <span>· {formatDate(comment.dateAdded)}</span>
-                    ) : null}
-                  </footer>
-                </blockquote>
-              ))}
-            </div>
-          </section>
-        ) : null}
+        <div className="mt-16">
+          <ReactionBar
+            pageKey={reactionPageKey("project", id)}
+            initialCounts={reactions}
+          />
+          <CommentSection path={`projects/${id}`} comments={comments} />
+        </div>
       </div>
 
       {(prevProject || nextProject) ? (

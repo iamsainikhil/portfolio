@@ -49,17 +49,25 @@ export interface Story {
   fun?: { title: string; info: string };
 }
 
-export interface Like {
+/** `reactions/{pageKey}`: emoji counts keyed by REACTIONS[].key. */
+export interface ReactionDoc {
   id?: string;
-  count: number;
+  counts: Record<string, number>;
 }
 
 export interface Comment {
   id?: string;
+  /** Content doc path, e.g. `projects/short-links` or `articles/<uid>`.
+   * Only set on comments in the top-level `comments` collection. */
+  pagePath?: string;
   name: string;
   email: string;
   message: string;
   approved: boolean;
+  /** DiceBear style, seed, and option query string, chosen in the form. */
+  avatarStyle?: string;
+  avatarSeed?: string;
+  avatarOptions?: string;
   avatarUrl?: string;
   gender?: string;
   /** Firestore Timestamp, normalized to an ISO string by the data layer. */

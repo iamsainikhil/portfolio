@@ -14,7 +14,6 @@ import { memoizeServer } from "@/lib/server-memo";
 import type {
   AboutCard,
   Comment,
-  Like,
   Project,
   Story,
 } from "@/lib/firebase/types";
@@ -159,45 +158,72 @@ export function getProjectStory(id: string): Promise<Story[]> {
   );
 }
 
-/** Angular: LikesCommentsService, subcollection `projects/{id}/likes`. */
-const getProjectLikesImpl = cache(
-  async function getProjectLikesImpl(id: string): Promise<Like[]> {
-    if (!isFirebaseConfigured) return [];
-    try {
-      return await getCollection<Like>(`projects/${id}/likes`);
-    } catch (error) {
-      console.warn("[firestore] getProjectLikes failed:", error);
-      return [];
-    }
-  },
-);
-
-export function getProjectLikes(id: string): Promise<Like[]> {
-  return memoizeServer(`firestore:likes:${id}`, () => getProjectLikesImpl(id));
+async function readComments(
+  collectionPath: string,
+  constraints: QueryConstraint[],
+): Promise<Comment[]> {
+  try {
+    return await getCollection<Comment>(collectionPath, constraints);
+  } catch (error) {
+    console.warn(`[firestore] comments read failed for ${collectionPath}:`, error);
+    return [];
+  }
 }
 
-// Angular LikesCommentsService.getOrderedCommentsData: approved comments.
-const getApprovedProjectCommentsImpl = cache(
-  async function getApprovedProjectCommentsImpl(
-    id: string,
-  ): Promise<Comment[]> {
+// Approved comments for a page, from both storage generations:
+// legacy `<path>/comments` docs and the top-level `comments` collection
+// (newest first, de-duped by id). The top-level query filters by
+// pagePath only and checks `approved` in code, so no composite index
+// is needed; moderation uses the existing `approved` index.
+const getApprovedCommentsImpl = cache(
+  async function getApprovedCommentsImpl(path: string): Promise<Comment[]> {
     if (!isFirebaseConfigured) return [];
-    try {
-      const comments = await getCollection<Comment>(`projects/${id}/comments`, [
-        where("approved", "==", true),
-      ]);
-      return comments.sort((a, b) =>
-        (b.dateAdded ?? "").localeCompare(a.dateAdded ?? ""),
-      );
-    } catch (error) {
-      console.warn("[firestore] getApprovedProjectComments failed:", error);
-      return [];
+    const [legacy, current] = await Promise.all([
+      readComments(`${path}/comments`, [where("approved", "==", true)]),
+      readComments("comments", [where("pagePath", "==", path)]),
+    ]);
+    const byId = new Map<string, Comment>();
+    for (const comment of [...legacy, ...current]) {
+      if (comment.approved) byId.set(comment.id ?? comment.message, comment);
     }
+    return [...byId.values()].sort((a, b) =>
+      (b.dateAdded ?? "").localeCompare(a.dateAdded ?? ""),
+    );
   },
 );
 
 export function getApprovedProjectComments(id: string): Promise<Comment[]> {
-  return memoizeServer(`firestore:comments:${id}`, () =>
-    getApprovedProjectCommentsImpl(id),
+  return memoizeServer(`firestore:comments:projects/${id}`, () =>
+    getApprovedCommentsImpl(`projects/${id}`),
+  );
+}
+
+export function getApprovedArticleComments(uid: string): Promise<Comment[]> {
+  return memoizeServer(`firestore:comments:articles/${uid}`, () =>
+    getApprovedCommentsImpl(`articles/${uid}`),
+  );
+}
+
+/** `reactions/{pageKey}` emoji counts; {} when missing or unreadable. */
+const getReactionsImpl = cache(
+  async function getReactionsImpl(
+    pageKey: string,
+  ): Promise<Record<string, number>> {
+    if (!db) return {};
+    try {
+      const snap = await getDoc(doc(db, "reactions", pageKey));
+      if (!snap.exists()) return {};
+      const counts = snap.data().counts;
+      return counts && typeof counts === "object" ? counts : {};
+    } catch (error) {
+      console.warn("[firestore] getReactions failed:", error);
+      return {};
+    }
+  },
+);
+
+export function getReactions(pageKey: string): Promise<Record<string, number>> {
+  return memoizeServer(`firestore:reactions:${pageKey}`, () =>
+    getReactionsImpl(pageKey),
   );
 }
