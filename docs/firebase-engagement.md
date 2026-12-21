@@ -183,14 +183,18 @@ Legacy comments still live under `projects/{id}/comments` and
 `articles/{uid}/comments`; they are already approved and need no
 moderation.
 
-## App Check (recommended next step)
+## App Check
 
-1. Create a reCAPTCHA v3 site key at
-   <https://www.google.com/recaptcha/admin/create>.
-2. Firebase console → App Check → register the web app with reCAPTCHA v3.
-3. Add `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` to the env. The client already
-   initializes App Check from it (`src/lib/firebase/client.ts`), in the
-   browser only, and skips it when the key is empty.
+1. In Google Cloud console → Security → Fraud Defense (reCAPTCHA
+   Enterprise), create a score-based Web key for `iamsainikhil.com`
+   (no checkbox challenge). Classic v3 keys are deprecated; the app
+   uses `ReCaptchaEnterpriseProvider`, so an Enterprise key is required.
+2. Firebase console → App Check → register the web app with the
+   reCAPTCHA Enterprise provider, using that key.
+3. Add the same key as `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` in Vercel and
+   redeploy. The client initializes App Check from it
+   (`src/lib/firebase/client.ts`), in the browser only, and skips it
+   when the key is empty.
 4. Watch App Check metrics, then enforce it for Firestore.
 
 Enforce only after the code is wired, or the site's Firestore calls will

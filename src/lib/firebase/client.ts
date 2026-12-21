@@ -1,5 +1,8 @@
 import { initializeApp, getApps, getApp, type FirebaseApp } from "firebase/app";
-import { initializeAppCheck, ReCaptchaV3Provider } from "firebase/app-check";
+import {
+  initializeAppCheck,
+  ReCaptchaEnterpriseProvider,
+} from "firebase/app-check";
 import { getFirestore, type Firestore } from "firebase/firestore";
 
 // Firebase config from env (same public config as the Angular site;
@@ -35,7 +38,7 @@ if (isFirebaseConfigured) {
   app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 }
 
-// App Check (reCAPTCHA v3) attests Firebase requests. It only runs in
+// App Check (reCAPTCHA Enterprise) attests Firebase requests. It only runs in
 // the browser and only when the site key is configured (set in Vercel;
 // local dev skips it), so unconfigured environments keep working.
 if (
@@ -45,7 +48,7 @@ if (
 ) {
   try {
     initializeAppCheck(app, {
-      provider: new ReCaptchaV3Provider(
+      provider: new ReCaptchaEnterpriseProvider(
         process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY,
       ),
       isTokenAutoRefreshEnabled: true,

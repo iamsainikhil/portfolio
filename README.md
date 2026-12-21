@@ -79,7 +79,7 @@ same values in Vercel for production.
 | `PRISMIC_ACCESS_TOKEN` | Server-only Prismic token (leave empty for a public repository) |
 | `NEXT_PUBLIC_SITE_URL` | Canonical site URL used for metadata |
 | `NEXT_PUBLIC_RESUME_URL` | Optional direct link to the hosted CV; download buttons fall back to email when unset |
-| `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` | Optional reCAPTCHA v3 site key for Firebase App Check; App Check is skipped when empty |
+| `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` | Optional reCAPTCHA Enterprise (Google Cloud Fraud Defense) web key for Firebase App Check; App Check is skipped when empty |
 
 The `NEXT_PUBLIC_FIREBASE_*` values are public client identifiers, not
 secrets, but they live in env so they can differ per environment.
