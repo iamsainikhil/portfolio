@@ -12,22 +12,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { timestampDocId } from "@/lib/doc-id";
 import { db, isFirebaseConfigured } from "@/lib/firebase/client";
-
-const MONTH_NAMES = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
 
 // Writes to `contact` using the Angular site's doc-id format
 // (Month-Day-Year-Hours-Minutes, -2/-3 suffix on collision) so old and
@@ -45,8 +31,7 @@ export function ContactForm() {
     const formData = new FormData(form);
     setStatus("sending");
     try {
-      const now = new Date();
-      const baseId = `${MONTH_NAMES[now.getMonth()]}-${now.getDate()}-${now.getFullYear()}-${now.getHours()}-${now.getMinutes()}`;
+      const baseId = timestampDocId(new Date());
       let docId = baseId;
       try {
         let suffix = 2;
