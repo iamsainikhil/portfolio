@@ -79,7 +79,7 @@ export function NoteDetailSkeleton() {
           <div className="mx-auto mt-8 h-5 w-72 animate-pulse rounded-full bg-ink/10" />
         </div>
 
-        <div className="mx-auto mt-12 aspect-[16/9] w-full max-w-5xl animate-pulse rounded-[2rem] bg-ink/10" />
+        <div className="mx-auto mt-12 aspect-[1200/630] w-full max-w-5xl animate-pulse rounded-[2rem] bg-ink/10" />
 
         <div className="mx-auto mt-12 max-w-2xl space-y-2.5">
           <div className="h-5 w-full animate-pulse rounded-full bg-ink/10" />
@@ -220,7 +220,7 @@ export function BlogListSkeleton() {
                 </div>
                 <div className="mt-8 h-6 w-40 animate-pulse rounded-full bg-ink/10" />
               </div>
-              <div className="aspect-[16/10] w-full animate-pulse rounded-[1.5rem] bg-ink/10" />
+              <div className="aspect-[1200/630] w-full animate-pulse rounded-[1.5rem] bg-ink/10" />
             </div>
           </div>
         </section>
@@ -235,7 +235,7 @@ export function BlogListSkeleton() {
                   className="rounded-[2rem] border border-ink/10 bg-paper p-7"
                 >
                   <div className="h-5 w-36 animate-pulse rounded-full bg-ink/10" />
-                  <div className="my-8 aspect-[16/10] w-full animate-pulse rounded-[1.5rem] bg-ink/10" />
+                  <div className="my-8 aspect-[1200/630] w-full animate-pulse rounded-[1.5rem] bg-ink/10" />
                   <div className="space-y-3">
                     <div className="h-8 w-3/4 animate-pulse rounded-xl bg-ink/10" />
                     <div className="h-8 w-1/2 animate-pulse rounded-xl bg-ink/10" />

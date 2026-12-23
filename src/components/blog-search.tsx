@@ -70,7 +70,7 @@ function ArchiveCard({ item }: { item: BlogListItem }) {
       <PrefetchLink
         href={`/blog/${item.uid}`}
         prefetch={true}
-        className="relative my-8 block aspect-[16/10] overflow-hidden rounded-[1.5rem] bg-cream ring-1 ring-ink/10"
+        className="relative my-8 block aspect-[1200/630] overflow-hidden rounded-[1.5rem] bg-cream ring-1 ring-ink/10"
         aria-label={`${title}, read note`}
       >
         {item.imageUrl ? (
@@ -173,7 +173,7 @@ function FeaturedCard({ item, total }: { item: BlogListItem; total: number }) {
         <PrefetchLink
           href={`/blog/${item.uid}`}
         prefetch={true}
-          className="pointer-events-auto relative block aspect-[16/10] overflow-hidden rounded-[1.5rem] bg-cream ring-1 ring-ink/10"
+          className="pointer-events-auto relative block aspect-[1200/630] overflow-hidden rounded-[1.5rem] bg-cream ring-1 ring-ink/10"
           aria-label={`${title}, read note`}
         >
           {item.imageUrl ? (
