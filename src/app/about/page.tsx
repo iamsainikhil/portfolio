@@ -17,6 +17,7 @@ import { TinkererWorkbench } from "@/components/tinkerer-workbench";
 import { HeroWebGL } from "@/components/hero-webgl";
 import { HeroEyebrow, HeroVisual, Squiggle } from "@/components/decorations";
 import { MotionReveal } from "@/components/motion-reveal";
+import { ScrollRail } from "@/components/scroll-rail";
 import { buttonVariants } from "@/components/ui/button";
 
 export const revalidate = 60;
@@ -191,8 +192,12 @@ export default function AboutPage() {
 
           <div className="mt-12 border-t border-bone/20" />
 
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            <MotionReveal delay={0} className="h-full">
+          <MotionReveal>
+            <ScrollRail
+              label="Where to next"
+              className="mt-10 md:mx-0 md:grid md:snap-none md:grid-cols-3 md:overflow-visible md:px-0 md:pb-0"
+            >
+              <div className="w-[85%] shrink-0 snap-start sm:w-[65%] md:w-auto md:shrink">
               <Link
                 href="/projects"
                 data-cursor="Explore"
@@ -217,9 +222,9 @@ export default function AboutPage() {
                   <span className="text-sm font-semibold">Browse projects</span>
                 </div>
               </Link>
-            </MotionReveal>
+              </div>
 
-            <MotionReveal delay={0.08} className="h-full">
+              <div className="w-[85%] shrink-0 snap-start sm:w-[65%] md:w-auto md:shrink">
               <Link
                 href="/blog"
                 data-cursor="Read"
@@ -245,7 +250,7 @@ export default function AboutPage() {
                   <span className="text-sm font-semibold">Open notes</span>
                 </div>
               </Link>
-            </MotionReveal><MotionReveal delay={0.16} className="h-full">
+              </div><div className="w-[85%] shrink-0 snap-start sm:w-[65%] md:w-auto md:shrink">
               <Link
                 href="/resume"
                 data-cursor="Resume"
@@ -271,10 +276,9 @@ export default function AboutPage() {
                   <span className="text-sm font-semibold">View resume</span>
                 </div>
               </Link>
-            </MotionReveal>
-
-            
-          </div>
+              </div>
+            </ScrollRail>
+          </MotionReveal>
         </div>
       </section>
 
