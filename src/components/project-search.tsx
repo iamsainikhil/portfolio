@@ -5,6 +5,7 @@ import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { MotionReveal } from "@/components/motion-reveal";
 import { WorkCard } from "@/components/work-card";
+import { ScrollRail } from "@/components/scroll-rail";
 import { PROJECT_EXTRA_TAGS, projectCardTags } from "@/lib/content";
 import type { Project } from "@/lib/firebase/types";
 import { useHashScroll } from "@/lib/use-hash-scroll";
@@ -118,16 +119,24 @@ export function ProjectSearch({ projects }: { projects: Project[] }) {
             documents with `display: true`.
           </p>
         ) : filtered.length ? (
-          <div className="grid gap-6 md:grid-cols-2">
-            {filtered.map((project, index) => (
-              <MotionReveal
-                key={project.id ?? project.title}
-                delay={(index % 2) * 0.08}
-              >
-                <WorkCard project={project} index={index} />
-              </MotionReveal>
-            ))}
-          </div>
+          <MotionReveal>
+            {/* Keyed by the filter state so the rail resets to the
+                first result when the query or tag changes. */}
+            <ScrollRail
+              key={searching ? `filtered:${tag ?? ""}:${query}` : "all"}
+              label="Projects"
+              className="md:mx-0 md:grid md:snap-none md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0"
+            >
+              {filtered.map((project, index) => (
+                <div
+                  key={project.id ?? project.title}
+                  className="w-[85%] shrink-0 snap-start sm:w-[65%] md:w-auto md:shrink"
+                >
+                  <WorkCard project={project} index={index} />
+                </div>
+              ))}
+            </ScrollRail>
+          </MotionReveal>
         ) : (
           <p className="rounded-3xl border border-dashed border-ink/20 bg-paper p-8 text-sm text-muted-foreground">
             No projects match, try fewer words or a different tag.
