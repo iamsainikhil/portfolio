@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import { PrefetchLink } from "@/components/prefetch-link";
+import { ScrollRail } from "@/components/scroll-rail";
 import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { BLOG_HERO } from "@/lib/content";
@@ -340,11 +341,19 @@ export function BlogSearch({ items }: { items: BlogListItem[] }) {
               </div>
 
               {/* Featured guide (items[0]) excluded so it doesn't repeat here. */}
-              <div className="grid gap-6 md:grid-cols-2">
+              <ScrollRail
+                label="Writing"
+                className="md:mx-0 md:grid md:snap-none md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0"
+              >
                 {items.slice(1).map((item) => (
-                  <ArchiveCard key={item.id} item={item} />
+                  <div
+                    key={item.id}
+                    className="w-[85%] shrink-0 snap-start sm:w-[65%] md:w-auto md:shrink"
+                  >
+                    <ArchiveCard item={item} />
+                  </div>
                 ))}
-              </div>
+              </ScrollRail>
             </div>
           </section>
         </>
