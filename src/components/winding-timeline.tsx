@@ -97,9 +97,10 @@ export function WindingTimeline({ items, variant }: WindingTimelineProps) {
     return () => observer.disconnect();
   }, []);
 
-  // Home on mobile is a horizontal snap rail (see the list container
-  // below); track the breakpoint so entrance animation can cover
-  // off-screen slides instead of leaving them at opacity 0 mid-swipe.
+  // Both variants are horizontal snap rails on mobile (see the list
+  // container below); track the breakpoint so entrance animation can
+  // cover off-screen slides instead of leaving them at opacity 0
+  // mid-swipe.
   const [isNarrow, setIsNarrow] = useState(false);
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 767px)");
@@ -180,17 +181,12 @@ export function WindingTimeline({ items, variant }: WindingTimelineProps) {
       </svg>
 
       <div
-        ref={isHome ? railRef : undefined}
-        onScroll={isHome ? rail.onScroll : undefined}
-        tabIndex={isHome ? 0 : undefined}
-        role={isHome ? "region" : undefined}
-        aria-label={isHome ? "Career path" : undefined}
-        className={cn(
-          "relative",
-          isHome
-            ? "scroll-rail flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain items-start pb-1 -mx-6 px-6 scroll-pl-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:mx-0 md:block md:snap-none md:overflow-visible md:px-0 md:pb-0 md:space-y-0"
-            : "space-y-6 md:space-y-0",
-        )}
+        ref={railRef}
+        onScroll={rail.onScroll}
+        tabIndex={0}
+        role="region"
+        aria-label={isHome ? "Career path" : "Experience"}
+        className="scroll-rail relative flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain items-start pb-1 -mx-6 px-6 scroll-pl-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:mx-0 md:block md:snap-none md:overflow-visible md:px-0 md:pb-0"
       >
         {items.map((entry, index) => {
           const highlight = variant === "resume" && index === 0;
@@ -220,7 +216,7 @@ export function WindingTimeline({ items, variant }: WindingTimelineProps) {
               viewport={{
                 once: true,
                 margin:
-                  isHome && isNarrow ? "-80px 3000px -80px 3000px" : "-80px",
+                  isNarrow ? "-80px 3000px -80px 3000px" : "-80px",
               }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               className={cn(
@@ -231,8 +227,8 @@ export function WindingTimeline({ items, variant }: WindingTimelineProps) {
                       index > 0 && "md:pt-16",
                     )
                   : cn(
-                      "md:grid-cols-[170px_1fr] md:pl-40",
-                      index > 0 && "pt-6 md:pt-16",
+                      "w-[85%] shrink-0 snap-start sm:w-[65%] md:w-auto md:shrink md:grid-cols-[170px_1fr] md:pl-40",
+                      index > 0 && "md:pt-16",
                     ),
               )}
             >
@@ -385,18 +381,16 @@ export function WindingTimeline({ items, variant }: WindingTimelineProps) {
         })}
       </div>
 
-      {isHome ? (
-        <RailControls
-          label="Career path"
-          count={items.length}
-          activeIndex={rail.activeIndex}
-          progress={rail.progress}
-          canPrev={rail.canPrev}
-          canNext={rail.canNext}
-          onPrev={rail.prev}
-          onNext={rail.next}
-        />
-      ) : null}
+      <RailControls
+        label={isHome ? "Career path" : "Experience"}
+        count={items.length}
+        activeIndex={rail.activeIndex}
+        progress={rail.progress}
+        canPrev={rail.canPrev}
+        canNext={rail.canNext}
+        onPrev={rail.prev}
+        onNext={rail.next}
+      />
     </div>
   );
 }

@@ -21,6 +21,7 @@ import { HeroEyebrow, HeroVisual, Squiggle } from "@/components/decorations";
 import { HeroWebGL } from "@/components/hero-webgl";
 import { ContactSection } from "@/components/contact-section";
 import { MotionReveal } from "@/components/motion-reveal";
+import { ScrollRail } from "@/components/scroll-rail";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -35,11 +36,11 @@ export const metadata: Metadata = {
 // Presentation config for the Recognition & Highlights list, matched
 // to AWARDS by index.
 const AWARD_ICONS = [Award, Trophy, Bot, GraduationCap] as const;
-const AWARD_ACCENTS = [
-  "text-clay",
-  "text-gold",
-  "text-terracotta",
-  "text-moss",
+const AWARD_ICON_STYLES = [
+  { chip: "bg-clay/10", icon: "text-clay" },
+  { chip: "bg-gold/15", icon: "text-clay" },
+  { chip: "bg-terracotta/10", icon: "text-terracotta" },
+  { chip: "bg-moss/10", icon: "text-moss" },
 ] as const;
 
 export default async function ResumePage() {
@@ -251,8 +252,12 @@ export default async function ResumePage() {
           </div>
         </MotionReveal>
 
-        <div className="grid gap-6 lg:grid-cols-3">
-          <MotionReveal>
+        <MotionReveal>
+          <ScrollRail
+            label="Education"
+            className="md:mx-0 md:grid md:snap-none md:grid-cols-1 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3"
+          >
+            <div className="w-[85%] shrink-0 snap-start sm:w-[65%] md:w-auto md:shrink">
             <article className="h-full rounded-[1.75rem] border border-ink/10 bg-paper p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-terracotta/10 text-terracotta">
                 <GraduationCap className="size-6" aria-hidden="true" />
@@ -268,9 +273,9 @@ export default async function ResumePage() {
                   "Formal foundations in computation, software engineering, systems thinking, and problem-solving."}
               </p>
             </article>
-          </MotionReveal>
+            </div>
 
-          <MotionReveal delay={0.04}>
+            <div className="w-[85%] shrink-0 snap-start sm:w-[65%] md:w-auto md:shrink">
             <article className="h-full rounded-[1.75rem] border border-ink/10 bg-paper p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-moss/10 text-moss">
                 <GraduationCap className="size-6" aria-hidden="true" />
@@ -286,9 +291,9 @@ export default async function ResumePage() {
                 Communications Engineering
               </p>
             </article>
-          </MotionReveal>
+            </div>
 
-          <MotionReveal delay={0.08}>
+            <div className="w-[85%] shrink-0 snap-start sm:w-[65%] md:w-auto md:shrink">
             <article className="h-full rounded-[1.75rem] border border-ink/10 bg-paper p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gold/15 text-clay">
                 <BadgeCheck className="size-6" aria-hidden="true" />
@@ -304,8 +309,9 @@ export default async function ResumePage() {
                 and self-hosted infrastructure.
               </p>
             </article>
-          </MotionReveal>
-        </div>
+            </div>
+          </ScrollRail>
+        </MotionReveal>
       </section>
       <section id="achievements" className="border-y border-ink/10 bg-gold/10">
         <div className="mx-auto max-w-7xl px-6 py-28 lg:px-10">
@@ -332,29 +338,40 @@ export default async function ResumePage() {
             </div>
           </MotionReveal>
 
-          <div className="border-t border-ink/15">
-            {AWARDS.map((award, index) => {
-              const Icon = AWARD_ICONS[index % AWARD_ICONS.length];
-              return (
-                <MotionReveal key={award.title} delay={index * 0.06}>
-                  <article className="grid items-start gap-5 border-b border-ink/15 py-8 md:grid-cols-[1.1fr_1.15fr] md:gap-10 md:py-10">
-                    <div className="flex items-start gap-4">
-                      <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-paper shadow-sm">
+          <MotionReveal>
+            <ScrollRail
+              label="Recognition and highlights"
+              className="md:mx-0 md:grid md:snap-none md:grid-cols-1 md:gap-0 md:overflow-visible md:px-0 md:pb-0 md:border-t md:border-ink/15"
+            >
+              {AWARDS.map((award, index) => {
+                const Icon = AWARD_ICONS[index % AWARD_ICONS.length];
+                const iconStyle =
+                  AWARD_ICON_STYLES[index % AWARD_ICON_STYLES.length];
+                return (
+                  <div
+                    key={award.title}
+                    className="w-[85%] shrink-0 snap-start sm:w-[65%] md:w-auto md:shrink"
+                  >
+                  <article className="grid h-full items-start gap-5 rounded-[1.75rem] border border-ink/10 bg-paper p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl md:rounded-none md:border-x-0 md:border-t-0 md:border-ink/15 md:bg-transparent md:px-0 md:py-10 md:shadow-none md:transition-none md:grid-cols-[1.1fr_1.15fr] md:gap-10 md:hover:translate-y-0 md:hover:shadow-none">
+                    <div className="flex flex-col gap-5 md:flex-row md:items-start md:gap-4">
+                      <span
+                        className={cn(
+                          "flex h-12 w-12 shrink-0 items-center justify-center rounded-full",
+                          iconStyle.chip,
+                        )}
+                      >
                         <Icon
-                          className={cn(
-                            "size-5",
-                            AWARD_ACCENTS[index % AWARD_ACCENTS.length],
-                          )}
+                          className={cn("size-6", iconStyle.icon)}
                           aria-hidden="true"
                         />
                       </span>
                       <div>
-                        <div className="font-mono text-[10px] uppercase tracking-widest text-terracotta">
-                          {award.meta}
-                        </div>
-                        <h3 className="mt-3 font-display text-2xl font-bold leading-tight text-ink">
+                        <h3 className="min-h-[4rem] font-display text-2xl font-bold leading-tight text-ink md:min-h-0">
                           {award.title}
                         </h3>
+                        <div className="mt-2 font-mono text-[10px] uppercase tracking-widest text-terracotta">
+                          {award.meta}
+                        </div>
                       </div>
                     </div>
                     <div>
@@ -374,10 +391,11 @@ export default async function ResumePage() {
                       ) : null}
                     </div>
                   </article>
-                </MotionReveal>
-              );
-            })}
-          </div>
+                  </div>
+                );
+              })}
+            </ScrollRail>
+          </MotionReveal>
         </div>
       </section>
       <ContactSection />

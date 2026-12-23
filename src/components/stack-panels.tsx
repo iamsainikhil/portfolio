@@ -6,6 +6,7 @@ import {
   Server,
 } from "lucide-react";
 import { MotionReveal } from "@/components/motion-reveal";
+import { ScrollRail } from "@/components/scroll-rail";
 import {
   STACK_GROUPS,
   TECH_LOGO_SLUGS,
@@ -34,15 +35,22 @@ const STACK_FILE_NAMES = [
  */
 export function StackPanels() {
   return (
-    <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-      {STACK_GROUPS.map((group, index) => {
-        const Icon = STACK_ICONS[index % STACK_ICONS.length];
-        const accent =
-          STACK_CODE_ACCENTS[index % STACK_CODE_ACCENTS.length];
-        const fileName =
-          STACK_FILE_NAMES[index % STACK_FILE_NAMES.length];
-        return (
-          <MotionReveal key={group.title} delay={index * 0.08}>
+    <MotionReveal>
+      <ScrollRail
+        label="Skills"
+        className="items-start md:mx-0 md:grid md:items-stretch md:snap-none md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-4"
+      >
+        {STACK_GROUPS.map((group, index) => {
+          const Icon = STACK_ICONS[index % STACK_ICONS.length];
+          const accent =
+            STACK_CODE_ACCENTS[index % STACK_CODE_ACCENTS.length];
+          const fileName =
+            STACK_FILE_NAMES[index % STACK_FILE_NAMES.length];
+          return (
+            <div
+              key={group.title}
+              className="w-[85%] shrink-0 snap-start sm:w-[65%] md:w-auto md:shrink"
+            >
             {/* stack.json editor panel: all four files share the
                 same title-bar and code-line structure, so content
                 aligns across cards by construction. */}
@@ -69,7 +77,7 @@ export function StackPanels() {
                   aria-hidden="true"
                 />
               </div>
-              <div className="flex-1 p-5 font-mono text-[10.5px] leading-6">
+              <div className="flex-1 p-4 font-mono text-[10.5px] leading-5 md:p-5 md:leading-6">
                 <div className="text-ink/35">{"{"}</div>
                 <div className="pl-4">
                   <span className="text-ink/35">{"\""}</span>
@@ -78,12 +86,12 @@ export function StackPanels() {
                 </div>
                 {group.sections.map((section, sectionIndex) => (
                   <div key={section.label}>
-                    <div className="pl-8">
+                    <div className="pl-6 md:pl-8">
                       <span className="text-ink/35">{"\""}</span>
                       <span className="text-ink/70">{section.label}</span>
                       <span className="text-ink/35">{"\": ["}</span>
                     </div>
-                    <ul className="pl-10">
+                    <ul className="grid grid-cols-2 gap-x-3 pl-6 md:block md:pl-10">
                       {section.items.map((item, itemIndex) => {
                         const slug = TECH_LOGO_SLUGS[item];
                         return (
@@ -123,7 +131,7 @@ export function StackPanels() {
                         );
                       })}
                     </ul>
-                    <div className="pl-8 text-ink/35">
+                    <div className="pl-6 text-ink/35 md:pl-8">
                       ]
                       {sectionIndex < group.sections.length - 1 ? "," : ""}
                     </div>
@@ -133,8 +141,10 @@ export function StackPanels() {
                 <div className="text-ink/35">{"}"}</div>
               </div>
             </div>
-          </MotionReveal>
-        );
-      })}
-    </div>  );
+            </div>
+          );
+        })}
+      </ScrollRail>
+    </MotionReveal>
+  );
 }
