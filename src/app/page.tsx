@@ -65,7 +65,7 @@ export default async function Home() {
                     "min-h-12 gap-2 rounded-full bg-terracotta px-6 text-sm font-semibold text-bone dark:text-[#140c0a] hover:bg-clay",
                 })}
               >
-                Explore my work
+                Explore work
                 <ArrowDownRight className="size-4" />
               </Link>
               <Link
@@ -76,7 +76,7 @@ export default async function Home() {
                     "min-h-12 gap-2 rounded-full border-ink/20 px-6 text-sm hover:border-moss hover:text-moss",
                 })}
               >
-                Resume
+                View resume
                 <FileText className="size-4" aria-hidden="true" />
               </Link>
             </div>
@@ -225,12 +225,6 @@ export default async function Home() {
               <p className="mt-8 max-w-lg text-lg leading-8 text-bone/70">
                 Great engineering turns complex problems into calm, dependable software. I focus on clear trade-offs, fast feedback, and foundations built to evolve with the product.
               </p>
-              <Link
-                href="/#contact"
-                className="mt-9 inline-flex items-center gap-1.5 border-b border-gold pb-2 text-sm text-sand transition hover:text-bone"
-              >
-                Contact me
-              </Link>
             </div>
           </MotionReveal>
 

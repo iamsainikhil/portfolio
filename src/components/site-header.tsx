@@ -108,7 +108,7 @@ export function SiteHeader() {
             className={buttonVariants({
               variant: "outline",
               className:
-                "hidden min-h-11 rounded-full border-ink/20 px-5 text-sm hover:border-terracotta hover:bg-terracotta hover:text-bone dark:hover:text-[#140c0a] sm:inline-flex",
+                "hidden min-h-11 rounded-full border-ink/20 px-5 text-sm hover:border-terracotta hover:bg-terracotta hover:text-bone dark:hover:border-terracotta dark:hover:bg-terracotta dark:hover:text-[#140c0a] sm:inline-flex",
             })}
           >
             Contact me

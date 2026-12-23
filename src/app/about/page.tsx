@@ -68,7 +68,7 @@ export default function AboutPage() {
                       "min-h-12 gap-2 rounded-full bg-terracotta px-6 text-sm font-semibold text-bone dark:text-[#140c0a] hover:bg-clay",
                   })}
                 >
-                  Explore my work
+                  Explore work
                   <ArrowDownRight className="size-4" />
                 </Link>
                 <Link

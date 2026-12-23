@@ -5,7 +5,6 @@ import {
   Award,
   BadgeCheck,
   Bot,
-  FileText,
   GraduationCap,
   Mail,
   Route,
@@ -83,8 +82,9 @@ export default async function ResumePage() {
     },
   ];
   const aboutCard = aboutCards[0];
-  const resumeUrl = process.env.NEXT_PUBLIC_RESUME_URL || "";
-  const cvHref = resumeUrl || `mailto:${SITE.email}?subject=Resume%20request`;
+  const linkedInHref =
+    SITE.socials.find((social) => social.label === "LinkedIn")?.href ??
+    "https://linkedin.com/in/iamsainikhil";
 
   return (
     <>
@@ -116,17 +116,16 @@ export default async function ResumePage() {
             <MotionReveal delay={0.3}>
               <div className="mt-10 flex flex-wrap items-center gap-4">
                 <a
-                  href={cvHref}
-                  {...(resumeUrl
-                    ? { target: "_blank", rel: "noopener noreferrer" }
-                    : {})}
+                  href={linkedInHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className={buttonVariants({
                     className:
                       "min-h-12 gap-2 rounded-full bg-terracotta px-6 text-sm font-semibold text-bone dark:text-[#140c0a] hover:bg-clay",
                   })}
                 >
-                  Download Resume
-                  <FileText className="size-4" aria-hidden="true" />
+                  LinkedIn
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
                 </a>
                 <Link
                   href="/#contact"

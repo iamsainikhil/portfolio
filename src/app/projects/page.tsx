@@ -64,7 +64,7 @@ export default async function ProjectsPage() {
                       "min-h-12 gap-2 rounded-full border-ink/20 px-6 text-sm hover:border-moss hover:text-moss",
                   })}
                 >
-                  More projects on GitHub
+                  View on GitHub
                   <ArrowUpRight className="size-4" />
                 </a>
               </div>
