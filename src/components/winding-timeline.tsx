@@ -11,6 +11,7 @@ import {
 import { ChevronDown } from "lucide-react";
 import type { ExperienceEntry } from "@/lib/content";
 import { cn } from "@/lib/utils";
+import { RailControls, useScrollRail } from "@/components/scroll-rail";
 
 const DOT_BORDERS = [
   "border-gold",
@@ -96,6 +97,32 @@ export function WindingTimeline({ items, variant }: WindingTimelineProps) {
     return () => observer.disconnect();
   }, []);
 
+  // Home on mobile is a horizontal snap rail (see the list container
+  // below); track the breakpoint so entrance animation can cover
+  // off-screen slides instead of leaving them at opacity 0 mid-swipe.
+  const [isNarrow, setIsNarrow] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const sync = () => setIsNarrow(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  const railRef = useRef<HTMLDivElement>(null);
+  const rail = useScrollRail(railRef, items.length);
+
+  // The home mobile rail is a carousel: each slide is a stop the user
+  // swipes to, so open every role up front instead of gating bullets
+  // behind a tap per slide. Desktop keeps the first-open teaser.
+  // Runs on mount and on breakpoint crossings only, so a role the
+  // user collapses on mobile stays collapsed until the next crossing.
+  useEffect(() => {
+    if (variant === "home" && isNarrow) {
+      setOpenItems(new Set(items.map((_, index) => index)));
+    }
+  }, [variant, isNarrow, items]);
+
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start 0.75", "end 0.6"],
@@ -152,7 +179,19 @@ export function WindingTimeline({ items, variant }: WindingTimelineProps) {
         )}
       </svg>
 
-      <div className={cn("relative", isHome ? "space-y-10 md:space-y-0" : "space-y-6 md:space-y-0")}>
+      <div
+        ref={isHome ? railRef : undefined}
+        onScroll={isHome ? rail.onScroll : undefined}
+        tabIndex={isHome ? 0 : undefined}
+        role={isHome ? "region" : undefined}
+        aria-label={isHome ? "Career path" : undefined}
+        className={cn(
+          "relative",
+          isHome
+            ? "scroll-rail flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain items-start pb-1 -mx-6 px-6 scroll-pl-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:mx-0 md:block md:snap-none md:overflow-visible md:px-0 md:pb-0 md:space-y-0"
+            : "space-y-6 md:space-y-0",
+        )}
+      >
         {items.map((entry, index) => {
           const highlight = variant === "resume" && index === 0;
           // Activated dot fills with its card's bg (punched-ring look).
@@ -178,12 +217,19 @@ export function WindingTimeline({ items, variant }: WindingTimelineProps) {
               key={`${entry.company}-${entry.role}`}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
+              viewport={{
+                once: true,
+                margin:
+                  isHome && isNarrow ? "-80px 3000px -80px 3000px" : "-80px",
+              }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               className={cn(
                 "relative grid gap-5 md:items-start",
                 isHome
-                  ? cn("md:grid-cols-[150px_1fr] md:pl-36", index > 0 && "md:pt-16")
+                  ? cn(
+                      "w-[85%] shrink-0 snap-start sm:w-[65%] md:w-auto md:shrink md:grid-cols-[150px_1fr] md:pl-36",
+                      index > 0 && "md:pt-16",
+                    )
                   : cn(
                       "md:grid-cols-[170px_1fr] md:pl-40",
                       index > 0 && "pt-6 md:pt-16",
@@ -338,6 +384,19 @@ export function WindingTimeline({ items, variant }: WindingTimelineProps) {
           );
         })}
       </div>
+
+      {isHome ? (
+        <RailControls
+          label="Career path"
+          count={items.length}
+          activeIndex={rail.activeIndex}
+          progress={rail.progress}
+          canPrev={rail.canPrev}
+          canNext={rail.canNext}
+          onPrev={rail.prev}
+          onNext={rail.next}
+        />
+      ) : null}
     </div>
   );
 }

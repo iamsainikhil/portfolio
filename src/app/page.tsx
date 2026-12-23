@@ -11,6 +11,7 @@ import { HeroEyebrow, HeroVisual, Squiggle } from "@/components/decorations";
 import { MotionReveal } from "@/components/motion-reveal";
 import { BuildLoop } from "@/components/build-loop";
 import { WorkCard } from "@/components/work-card";
+import { ScrollRail } from "@/components/scroll-rail";
 import { buttonVariants } from "@/components/ui/button";
 import { WindingTimeline } from "@/components/winding-timeline";
 
@@ -136,16 +137,21 @@ export default async function Home() {
         </MotionReveal>
 
         {projects.length ? (
-          <div className="grid gap-6 md:grid-cols-2">
-            {projects.slice(0, 4).map((project, index) => (
-              <MotionReveal
-                key={project.id ?? project.title}
-                delay={index * 0.08}
-              >
-                <WorkCard project={project} index={index} />
-              </MotionReveal>
-            ))}
-          </div>
+          <MotionReveal>
+            <ScrollRail
+              label="Projects"
+              className="md:mx-0 md:grid md:snap-none md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0"
+            >
+              {projects.slice(0, 4).map((project, index) => (
+                <div
+                  key={project.id ?? project.title}
+                  className="w-[85%] shrink-0 snap-start sm:w-[65%] md:w-auto md:shrink"
+                >
+                  <WorkCard project={project} index={index} />
+                </div>
+              ))}
+            </ScrollRail>
+          </MotionReveal>
         ) : (
           <p className="rounded-3xl border border-dashed border-ink/20 bg-paper p-8 text-sm text-muted-foreground">
             No projects to show yet, no projects with `display: true` were
@@ -178,13 +184,21 @@ export default async function Home() {
           </MotionReveal>
 
           {articles.length ? (
-            <div className="grid gap-6 md:grid-cols-3">
-              {articles.map((article, index) => (
-                <MotionReveal key={article.id} delay={index * 0.08}>
-                  <ArticleCard article={article} index={index} />
-                </MotionReveal>
-              ))}
-            </div>
+            <MotionReveal>
+              <ScrollRail
+                label="Writing"
+                className="md:mx-0 md:grid md:snap-none md:grid-cols-3 md:overflow-visible md:px-0 md:pb-0"
+              >
+                {articles.map((article, index) => (
+                  <div
+                    key={article.id}
+                    className="w-[85%] shrink-0 snap-start sm:w-[60%] md:w-auto md:shrink"
+                  >
+                    <ArticleCard article={article} index={index} />
+                  </div>
+                ))}
+              </ScrollRail>
+            </MotionReveal>
           ) : (
             <p className="rounded-3xl border border-dashed border-ink/20 bg-cream p-8 text-sm text-muted-foreground">
               Notes will appear here once articles are fetched from Prismic.

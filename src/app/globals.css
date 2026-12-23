@@ -404,6 +404,16 @@
   transform: scale(1.02);
 }
 
+/* Home mobile rails (scroll-rail.tsx, winding timeline): the rail
+   has its own counter/controls, so the native bar stays hidden. */
+.scroll-rail {
+  scrollbar-width: none;
+}
+
+.scroll-rail::-webkit-scrollbar {
+  display: none;
+}
+
 /* Thin branded scrollbar for the scrollable MacBook screens. */
 .macbook-screen {
   scrollbar-width: thin;
