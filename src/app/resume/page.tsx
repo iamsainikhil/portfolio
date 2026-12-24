@@ -135,7 +135,7 @@ export default async function ResumePage() {
                       "min-h-12 gap-2 rounded-full border-ink/20 px-6 text-sm hover:border-moss hover:text-moss",
                   })}
                 >
-                  Contact me
+                  Contact
                   <Mail className="size-4" aria-hidden="true" />
                 </Link>
               </div>

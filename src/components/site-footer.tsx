@@ -162,16 +162,6 @@ export function SiteFooter() {
           >
             Home
           </Link>
-          <a
-            href={SITE.archiveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-cursor="Old site"
-            data-cursor-accent={theme.accent}
-            className={TEXT_LINK_CLASS}
-          >
-            Archive
-          </a>
           <button
             type="button"
             onClick={scrollToTop}

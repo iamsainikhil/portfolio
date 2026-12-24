@@ -10,7 +10,6 @@ export const SITE = {
   description:
     "9+ years building high-performance full-stack web apps: architecture leadership, experimentation, and AI tooling from early startup to enterprise scale.",
   email: "hello@iamsainikhil.com",
-  archiveUrl: "https://iamsainikhil.github.io/",
   socials: [
     {
       label: "Twitter",

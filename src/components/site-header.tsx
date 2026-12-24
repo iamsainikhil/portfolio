@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
@@ -21,6 +21,7 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -32,6 +33,18 @@ export function SiteHeader() {
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   // Same-page header clicks (e.g. the logo while already home, scrolled
   // down) do not trigger Next's scroll-to-top, which would leave the
@@ -111,17 +124,23 @@ export function SiteHeader() {
                 "hidden min-h-11 rounded-full border-ink/20 px-5 text-sm hover:border-terracotta hover:bg-terracotta hover:text-bone dark:hover:border-terracotta dark:hover:bg-terracotta dark:hover:text-[#140c0a] sm:inline-flex",
             })}
           >
-            Contact me
+            Contact
           </Link>
 
           <button
             type="button"
+            ref={menuButtonRef}
             className="flex h-11 w-11 items-center justify-center rounded-full border border-ink/20 text-ink transition hover:border-terracotta hover:text-terracotta md:hidden"
             aria-expanded={open}
+            aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((value) => !value)}
           >
-            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+            {open ? (
+              <X className="size-5" aria-hidden="true" />
+            ) : (
+              <Menu className="size-5" aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>
@@ -129,6 +148,7 @@ export function SiteHeader() {
       <AnimatePresence>
         {open ? (
           <motion.nav
+            id="mobile-menu"
             aria-label="Mobile"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
@@ -142,6 +162,9 @@ export function SiteHeader() {
                   key={item.label}
                   href={item.href}
                   onClick={handleTopClick(item.href)}
+                  aria-current={
+                    isActive(pathname, item.activePrefixes) ? "page" : undefined
+                  }
                   className={cn(
                     "rounded-full px-4 py-3 font-display text-lg font-semibold text-ink transition hover:bg-terracotta/10 hover:text-terracotta",
                     isActive(pathname, item.activePrefixes) &&
@@ -155,7 +178,7 @@ export function SiteHeader() {
                 href={CONTACT_HREF}
                 className="mt-2 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-terracotta px-5 text-sm font-semibold text-bone transition dark:text-[#140c0a] hover:bg-clay"
               >
-                Contact me
+                Contact
               </Link>
             </div>
           </motion.nav>
