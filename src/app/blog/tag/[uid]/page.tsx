@@ -40,7 +40,7 @@ export default async function TagPage({
         <div className="mt-14 grid gap-x-6 gap-y-12 md:grid-cols-3">
           {articles.map((article, index) => (
             <MotionReveal key={article.id} delay={index * 0.06}>
-              <ArticleCard article={article} index={index} />
+              <ArticleCard article={article} />
             </MotionReveal>
           ))}
         </div>

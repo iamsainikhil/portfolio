@@ -189,12 +189,12 @@ export default async function Home() {
                 label="Writing"
                 className="md:mx-0 md:grid md:snap-none md:grid-cols-3 md:overflow-visible md:px-0 md:pb-0"
               >
-                {articles.map((article, index) => (
+                {articles.map((article) => (
                   <div
                     key={article.id}
                     className="w-[85%] shrink-0 snap-start sm:w-[60%] md:w-auto md:shrink"
                   >
-                    <ArticleCard article={article} index={index} />
+                    <ArticleCard article={article} />
                   </div>
                 ))}
               </ScrollRail>
