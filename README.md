@@ -153,6 +153,11 @@ apps, so their paths keep working under this domain:
 | `/qr-canvas/*`, `/short-links/*` | Rewritten to their own deployments |
 | `/weather-react/*`, `/trimtube/*` | Redirected to their own deployments |
 
+The retired blog subdomain `blog.iamsainikhil.com` redirects here:
+`/` to `/blog`, `/article/:uid` to `/blog/:uid`,
+`/category/:uid` to `/blog/category/:uid`, and `/tag/:uid` to
+`/blog/tag/:uid`.
+
 **Firestore rules** are deployed separately from the app. Vercel does
 not publish them. From the repo root, after a one-time
 `firebase login`:

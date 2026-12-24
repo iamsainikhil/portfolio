@@ -68,6 +68,32 @@ const nextConfig: NextConfig = {
         destination: "https://trimtube.vercel.app/:path*",
         permanent: false,
       },
+      // Legacy blog subdomain (blog.iamsainikhil.com) redirects to the
+      // blog section on the apex domain.
+      {
+        source: "/",
+        destination: "https://iamsainikhil.com/blog",
+        permanent: true,
+        has: [{ type: "host", value: "blog.iamsainikhil.com" }],
+      },
+      {
+        source: "/article/:uid",
+        destination: "https://iamsainikhil.com/blog/:uid",
+        permanent: true,
+        has: [{ type: "host", value: "blog.iamsainikhil.com" }],
+      },
+      {
+        source: "/category/:uid",
+        destination: "https://iamsainikhil.com/blog/category/:uid",
+        permanent: true,
+        has: [{ type: "host", value: "blog.iamsainikhil.com" }],
+      },
+      {
+        source: "/tag/:uid",
+        destination: "https://iamsainikhil.com/blog/tag/:uid",
+        permanent: true,
+        has: [{ type: "host", value: "blog.iamsainikhil.com" }],
+      },
     ];
   },
 };
