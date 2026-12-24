@@ -106,9 +106,13 @@ export async function GET() {
   lines.push("## Notes (blog)");
   lines.push("");
   lines.push(
-    "The Notes blog is written solely by Sai Nikhil and published occasionally, when a project or experiment teaches something worth keeping. It is aimed at developers building for the web. Topics include full-stack engineering, experimentation, architecture, AI developer tooling, Prismic and Next.js, serverless deployment, webhooks, theming, and React applications. The full archive is at " +
+    "The Notes blog is written solely by Sai Nikhil and published occasionally, when a project or experiment teaches something worth keeping. It is aimed at developers building for the web. Topics include full-stack engineering, experimentation, architecture, AI developer tooling, Prismic and Next.js, serverless deployment, webhooks, theming, and React applications. The full notes archive is at " +
       `${SITE_URL}/blog` +
-      " and new posts are available via RSS at " +
+      ", with category indexes at " +
+      `${SITE_URL}/blog/category/:slug` +
+      " and tag indexes at " +
+      `${SITE_URL}/blog/tag/:tag` +
+      ". New posts are available via RSS at " +
       `${SITE_URL}/feed.xml` +
       ".",
   );
@@ -125,7 +129,7 @@ export async function GET() {
   lines.push(`- [About](${SITE_URL}/about): background, capability matrix, tinkering marquee`);
   lines.push(`- [Résumé](${SITE_URL}/resume): experience timeline, skills & tools, education, awards, CV download`);
   lines.push(`- [Projects](${SITE_URL}/projects): all projects with detail pages`);
-  lines.push(`- [Notes](${SITE_URL}/blog): searchable archive of writing`);
+  lines.push(`- [Notes](${SITE_URL}/blog): searchable archive of writing with category and tag indexes`);
   lines.push(`- [RSS feed](${SITE_URL}/feed.xml)`);
   lines.push("");
 

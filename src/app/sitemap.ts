@@ -49,25 +49,27 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         : {}),
     }));
 
-  const categoryUIDs = new Set<string>();
+  const categorySlugs = new Set<string>();
   const tags = new Set<string>();
   for (const article of articles) {
     for (const group of article.data.categories ?? []) {
       const category = group.category;
       if (
         prismic.isFilled.link(category) &&
-        category.link_type === "Document" &&
-        category.uid
+        category.link_type === "Document"
       ) {
-        categoryUIDs.add(category.uid);
+        // Legacy category documents have no UID and expose their public
+        // slug instead; the grouped field also stores it as a fallback.
+        const slug = category.uid ?? category.slug ?? group.slug;
+        if (slug) categorySlugs.add(slug);
       }
     }
     for (const tag of article.tags ?? []) tags.add(tag);
   }
 
   const taxonomyRoutes: MetadataRoute.Sitemap = [
-    ...[...categoryUIDs].map((uid) => ({
-      url: `${SITE_URL}/blog/category/${uid}`,
+    ...[...categorySlugs].map((slug) => ({
+      url: `${SITE_URL}/blog/category/${encodeURIComponent(slug)}`,
       priority: 0.6,
       changeFrequency: "weekly" as const,
     })),
