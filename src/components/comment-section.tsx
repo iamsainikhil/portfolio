@@ -301,9 +301,14 @@ export function CommentSection({
   }
 
   return (
-    <section aria-labelledby="comments-heading" className="mt-14">
+    <section
+      id="comments"
+      aria-labelledby="comments-heading"
+      className="scroll-mt-32"
+    >
       <h2
         id="comments-heading"
+        tabIndex={-1}
         className="border-b border-ink/15 pb-4 font-display text-2xl font-bold text-ink"
       >
         {displayedComments.length} {displayedComments.length === 1 ? "Comment" : "Comments"}
@@ -340,7 +345,10 @@ export function CommentSection({
               are set.
             </p>
           ) : (
-            <form onSubmit={handleSubmit}>
+            <form
+              onSubmit={handleSubmit}
+              aria-busy={status === "sending"}
+            >
               <Label htmlFor="comment-message" className="sr-only">
                 Comment
               </Label>
@@ -348,6 +356,8 @@ export function CommentSection({
                 id="comment-message"
                 name="message"
                 required
+                aria-invalid={error ? true : undefined}
+                aria-describedby={error ? "comment-error" : undefined}
                 rows={expanded ? 4 : 1}
                 maxLength={2000}
                 placeholder="Say something"
@@ -418,17 +428,27 @@ export function CommentSection({
               ) : null}
 
               {status === "sent" ? (
-                <p className="mt-3 text-sm font-medium text-moss">
+                <p
+                  role="status"
+                  className="mt-3 text-sm font-medium text-moss"
+                >
                   Thanks. Your comment is awaiting review.
                 </p>
               ) : null}
               {status === "error" ? (
-                <p className="mt-3 text-sm font-medium text-destructive">
+                <p
+                  role="alert"
+                  className="mt-3 text-sm font-medium text-destructive"
+                >
                   Could not post. Please try again.
                 </p>
               ) : null}
               {error ? (
-                <p className="mt-3 text-sm font-medium text-destructive">
+                <p
+                  id="comment-error"
+                  role="alert"
+                  className="mt-3 text-sm font-medium text-destructive"
+                >
                   {error}
                 </p>
               ) : null}

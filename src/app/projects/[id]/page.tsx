@@ -11,8 +11,7 @@ import {
   Clapperboard,
   Laugh,
 } from "lucide-react";
-import { CommentSection } from "@/components/comment-section";
-import { ReactionBar } from "@/components/reaction-bar";
+import { EngagementSection } from "@/components/engagement-section";
 import { simpleIconSrc, splitTags, techLogoSlug } from "@/lib/content";
 import { reactionPageKey } from "@/lib/engagement";
 import { SITE, SITE_URL } from "@/lib/site";
@@ -23,7 +22,6 @@ import {
   getProjects,
   getReactions,
 } from "@/lib/data/firestore";
-import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 
 export const revalidate = 60;
@@ -167,13 +165,14 @@ export default async function ProjectPage({
         <div>
           <div className="mt-10">
           <div className="flex flex-wrap items-center gap-2">
+            {/* Static metadata tags: soft filled labels with no border or
+                hover treatment so they do not read as clickable chips. */}
             {splitTags(project.tags).map((tag) => {
               const slug = techLogoSlug(tag);
               return (
-                <Badge
+                <span
                   key={tag}
-                  variant="outline"
-                  className="h-auto gap-1.5 rounded-full border-ink/20 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-moss"
+                  className="inline-flex cursor-default select-none items-center gap-1.5 rounded-full bg-moss/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-moss"
                 >
                   {slug ? (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -183,20 +182,23 @@ export default async function ProjectPage({
                       width={14}
                       height={14}
                       loading="lazy"
-                      className="h-3.5 w-3.5 dark:brightness-0 dark:invert"
+                      className="h-3.5 w-3.5 opacity-70 dark:brightness-0 dark:invert"
                     />
                   ) : null}
                   {tag}
-                </Badge>
+                </span>
               );
             })}
             {year && !Number.isNaN(year) ? (
-              <Badge
-                variant="outline"
-                className="h-auto rounded-full border-ink/20 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-muted-foreground"
-              >
-                {year}
-              </Badge>
+              <>
+                <span
+                  aria-hidden="true"
+                  className="h-4 w-px bg-ink/15"
+                />
+                <span className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+                  {year}
+                </span>
+              </>
             ) : null}
           </div>
 
@@ -307,11 +309,13 @@ export default async function ProjectPage({
         ) : null}
 
         <div className="mt-16">
-          <ReactionBar
+          <EngagementSection
+            kind="project"
             pageKey={reactionPageKey("project", id)}
             initialCounts={reactions}
+            path={`projects/${id}`}
+            comments={comments}
           />
-          <CommentSection path={`projects/${id}`} comments={comments} />
         </div>
       </div>
 

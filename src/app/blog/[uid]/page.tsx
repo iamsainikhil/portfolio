@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PrefetchLink } from "@/components/prefetch-link";
 import * as prismic from "@prismicio/client";
-import { PrismicNextImage, PrismicNextLink } from "@prismicio/next";
+import { PrismicNextImage } from "@prismicio/next";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 import { notFound } from "next/navigation";
 import {
@@ -13,12 +13,10 @@ import {
 } from "@/lib/prismic/queries";
 import { SITE, SITE_URL } from "@/lib/site";
 import { ArticleBody } from "@/components/article-body";
-import { CommentSection } from "@/components/comment-section";
-import { ReactionBar } from "@/components/reaction-bar";
+import { EngagementSection } from "@/components/engagement-section";
 import { ReadingProgress } from "@/components/reading-progress";
 import { getApprovedArticleComments, getReactions } from "@/lib/data/firestore";
 import { reactionPageKey } from "@/lib/engagement";
-import { linkResolver } from "@/lib/prismic/client";
 import {
   articleExcerpt,
   articleTags,
@@ -133,31 +131,50 @@ export default async function ArticlePage({
       <div className="mx-auto max-w-3xl text-center">
         {categories.length ? (
           <div className="mt-10 flex flex-wrap justify-center gap-2">
-            {categories.map((category) => (
-              <PrismicNextLink
-                key={category.id}
-                document={category}
-                linkResolver={linkResolver}
-              >
+            {categories.map((category) => {
+              const categorySlug = category.uid ?? category.slugs?.[0];
+              const chip = (
                 <Badge
                   variant="outline"
                   className="h-auto rounded-full border-ink/20 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-moss transition hover:border-terracotta hover:text-terracotta"
                 >
                   {category.data.name}
                 </Badge>
-              </PrismicNextLink>
-            ))}
+              );
+              return categorySlug ? (
+                <PrefetchLink
+                  key={category.id}
+                  href={`/blog/category/${categorySlug}`}
+                  prefetch={true}
+                  data-cursor="Category"
+                  className="inline-flex"
+                >
+                  {chip}
+                </PrefetchLink>
+              ) : (
+                <span key={category.id} className="inline-flex">
+                  {chip}
+                </span>
+              );
+            })}
           </div>
         ) : tags.length ? (
           <div className="mt-10 flex flex-wrap justify-center gap-2">
             {tags.map((tag) => (
-              <Badge
+              <PrefetchLink
                 key={tag}
-                variant="outline"
-                className="h-auto rounded-full border-ink/20 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-moss"
+                href={`/blog/tag/${encodeURIComponent(tag)}`}
+                prefetch={true}
+                data-cursor="Tag"
+                className="inline-flex"
               >
-                {tag}
-              </Badge>
+                <Badge
+                  variant="outline"
+                  className="h-auto rounded-full border-ink/20 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-moss transition hover:border-terracotta hover:text-terracotta"
+                >
+                  {tag}
+                </Badge>
+              </PrefetchLink>
             ))}
           </div>
         ) : null}
@@ -200,57 +217,16 @@ export default async function ArticlePage({
           slices={(article.data.body ?? []) as unknown as ArticleSlice[]}
         />
       </div>
-
-      {author ? (
-        <div className="mx-auto mt-16 max-w-2xl rounded-[2rem] border border-ink/10 bg-paper p-8">
-          <div className="font-mono text-[10px] uppercase tracking-[.22em] text-terracotta">
-            Written by
-          </div>
-          <div className="mt-5 flex items-center gap-4">
-            {prismic.isFilled.image(author.data.avatar) &&
-            author.data.avatar.url ? (
-              <PrismicNextImage
-                field={author.data.avatar}
-                className="h-14 w-14 shrink-0 rounded-full object-cover"
-              />
-            ) : null}
-            <div>
-              <div className="font-display text-xl font-bold text-ink">
-                {author.data.name}
-              </div>
-              {author.data.social_links?.length ? (
-                <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-sm text-moss">
-                  {author.data.social_links.map((link) =>
-                    link.platform_url ? (
-                      <a
-                        key={link.platform_name}
-                        href={link.platform_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="transition hover:text-terracotta"
-                      >
-                        {link.platform_name}
-                      </a>
-                    ) : null,
-                  )}
-                </div>
-              ) : null}
-            </div>
-          </div>
-          {prismic.isFilled.richText(author.data.bio) ? (
-            <p className="mt-5 text-sm leading-6 text-muted-foreground">
-              {prismic.asText(author.data.bio)}
-            </p>
-          ) : null}
-        </div>
-      ) : null}
+      </ReadingProgress>
 
       <div className="mx-auto mt-16 max-w-2xl">
-        <ReactionBar
+        <EngagementSection
+          kind="note"
           pageKey={reactionPageKey("note", uid)}
           initialCounts={reactions}
+          path={`articles/${uid}`}
+          comments={comments}
         />
-        <CommentSection path={`articles/${uid}`} comments={comments} />
       </div>
 
       {(prevArticle || nextArticle) ? (
@@ -298,7 +274,6 @@ export default async function ArticlePage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }}
       />
-      </ReadingProgress>
     </article>
   );
 }

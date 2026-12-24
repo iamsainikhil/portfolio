@@ -194,11 +194,22 @@ export function ReactionBar({
   );
 
   return (
-    <section aria-label="Reactions" className="text-center">
-      <h2 className="font-display text-2xl font-bold text-ink">
+    <section
+      id="reactions"
+      aria-labelledby="reactions-heading"
+      className="scroll-mt-32 text-center"
+    >
+      <h2
+        id="reactions-heading"
+        tabIndex={-1}
+        className="font-display text-2xl font-bold text-ink"
+      >
         What do you think?
       </h2>
-      <p className="mt-1 font-mono text-[10px] uppercase tracking-[.22em] text-muted-foreground">
+      <p
+        aria-live="polite"
+        className="mt-1 font-mono text-[10px] uppercase tracking-[.22em] text-muted-foreground"
+      >
         {total} {total === 1 ? "response" : "responses"}
       </p>
 
