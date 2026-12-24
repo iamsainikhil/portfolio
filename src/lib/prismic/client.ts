@@ -12,15 +12,23 @@ export const isPrismicConfigured = Boolean(repositoryName);
 // Manual route resolver (v7 has no createRouteResolver):
 // article -> /blog/:uid, category -> /blog/category/:uid, tag -> /blog/tag/:uid.
 export const linkResolver: prismic.LinkResolverFunction = (link) => {
-  const { type, uid } = link as { type?: string; uid?: string };
-  if (!uid) return null;
+  // Category documents in this repository predate the UID field: they
+  // carry their public slug in `slugs` (exposed as `slug` by Prismic's
+  // documentToLinkField), so fall back to it when `uid` is missing.
+  const { type, uid, slug } = link as {
+    type?: string;
+    uid?: string;
+    slug?: string;
+  };
+  const id = uid ?? slug;
+  if (!id) return null;
   switch (type) {
     case "article":
-      return `/blog/${uid}`;
+      return `/blog/${id}`;
     case "category":
-      return `/blog/category/${uid}`;
+      return `/blog/category/${id}`;
     case "tag":
-      return `/blog/tag/${uid}`;
+      return `/blog/tag/${id}`;
     default:
       return null;
   }

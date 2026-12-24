@@ -6,7 +6,6 @@ import { PrefetchLink } from "@/components/prefetch-link";
 import { ScrollRail } from "@/components/scroll-rail";
 import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { BLOG_HERO } from "@/lib/content";
 import { useHashScroll } from "@/lib/use-hash-scroll";
 import { cn } from "@/lib/utils";
 
@@ -118,86 +117,22 @@ function ArchiveCard({ item }: { item: BlogListItem }) {
   );
 }
 
-function FeaturedCard({ item, total }: { item: BlogListItem; total: number }) {
-  const override = FEATURED_OVERRIDES[item.uid];
-  const title = override?.title ?? item.title;
-  const excerpt = override?.excerpt ?? item.excerpt;
-  const category = override?.category ?? item.categoryLabel;
-  const meta = [item.readLabel, item.dateLabel].filter(Boolean).join(" · ");
-  return (
-    <article
-      // Anchor target for the note page's "All notes" back link.
-      id={`note-${item.uid}`}
-      data-cursor="Read"
-      className="group relative scroll-mt-28 overflow-hidden rounded-[2rem] border border-ink/10 bg-paper text-ink shadow-sm transition hover:shadow-xl"
-    >
-      <PrefetchLink
-        href={`/blog/${item.uid}`}
-        prefetch={true}
-        aria-hidden="true"
-        tabIndex={-1}
-        className="absolute inset-0"
-      />
-      <div className="pointer-events-none grid items-center gap-8 p-7 lg:grid-cols-[1.05fr_.95fr] lg:gap-12 lg:p-10">
-        <div>
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="rounded-full bg-terracotta/10 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-terracotta">
-              {category}
-            </span>
-            {meta ? (
-              <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                {meta}
-              </span>
-            ) : null}
-          </div>
-          <h3 className="mt-6 font-display text-4xl font-bold leading-[1.02] tracking-[-.04em] transition group-hover:text-terracotta lg:text-5xl">
-            <PrefetchLink href={`/blog/${item.uid}`}
-        prefetch={true} className="pointer-events-auto">{title}</PrefetchLink>
-          </h3>
-          {excerpt ? (
-            <p className="mt-5 max-w-xl text-base leading-7 text-muted-foreground">
-              <PrefetchLink href={`/blog/${item.uid}`}
-        prefetch={true} className="pointer-events-auto block">
-                {excerpt}
-              </PrefetchLink>
-            </p>
-          ) : null}
-          <PrefetchLink
-            href={`/blog/${item.uid}`}
-        prefetch={true}
-            className="pointer-events-auto relative z-10 mt-8 inline-flex items-center gap-1.5 border-b-2 border-gold pb-2 text-sm font-semibold text-moss transition hover:text-terracotta"
-          >
-            Read the full note
-          </PrefetchLink>
-        </div>
-
-        <PrefetchLink
-          href={`/blog/${item.uid}`}
-        prefetch={true}
-          className="pointer-events-auto relative block aspect-[1200/630] overflow-hidden rounded-[1.5rem] bg-cream ring-1 ring-ink/10"
-          aria-label={`${title}, read note`}
-        >
-          {item.imageUrl ? (
-            <Image
-              src={item.imageUrl}
-              alt={item.imageAlt || title}
-              fill
-              sizes="(max-width: 1024px) 100vw, 45vw"
-              priority
-              className="article-art object-cover transition duration-700 group-hover:scale-[1.03]"
-            />
-          ) : (
-            <span className="article-art absolute left-1/2 top-1/2 block h-56 w-56 -translate-x-1/2 -translate-y-1/2 transition duration-700">
-              <span className="absolute left-1/2 top-1/2 h-48 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold/60" />
-              <span className="absolute left-1/2 top-1/2 h-32 w-32 -translate-x-1/2 -translate-y-1/2 rounded-full border border-moss/40" />
-              <span className="organic-blob absolute left-1/2 top-1/2 h-16 w-16 -translate-x-1/2 -translate-y-1/2 bg-terracotta shadow-[0_0_45px_rgba(201,111,82,.45)]" />
-            </span>
-          )}
-        </PrefetchLink>
-      </div>
-      <span className="sr-only">Featured guide 1 of {total}</span>
-    </article>
-  );
+// Pull the featured guide into the normal notes list first, keeping its
+// display copy override while using the same card as every other note.
+function featuredFirst(items: BlogListItem[]): BlogListItem[] {
+  const first = items[0];
+  if (!first) return items;
+  const override = FEATURED_OVERRIDES[first.uid];
+  if (!override) return items;
+  return [
+    {
+      ...first,
+      title: override.title ?? first.title,
+      excerpt: override.excerpt ?? first.excerpt,
+      categoryLabel: override.category ?? first.categoryLabel,
+    },
+    ...items.slice(1),
+  ];
 }
 
 // Search strip + tag chips + featured/archive listings (client filtering).
@@ -214,6 +149,7 @@ export function BlogSearch({ items }: { items: BlogListItem[] }) {
   );
 
   const searching = query.trim().length > 0 || tag !== null;
+  const allItems = useMemo(() => featuredFirst(items), [items]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -245,7 +181,7 @@ export function BlogSearch({ items }: { items: BlogListItem[] }) {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search notes by topic, stack, or keyword..."
-              className="w-full border-0 bg-transparent pl-8 text-sm text-ink shadow-none placeholder:text-muted-foreground focus-visible:ring-0 lg:w-80"
+              className="w-full rounded-full border-0 bg-transparent pl-8 text-sm text-ink shadow-none placeholder:text-muted-foreground lg:w-80"
             />
           </div>
 
@@ -305,58 +241,23 @@ export function BlogSearch({ items }: { items: BlogListItem[] }) {
           )}
         </section>
       ) : items.length ? (
-        <>
-          <section id="featured-note" className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
-            <div className="mb-10 flex items-center justify-between gap-4">
-              <div>
-                <div className="mb-4 font-mono text-xs uppercase tracking-[.18em] text-terracotta">
-                  Featured Guide
+        <section id="all-notes" className="border-y border-ink/10 bg-gold/10">
+          <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
+            <ScrollRail
+              label="Writing"
+              className="md:mx-0 md:grid md:snap-none md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0"
+            >
+              {allItems.map((item) => (
+                <div
+                  key={item.id}
+                  className="w-[85%] shrink-0 snap-start sm:w-[65%] md:w-auto md:shrink"
+                >
+                  <ArchiveCard item={item} />
                 </div>
-                <h2 className="font-display text-4xl font-bold tracking-[-.05em] text-ink sm:text-5xl">
-                  Start here.
-                </h2>
-              </div>
-            </div>
-            <FeaturedCard item={items[0]} total={items.length} />
-          </section>
-
-          <section id="all-notes" className="border-y border-ink/10 bg-gold/10">
-            <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
-              <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-                <div>
-                  <div className="mb-4 font-mono text-xs uppercase tracking-[.18em] text-terracotta">
-                    {BLOG_HERO.archiveEyebrow}
-                  </div>
-                  <h2 className="font-display text-5xl font-bold leading-none tracking-[-.055em] text-ink sm:text-6xl">
-                    {BLOG_HERO.archiveTitleTop}
-                    <br />
-                    <span className="font-display text-moss">
-                      {BLOG_HERO.archiveTitleAccent}
-                    </span>
-                  </h2>
-                </div>
-                <p className="max-w-sm text-sm leading-6 text-muted-foreground">
-                  {BLOG_HERO.archiveCaption}
-                </p>
-              </div>
-
-              {/* Featured guide (items[0]) excluded so it doesn't repeat here. */}
-              <ScrollRail
-                label="Writing"
-                className="md:mx-0 md:grid md:snap-none md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0"
-              >
-                {items.slice(1).map((item) => (
-                  <div
-                    key={item.id}
-                    className="w-[85%] shrink-0 snap-start sm:w-[65%] md:w-auto md:shrink"
-                  >
-                    <ArchiveCard item={item} />
-                  </div>
-                ))}
-              </ScrollRail>
-            </div>
-          </section>
-        </>
+              ))}
+            </ScrollRail>
+          </div>
+        </section>
       ) : (
         <section className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
           <p className="rounded-3xl border border-dashed border-ink/20 bg-paper p-8 text-sm text-muted-foreground">

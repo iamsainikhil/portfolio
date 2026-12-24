@@ -1,4 +1,5 @@
-import { Hash } from "lucide-react";
+import { ArrowLeft, Hash } from "lucide-react";
+import { PrefetchLink } from "@/components/prefetch-link";
 import { getArticlesByTag } from "@/lib/prismic/queries";
 import { ArticleCard } from "@/components/article-card";
 import { HeroEyebrow } from "@/components/decorations";
@@ -16,6 +17,14 @@ export default async function TagPage({
 
   return (
     <section className="mx-auto max-w-7xl px-6 pb-24 pt-12 lg:px-10 lg:pt-20">
+      <PrefetchLink
+        href="/blog#all-notes"
+        prefetch={true}
+        className="mb-10 inline-flex items-center gap-2 text-sm font-medium text-moss transition hover:text-terracotta"
+      >
+        <ArrowLeft className="size-4" aria-hidden="true" />
+        All notes
+      </PrefetchLink>
       <MotionReveal>
         <HeroEyebrow icon={Hash}>Notes · Tag</HeroEyebrow>
         <h1 className="font-display text-5xl font-bold leading-none tracking-[-.055em] text-ink sm:text-6xl">

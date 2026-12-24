@@ -112,8 +112,15 @@ const getArticlesByCategoryUIDImpl = cache(
     if (!isPrismicConfigured) return [];
     try {
       const client = createPrismicClient();
-      const category =
-        await client.getByUID<CategoryDocument>("category", categoryUID);
+      // Legacy category documents have no UID and store their public slug
+      // in `slugs`; resolve by either so old and new category links work.
+      const categories =
+        await client.getAllByType<CategoryDocument>("category");
+      const category = categories.find(
+        (doc) =>
+          doc.uid === categoryUID || doc.slugs?.includes(categoryUID),
+      );
+      if (!category) return [];
       return await client.getAllByType<ArticleDocument>("article", {
         predicates: [
           prismic.predicate.at("my.article.categories.category", category.id),

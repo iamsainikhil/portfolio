@@ -18,18 +18,13 @@ export const PROJECTS_HERO = {
     "A collection of web apps, open-source starter kits, and weekend tools built from scratch. Inspect the architecture notes, explore the source code, or launch the live apps.",
 };
 
-/** Blog (Notes page) hero + archive header copy, wired into blog/. */
+/** Blog (Notes page) hero copy, wired into blog/. */
 export const BLOG_HERO = {
   eyebrow: "Notes",
   titleTop: "Ideas in",
   titleAccent: "motion.",
   subcopy:
     "Notes on frontend architecture, product experimentation, and developer tooling, plus walkthroughs on building, automating, and debugging software.",
-  archiveEyebrow: "Writing",
-  archiveTitleTop: "Notes &",
-  archiveTitleAccent: "build guides.",
-  archiveCaption:
-    "Practical guides, architecture patterns, and build logs written to save you hours of trial and error.",
 };
 
 // Card descriptions by project id, overriding Firestore shortInfo on
