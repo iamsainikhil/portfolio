@@ -44,6 +44,14 @@ const nextConfig: NextConfig = {
         source: "/short-links/:path*",
         destination: "https://short-links-iamsainikhil.vercel.app/short-links/:path*",
       },
+      {
+        source: "/dev-agent-kit",
+        destination: "https://dev-agent-kit-site.vercel.app/dev-agent-kit",
+      },
+      {
+        source: "/dev-agent-kit/:path*",
+        destination: "https://dev-agent-kit-site.vercel.app/dev-agent-kit/:path*",
+      },
     ];
   },
   async redirects() {
