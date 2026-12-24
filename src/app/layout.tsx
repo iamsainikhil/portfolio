@@ -180,10 +180,23 @@ export default function RootLayout({
         <MotionConfig reducedMotion="user">
           <ConsoleEasterEgg />
           <CustomCursor />
-          <div className="min-h-screen overflow-x-clip bg-cream">
+          <div className="flex min-h-screen flex-col overflow-x-clip bg-cream">
             <div className="grain pointer-events-none fixed inset-0 z-50" aria-hidden="true" />
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-terracotta focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-bone focus:shadow-lg"
+            >
+              Skip to content
+            </a>
             <SiteHeader />
-            <main style={{ viewTransitionName: "main-content" }}>{children}</main>
+            <main
+              id="main-content"
+              tabIndex={-1}
+              className="flex-1 focus:outline-none"
+              style={{ viewTransitionName: "main-content" }}
+            >
+              {children}
+            </main>
             <SiteFooter />
           </div>
         </MotionConfig>

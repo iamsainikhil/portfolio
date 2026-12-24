@@ -67,7 +67,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="grid gap-4">
+    <form onSubmit={handleSubmit} aria-busy={status === "sending"} className="grid gap-4">
       <div className="grid gap-2">
         <Label htmlFor="contact-name" className="text-ink">
           Name
@@ -114,12 +114,12 @@ export function ContactForm() {
         <Send className="size-4" data-icon="inline-end" />
       </Button>
       {status === "sent" ? (
-        <p className="text-sm font-medium text-moss">
+        <p role="status" className="text-sm font-medium text-moss">
           Message sent. Thank you, I’ll be in touch.
         </p>
       ) : null}
       {status === "error" ? (
-        <p className="text-sm font-medium text-destructive">
+        <p role="alert" className="text-sm font-medium text-destructive">
           Could not send. Please try again or use email.
         </p>
       ) : null}

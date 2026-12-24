@@ -71,7 +71,7 @@ export function ProjectSearch({ projects }: { projects: Project[] }) {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search projects by name, stack, or feature..."
-              className="w-full border-0 bg-transparent pl-8 text-sm text-ink shadow-none placeholder:text-muted-foreground focus-visible:ring-0 lg:w-80"
+              className="w-full rounded-full border-0 bg-transparent pl-8 text-sm text-ink shadow-none placeholder:text-muted-foreground lg:w-80"
             />
           </div>
 
