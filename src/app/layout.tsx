@@ -9,6 +9,7 @@ import { STACK_GROUPS } from "@/lib/content";
 import { SITE, SITE_URL } from "@/lib/site";
 import { ConsoleEasterEgg } from "@/components/console-easter-egg";
 import { CustomCursor } from "@/components/custom-cursor";
+import { OfflineOverlay } from "@/components/offline-overlay";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import "./globals.css";
@@ -180,6 +181,7 @@ export default function RootLayout({
         <MotionConfig reducedMotion="user">
           <ConsoleEasterEgg />
           <CustomCursor />
+          <OfflineOverlay />
           <div className="flex min-h-screen flex-col overflow-x-clip bg-cream">
             <div className="grain pointer-events-none fixed inset-0 z-50" aria-hidden="true" />
             <a

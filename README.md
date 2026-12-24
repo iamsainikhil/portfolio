@@ -26,6 +26,9 @@
 - **404** — Lottie-animated page-not-found (same animation asset as
   short-links/qr-canvas), also shown for missing blog posts and
   projects, with Go home / Go back actions
+- **Offline** — Lottie-animated full-screen overlay that appears when
+  the browser loses connectivity after visiting, then clears itself
+  when the connection returns
 
 Everything is data-driven: projects from Firestore, notes from Prismic.
 Motion is throughout — scroll reveals, a custom spring-trailing cursor
@@ -45,7 +48,7 @@ that persists to `localStorage`.
 |---|---|
 | Framework | Next.js 16 (App Router), React 19, TypeScript |
 | Styling | Tailwind CSS v4, shadcn/ui (Base UI primitives) |
-| Motion | Motion (`motion/react`), React Three Fiber + Three.js (hero), `lottie-react` (404 page) |
+| Motion | Motion (`motion/react`), React Three Fiber + Three.js (hero), `lottie-react` (404 + offline overlay) |
 | Content | Firebase/Firestore (projects, reactions, comments, contact), Prismic (blog posts) |
 | Avatars | DiceBear v11 (lazily loaded `@dicebear/styles` definitions, animated styles supported) |
 | Icons | Lucide, Simple Icons (tech brand logos), Twemoji (reaction images) |
