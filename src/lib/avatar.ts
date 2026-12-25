@@ -56,6 +56,37 @@ function styleFor(key: AvatarStyleKey): Style<unknown> {
   return style;
 }
 
+export interface AvatarAttribution {
+  creatorName?: string;
+  creatorUrl?: string;
+  sourceName?: string;
+  sourceUrl?: string;
+  licenseName?: string;
+  licenseUrl?: string;
+  licenseText?: string;
+}
+
+/** Credit data for a style, straight from its definition `meta` block
+ * (creator, source work, license). This is the same attribution data
+ * the DiceBear site and playground show for each style page, so the
+ * picker dialog can credit the artist and license of the selected
+ * style without hardcoding per-style strings. */
+export function avatarAttribution(key: AvatarStyleKey): AvatarAttribution {
+  const meta = styleFor(key).meta();
+  const creator = meta.creator();
+  const source = meta.source();
+  const license = meta.license();
+  return {
+    creatorName: creator.name(),
+    creatorUrl: creator.url(),
+    sourceName: source.name(),
+    sourceUrl: source.url(),
+    licenseName: license.name(),
+    licenseUrl: license.url(),
+    licenseText: license.text(),
+  };
+}
+
 /** Named animation moves a style offers (empty when it is static). */
 export function avatarAnimationNames(key: AvatarStyleKey): string[] {
   return [...styleFor(key).animationNames()];

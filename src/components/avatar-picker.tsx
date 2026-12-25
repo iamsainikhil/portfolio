@@ -1,6 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { Pencil, RefreshCw, User, X } from "lucide-react";
 import { serializeAvatarOptions } from "@/lib/avatar-options";
 import type { AvatarOptions } from "@/lib/avatar-options";
@@ -89,6 +96,26 @@ function ColorRow({
   );
 }
 
+function CreditLink({
+  href,
+  children,
+}: {
+  href?: string;
+  children: ReactNode;
+}) {
+  if (!href) return <>{children}</>;
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="cursor-pointer underline underline-offset-2 transition hover:text-terracotta"
+    >
+      {children}
+    </a>
+  );
+}
+
 // The dialog proper. Only rendered once the DiceBear module has been
 // lazily loaded, so its style definitions stay out of the page bundle.
 function AvatarDialog({
@@ -128,6 +155,7 @@ function AvatarDialog({
     () => mod.avatarColorFields(styleKey),
     [mod, styleKey],
   );
+  const attribution = mod.avatarAttribution(styleKey);
   // Thumbnails are static even for animated styles: they are small,
   // numerous, and the main preview already shows the motion.
   const thumbOptionsString = serializeAvatarOptions(
@@ -172,7 +200,7 @@ function AvatarDialog({
       onClick={(event) => {
         if (event.target === event.currentTarget) dialogRef.current?.close();
       }}
-      className="m-auto w-[calc(100%-2rem)] max-w-3xl rounded-[2rem] border border-ink/10 bg-cream p-0 text-ink shadow-2xl backdrop:bg-ink/50 backdrop:backdrop-blur-sm"
+      className="m-auto w-[calc(100%-2rem)] max-w-3xl rounded-lg border border-ink/10 bg-cream p-0 text-ink shadow-2xl backdrop:bg-ink/50 backdrop:backdrop-blur-sm"
     >
       <div className="flex max-h-[85vh] flex-col">
         <div className="flex items-center justify-between border-b border-ink/10 px-6 py-4">
@@ -286,7 +314,7 @@ function AvatarDialog({
                         aria-pressed={pressed}
                         aria-label={`Look ${look.seed}`}
                         className={cn(
-                          "aspect-square overflow-hidden rounded-xl border transition",
+                          "aspect-square overflow-hidden rounded-md border transition",
                           pressed
                             ? "border-terracotta ring-2 ring-terracotta"
                             : "border-ink/10 hover:border-terracotta/40",
@@ -342,7 +370,7 @@ function AvatarDialog({
                               ).open,
                             )
                           }
-                          className="rounded-2xl border border-ink/15 bg-cream/60"
+                          className="rounded-lg border border-ink/15 bg-cream/60"
                         >
                           <summary className="flex cursor-pointer items-center justify-between px-4 py-2.5 text-xs font-medium text-ink">
                             <span>{field.label}</span>
@@ -360,7 +388,7 @@ function AvatarDialog({
                                   }
                                   aria-pressed={selected === undefined}
                                   className={cn(
-                                    "flex h-12 w-12 items-center justify-center rounded-xl border font-mono text-[9px] uppercase transition",
+                                    "flex h-12 w-12 items-center justify-center rounded-md border font-mono text-[9px] uppercase transition",
                                     selected === undefined
                                       ? "border-terracotta text-terracotta"
                                       : "border-ink/15 text-muted-foreground hover:border-terracotta/40",
@@ -392,7 +420,7 @@ function AvatarDialog({
                                       aria-label={`${field.label}: ${variant}`}
                                       title={variant}
                                       className={cn(
-                                        "h-12 w-12 overflow-hidden rounded-xl border transition",
+                                        "h-12 w-12 overflow-hidden rounded-md border transition",
                                         pressed
                                           ? "border-terracotta ring-2 ring-terracotta"
                                           : "border-ink/10 hover:border-terracotta/40",
@@ -445,6 +473,37 @@ function AvatarDialog({
               ) : null}
             </div>
           </div>
+        </div>
+
+        <div className="border-t border-ink/10 px-6 py-3 text-xs leading-5 text-muted-foreground">
+          <p>
+            Avatars generated with{" "}
+            <CreditLink href="https://www.dicebear.com">DiceBear</CreditLink>
+            .{" "}
+            {attribution.licenseText?.startsWith("Remix") ? "Remix of " : ""}
+            {attribution.sourceName ? (
+              <CreditLink href={attribution.sourceUrl}>
+                &ldquo;{attribution.sourceName}&rdquo;
+              </CreditLink>
+            ) : null}
+            {attribution.creatorName ? (
+              <>
+                {" by "}
+                <CreditLink href={attribution.creatorUrl}>
+                  {attribution.creatorName}
+                </CreditLink>
+              </>
+            ) : null}
+            {attribution.licenseName ? (
+              <>
+                {", licensed under "}
+                <CreditLink href={attribution.licenseUrl}>
+                  {attribution.licenseName}
+                </CreditLink>
+              </>
+            ) : null}
+            .
+          </p>
         </div>
       </div>
     </dialog>
