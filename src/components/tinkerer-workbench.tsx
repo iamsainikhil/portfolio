@@ -222,7 +222,7 @@ export function TinkererWorkbench() {
 
   return (
     <div className="mx-auto w-full max-w-[560px] text-ink">
-      <div className="relative overflow-hidden rounded-xl border border-ink/10 bg-paper p-5 shadow-xl sm:p-6">
+      <div className="relative overflow-hidden rounded-lg border border-ink/10 bg-paper p-5 shadow-xl sm:p-6">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 animate-pulse rounded-full bg-sage/15 blur-2xl"
