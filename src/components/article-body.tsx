@@ -1,8 +1,26 @@
-import type * as prismic from "@prismicio/client";
+import * as prismic from "@prismicio/client";
 import { PrismicRichText } from "@prismicio/react";
-import { PrismicNextImage } from "@prismicio/next";
 import type { ArticleSlice } from "@/lib/prismic/types";
 import { linkResolver } from "@/lib/prismic/client";
+import { ZoomableImage } from "@/components/image-lightbox";
+
+// ImageField is a union; only filled fields carry url/dimensions.
+type FilledImage = {
+  url?: string;
+  alt?: string | null;
+  dimensions?: { width: number; height: number };
+};
+
+function zoomableProps(image: prismic.ImageField) {
+  const filled = image as FilledImage;
+  if (!filled.url) return null;
+  return {
+    src: filled.url,
+    alt: filled.alt ?? "",
+    width: filled.dimensions?.width,
+    height: filled.dimensions?.height,
+  };
+}
 
 // Slice-zone renderer for legacy blog slices; unknown slices render
 // nothing instead of crashing.
@@ -37,17 +55,48 @@ function RichTextField({ field }: { field: unknown }) {
           </h5>
         ),
         preformatted: ({ text }) => (
-          <pre className="my-6 overflow-x-auto rounded-2xl border border-white/10 bg-[#28342D] p-5 font-mono text-sm leading-relaxed text-bone dark:bg-[#161917]">
+          <pre className="my-6 overflow-x-auto rounded-lg border border-white/10 bg-[#28342D] p-5 font-mono text-sm leading-relaxed text-bone dark:bg-[#161917]">
             <code>{text}</code>
           </pre>
         ),
-        hyperlink: ({ children, ...props }) => (
-          <a
-            {...props}
-            className="font-medium text-terracotta underline decoration-terracotta/40 underline-offset-4 transition hover:text-clay"
-          >
-            {children}
-          </a>
+        // Resolve the href from the link field (the serializer props
+        // carry no href). Page links open in a new tab; in-page anchors
+        // and mail/tel links stay in the same tab. Unresolvable links
+        // render as plain text.
+        hyperlink: ({ children, node }) => {
+          const href = prismic.asLink(node.data, { linkResolver });
+          if (!href) return <>{children}</>;
+          const staysInTab =
+            href.startsWith("#") ||
+            href.startsWith("mailto:") ||
+            href.startsWith("tel:");
+          return (
+            <a
+              href={href}
+              {...(staysInTab
+                ? {}
+                : { target: "_blank", rel: "noopener noreferrer" })}
+              className="font-medium text-terracotta underline decoration-terracotta/40 underline-offset-4 transition hover:text-clay"
+            >
+              {children}
+            </a>
+          );
+        },
+        image: ({ node }) => (
+          <div className="my-6">
+            <ZoomableImage
+              src={node.url}
+              alt={node.alt ?? ""}
+              width={node.dimensions?.width}
+              height={node.dimensions?.height}
+              className="rounded-lg ring-1 ring-ink/10"
+            />
+            {node.copyright ? (
+              <p className="mt-2 text-center text-xs text-muted-foreground">
+                {node.copyright}
+              </p>
+            ) : null}
+          </div>
         ),
         listItem: ({ children }) => (
           <li className="my-1.5 ml-5 list-disc leading-relaxed text-ink/85 marker:text-terracotta">
@@ -64,7 +113,7 @@ function RichTextField({ field }: { field: unknown }) {
         ),
         label: ({ node, children }) =>
           node.data.label === "codespan" ? (
-            <code className="rounded-md bg-ink/[0.06] px-1.5 py-0.5 font-mono text-[0.85em] font-medium text-ink ring-1 ring-ink/10">
+            <code className="rounded-sm bg-ink/[0.06] px-1.5 py-0.5 font-mono text-[0.85em] font-medium text-ink ring-1 ring-ink/10">
               {children}
             </code>
           ) : (
@@ -103,7 +152,7 @@ export function ArticleBody({ slices }: { slices: ArticleSlice[] }) {
             return (
               <aside
                 key={key}
-                className="my-6 rounded-3xl border border-gold/50 bg-gold/15 p-5"
+                className="my-6 rounded-lg border border-gold/50 bg-gold/15 p-5"
               >
                 <RichTextField field={slice.primary.content} />
               </aside>
@@ -113,11 +162,12 @@ export function ArticleBody({ slices }: { slices: ArticleSlice[] }) {
               <section key={key} className="my-6 grid gap-4">
                 {slice.items.map((item, itemIndex) => {
                   const image = item.image as prismic.ImageField | undefined;
-                  return image ? (
-                    <PrismicNextImage
+                  const props = image ? zoomableProps(image) : null;
+                  return props ? (
+                    <ZoomableImage
                       key={itemIndex}
-                      field={image}
-                      className="w-full rounded-3xl ring-1 ring-ink/10"
+                      {...props}
+                      className="rounded-lg ring-1 ring-ink/10"
                     />
                   ) : null;
                 })}
@@ -127,12 +177,13 @@ export function ArticleBody({ slices }: { slices: ArticleSlice[] }) {
             const image =
               (slice.primary.image as prismic.ImageField | undefined) ??
               (slice.items[0]?.image as prismic.ImageField | undefined);
-            return image ? (
-              <PrismicNextImage
+            const props = image ? zoomableProps(image) : null;
+            return props ? (
+              <ZoomableImage
                 key={key}
-                field={image}
-                className="my-6 w-full rounded-3xl ring-1 ring-ink/10"
+                {...props}
                 priority
+                className="my-6 rounded-lg ring-1 ring-ink/10"
               />
             ) : null;
           }
@@ -144,7 +195,7 @@ export function ArticleBody({ slices }: { slices: ArticleSlice[] }) {
                 <iframe
                   src={url}
                   title={typeof title === "string" ? title : "Embedded content"}
-                  className="aspect-video w-full rounded-3xl border border-ink/10 bg-paper"
+                  className="aspect-video w-full rounded-lg border border-ink/10 bg-paper"
                   loading="lazy"
                 />
               </section>

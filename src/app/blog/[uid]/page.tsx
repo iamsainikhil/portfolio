@@ -13,6 +13,7 @@ import {
 } from "@/lib/prismic/queries";
 import { SITE, SITE_URL } from "@/lib/site";
 import { ArticleBody } from "@/components/article-body";
+import { ZoomableImage } from "@/components/image-lightbox";
 import { EngagementSection } from "@/components/engagement-section";
 import { ReadingProgress } from "@/components/reading-progress";
 import { getApprovedArticleComments, getReactions } from "@/lib/data/firestore";
@@ -207,9 +208,15 @@ export default async function ArticlePage({
       </div>
 
       {prismic.isFilled.image(image) && image.url ? (
-        <div className="mx-auto mt-12 max-w-5xl overflow-hidden rounded-[2rem] ring-1 ring-ink/10">
-          <PrismicNextImage field={image} className="w-full" priority />
-        </div>
+        <ZoomableImage
+          src={image.url}
+          alt={image.alt ?? ""}
+          width={image.dimensions?.width}
+          height={image.dimensions?.height}
+          priority
+          sizes="(max-width: 1024px) 100vw, 1024px"
+          className="mx-auto mt-12 max-w-5xl rounded-lg ring-1 ring-ink/10"
+        />
       ) : null}
 
       <div className="mx-auto mt-12 max-w-2xl text-base text-ink/85">
@@ -238,7 +245,7 @@ export default async function ArticlePage({
             <PrefetchLink
               href={`/blog/${prevArticle.uid}`}
               prefetch={true}
-              className="group rounded-[1.5rem] border border-ink/10 bg-paper p-6 transition hover:-translate-y-1 hover:shadow-lg"
+              className="group rounded-lg border border-ink/10 bg-paper p-6 transition hover:-translate-y-1 hover:shadow-lg"
             >
               <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
                 <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-1" />
@@ -256,7 +263,7 @@ export default async function ArticlePage({
               href={`/blog/${nextArticle.uid}`}
               prefetch={true}
               data-cursor="Next"
-              className="group rounded-[1.5rem] border border-ink/10 bg-paper p-6 text-right transition hover:-translate-y-1 hover:shadow-lg"
+              className="group rounded-lg border border-ink/10 bg-paper p-6 text-right transition hover:-translate-y-1 hover:shadow-lg"
             >
               <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
                 Next

@@ -485,9 +485,21 @@ html.custom-cursor-active dialog * {
 
 html.custom-cursor-active dialog button,
 html.custom-cursor-active dialog summary,
+html.custom-cursor-active dialog a,
 html.custom-cursor-active dialog [role="button"],
 html.custom-cursor-active dialog input[type="range"],
 html.custom-cursor-active dialog input[type="color"] {
+  cursor: pointer !important;
+}
+
+/* The image viewer (image-lightbox.tsx) is a dialog-role overlay, not a
+   native <dialog>, so restore the real pointer inside it the same way. */
+html.custom-cursor-active [data-image-viewer],
+html.custom-cursor-active [data-image-viewer] * {
+  cursor: auto !important;
+}
+
+html.custom-cursor-active [data-image-viewer] button {
   cursor: pointer !important;
 }
 
