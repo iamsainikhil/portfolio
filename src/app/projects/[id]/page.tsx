@@ -273,7 +273,7 @@ export default async function ProjectPage({
         )}
 
         {timeline ? (
-          <section className="mt-16 rounded-[2rem] border border-ink/10 bg-paper p-8">
+          <section className="mt-16 rounded-lg border border-ink/10 bg-paper p-8">
             <h2 className="font-display text-2xl font-bold text-ink">Timeline</h2>
             <div className="mt-6 grid gap-6 sm:grid-cols-2">
               <div>
@@ -328,7 +328,7 @@ export default async function ProjectPage({
             <PrefetchLink
               href={`/projects/${prevProject.id}`}
               prefetch={true}
-              className="group rounded-[1.5rem] border border-ink/10 bg-paper p-6 transition hover:-translate-y-1 hover:shadow-lg"
+              className="group rounded-lg border border-ink/10 bg-paper p-6 transition hover:-translate-y-1 hover:shadow-lg"
             >
               <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
                 <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-1" />
@@ -346,7 +346,7 @@ export default async function ProjectPage({
               href={`/projects/${nextProject.id}`}
               prefetch={true}
               data-cursor="Next"
-              className="group rounded-[1.5rem] border border-ink/10 bg-paper p-6 text-right transition hover:-translate-y-1 hover:shadow-lg"
+              className="group rounded-lg border border-ink/10 bg-paper p-6 text-right transition hover:-translate-y-1 hover:shadow-lg"
             >
               <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
                 Next

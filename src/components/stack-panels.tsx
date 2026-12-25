@@ -54,7 +54,7 @@ export function StackPanels() {
             {/* stack.json editor panel: all four files share the
                 same title-bar and code-line structure, so content
                 aligns across cards by construction. */}
-            <div className="flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-ink/10 bg-sage-card shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+            <div className="flex h-full flex-col overflow-hidden rounded-lg border border-ink/10 bg-sage-card shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
               <h3 className="sr-only">{group.title}</h3>
               <div className="flex items-center gap-2 border-b border-ink/10 bg-cream px-5 py-3">
                 <span

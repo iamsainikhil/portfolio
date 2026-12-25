@@ -257,7 +257,7 @@ export default async function ResumePage() {
             className="md:mx-0 md:grid md:snap-none md:grid-cols-1 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3"
           >
             <div className="w-[85%] shrink-0 snap-start sm:w-[65%] md:w-auto md:shrink">
-            <article className="h-full rounded-[1.75rem] border border-ink/10 bg-paper p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+            <article className="h-full rounded-lg border border-ink/10 bg-paper p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-terracotta/10 text-terracotta">
                 <GraduationCap className="size-6" aria-hidden="true" />
               </div>
@@ -275,7 +275,7 @@ export default async function ResumePage() {
             </div>
 
             <div className="w-[85%] shrink-0 snap-start sm:w-[65%] md:w-auto md:shrink">
-            <article className="h-full rounded-[1.75rem] border border-ink/10 bg-paper p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+            <article className="h-full rounded-lg border border-ink/10 bg-paper p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-moss/10 text-moss">
                 <GraduationCap className="size-6" aria-hidden="true" />
               </div>
@@ -293,7 +293,7 @@ export default async function ResumePage() {
             </div>
 
             <div className="w-[85%] shrink-0 snap-start sm:w-[65%] md:w-auto md:shrink">
-            <article className="h-full rounded-[1.75rem] border border-ink/10 bg-paper p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+            <article className="h-full rounded-lg border border-ink/10 bg-paper p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gold/15 text-clay">
                 <BadgeCheck className="size-6" aria-hidden="true" />
               </div>
@@ -351,7 +351,7 @@ export default async function ResumePage() {
                     key={award.title}
                     className="w-[85%] shrink-0 snap-start sm:w-[65%] md:w-auto md:shrink"
                   >
-                  <article className="grid h-full items-start gap-5 rounded-[1.75rem] border border-ink/10 bg-paper p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl md:rounded-none md:border-x-0 md:border-t-0 md:border-ink/15 md:bg-transparent md:px-0 md:py-10 md:shadow-none md:transition-none md:grid-cols-[1.1fr_1.15fr] md:gap-10 md:hover:translate-y-0 md:hover:shadow-none">
+                  <article className="grid h-full items-start gap-5 rounded-lg border border-ink/10 bg-paper p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl md:rounded-none md:border-x-0 md:border-t-0 md:border-ink/15 md:bg-transparent md:px-0 md:py-10 md:shadow-none md:transition-none md:grid-cols-[1.1fr_1.15fr] md:gap-10 md:hover:translate-y-0 md:hover:shadow-none">
                     <div className="flex flex-col gap-5 md:flex-row md:items-start md:gap-4">
                       <span
                         className={cn(

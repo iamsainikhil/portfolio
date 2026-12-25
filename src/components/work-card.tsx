@@ -61,7 +61,7 @@ export function WorkCard({
       id={project.id ? `project-${project.id}` : undefined}
       data-cursor="View"
       data-cursor-accent={accent.cursor}
-      className="project-card group relative flex h-full scroll-mt-28 flex-col overflow-hidden rounded-[2rem] border border-ink/10 bg-paper p-7 text-ink shadow-sm transition duration-500 hover:-translate-y-1 hover:shadow-xl lg:p-9"
+      className="project-card group relative flex h-full scroll-mt-28 flex-col overflow-hidden rounded-lg border border-ink/10 bg-paper p-7 text-ink shadow-sm transition duration-500 hover:-translate-y-1 hover:shadow-xl lg:p-9"
     >
       {/* Stretched overlay link: whole card opens the project. */}
       <PrefetchLink
@@ -86,7 +86,7 @@ export function WorkCard({
         ) : (
           <span
             className={cn(
-              "project-art relative mx-auto flex h-56 w-full max-w-[560px] items-center justify-center overflow-hidden rounded-[1.5rem] transition duration-700 lg:h-64",
+              "project-art relative mx-auto flex h-56 w-full max-w-[560px] items-center justify-center overflow-hidden rounded-lg transition duration-700 lg:h-64",
               accent.art,
             )}
           >

@@ -25,7 +25,7 @@ export function NoteCard({ item }: { item: NoteCardData }) {
       // Anchor target for the note page's "All notes" back link.
       id={`note-${item.uid}`}
       data-cursor="Read"
-      className="article-card group relative flex h-full scroll-mt-28 flex-col overflow-hidden rounded-[2rem] border border-ink/10 bg-paper p-7 text-ink shadow-sm transition duration-500 hover:-translate-y-1 hover:shadow-xl"
+      className="article-card group relative flex h-full scroll-mt-28 flex-col overflow-hidden rounded-lg border border-ink/10 bg-paper p-7 text-ink shadow-sm transition duration-500 hover:-translate-y-1 hover:shadow-xl"
     >
       <PrefetchLink
         href={`/blog/${item.uid}`}
@@ -38,7 +38,7 @@ export function NoteCard({ item }: { item: NoteCardData }) {
       <PrefetchLink
         href={`/blog/${item.uid}`}
         prefetch={true}
-        className="relative mb-8 block aspect-[1200/630] overflow-hidden rounded-[1.5rem] bg-cream ring-1 ring-ink/10"
+        className="relative mb-8 block aspect-[1200/630] overflow-hidden rounded-lg bg-cream ring-1 ring-ink/10"
         aria-label={`${title}, read note`}
       >
         {item.imageUrl ? (

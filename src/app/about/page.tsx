@@ -201,7 +201,7 @@ export default function AboutPage() {
               <Link
                 href="/projects"
                 data-cursor="Explore"
-                className="group flex h-full flex-col rounded-[1.5rem] border border-bone/15 bg-bone/5 p-7 transition duration-300 hover:-translate-y-1 hover:border-bone/35 hover:bg-bone/10 hover:shadow-xl"
+                className="group flex h-full flex-col rounded-lg border border-bone/15 bg-bone/5 p-7 transition duration-300 hover:-translate-y-1 hover:border-bone/35 hover:bg-bone/10 hover:shadow-xl"
               >
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[10px] uppercase tracking-[.22em] text-bone/60">
@@ -228,7 +228,7 @@ export default function AboutPage() {
               <Link
                 href="/blog"
                 data-cursor="Read"
-                className="group flex h-full flex-col rounded-[1.5rem] border border-bone/15 bg-bone/5 p-7 transition duration-300 hover:-translate-y-1 hover:border-bone/35 hover:bg-bone/10 hover:shadow-xl"
+                className="group flex h-full flex-col rounded-lg border border-bone/15 bg-bone/5 p-7 transition duration-300 hover:-translate-y-1 hover:border-bone/35 hover:bg-bone/10 hover:shadow-xl"
               >
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[10px] uppercase tracking-[.22em] text-bone/60">
@@ -254,7 +254,7 @@ export default function AboutPage() {
               <Link
                 href="/resume"
                 data-cursor="Resume"
-                className="group flex h-full flex-col rounded-[1.5rem] border border-bone/15 bg-bone/5 p-7 transition duration-300 hover:-translate-y-1 hover:border-bone/35 hover:bg-bone/10 hover:shadow-xl"
+                className="group flex h-full flex-col rounded-lg border border-bone/15 bg-bone/5 p-7 transition duration-300 hover:-translate-y-1 hover:border-bone/35 hover:bg-bone/10 hover:shadow-xl"
               >
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[10px] uppercase tracking-[.22em] text-bone/60">

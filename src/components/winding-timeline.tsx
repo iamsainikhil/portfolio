@@ -281,13 +281,13 @@ export function WindingTimeline({ items, variant }: WindingTimelineProps) {
                   "relative transition hover:-translate-y-1",
                   isHome
                     ? cn(
-                        "rounded-[1.5rem] p-7",
+                        "rounded-lg p-7",
                         index === 0
                           ? "border border-transparent bg-paper shadow-sm"
                           : "border bg-cream",
                       )
                     : cn(
-                        "rounded-[1.75rem] p-8",
+                        "rounded-lg p-8",
                         highlight
                           ? "border border-transparent bg-moss text-bone shadow-sm dark:border-[#3b5946] dark:bg-[#18251d]"
                           : index % 2 === 1
