@@ -31,11 +31,11 @@
      shadcn's --muted surface colour. Secondary text uses the shadcn
      `text-muted-foreground` utility (bound to --muted-foreground below). */
 
-  --font-display: "Satoshi", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Satoshi", ui-sans-serif, system-ui, sans-serif;
-  /* Fira Code is self-hosted via next/font/google (layout.tsx), which
-     exposes it as --font-fira-code; the literal stack is the fallback. */
-  --font-mono: var(--font-fira-code), "Fira Code", ui-monospace, monospace;
+  --font-display: var(--font-rubik), "Rubik", ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-rubik), "Rubik", ui-sans-serif, system-ui, sans-serif;
+  /* Victor Mono is self-hosted via next/font/google (layout.tsx), which
+     exposes it as --font-victor-mono; the literal stack is the fallback. */
+  --font-mono: var(--font-victor-mono), "Victor Mono", ui-monospace, monospace;
 }
 
 @theme inline {
@@ -228,7 +228,7 @@
   }
 
   /* Code and shell text in notes (and anywhere <code>/<pre> appears)
-     always uses the site mono with ligatures on (Fira Code =>, ->,
+     always uses the site mono with ligatures on (Victor Mono =>, ->,
      ==>, ::, /> and friends render as single glyphs). */
   code,
   pre {

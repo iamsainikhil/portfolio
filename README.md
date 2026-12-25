@@ -52,7 +52,7 @@ that persists to `localStorage`.
 | Content | Firebase/Firestore (projects, reactions, comments, contact), Prismic (blog posts) |
 | Avatars | DiceBear v11 (lazily loaded `@dicebear/styles` definitions, animated styles supported) |
 | Icons | Lucide, Simple Icons (tech brand logos), Twemoji (reaction images) |
-| Fonts | Satoshi (display + body) via Fontshare; Fira Code (mono, ligatures) self-hosted via `next/font` |
+| Fonts | Rubik (display + body) and Victor Mono (mono, ligatures), both variable and self-hosted via `next/font` |
 | Hosting | Vercel |
 
 ## Getting started

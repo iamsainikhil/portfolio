@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fira_Code } from "next/font/google";
+import { Rubik, Victor_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { MotionConfig } from "motion/react";
@@ -14,12 +14,19 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import "./globals.css";
 
-// Fira Code via next/font (not on Fontshare), exposed as --font-fira-code
-// for the --font-mono token in globals.css.
-const firaCode = Fira_Code({
+// Victor Mono (variable 100-700) via next/font, exposed as
+// --font-victor-mono for the --font-mono token in globals.css.
+const victorMono = Victor_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-fira-code",
+  variable: "--font-victor-mono",
+  display: "swap",
+});
+
+// Rubik (variable 300-900) via next/font, exposed as --font-rubik for the
+// --font-display and --font-body tokens in globals.css.
+const rubik = Rubik({
+  subsets: ["latin"],
+  variable: "--font-rubik",
   display: "swap",
 });
 
@@ -155,18 +162,15 @@ const structuredData = {
   ],
 };
 
-// Satoshi only (the display token in globals.css points at Satoshi
-// too). Fontshare's CSS API only returns the first family when
-// several f[] params are combined, so any future family needs its
-// own stylesheet link here. Satoshi has no 600 face.
-const FONTSHARE_CSS =
-  "https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap";
-
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={firaCode.variable} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${victorMono.variable} ${rubik.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         {/* Pre-paint theme: saved choice wins, else OS scheme (no flash). */}
         <script
@@ -174,8 +178,6 @@ export default function RootLayout({
             __html: `try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}}catch(e){}`,
           }}
         />
-        <link rel="preconnect" href="https://api.fontshare.com" />
-        <link rel="stylesheet" href={FONTSHARE_CSS} />
       </head>
       <body className="bg-cream font-body text-ink antialiased">
         <MotionConfig reducedMotion="user">
