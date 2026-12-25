@@ -76,7 +76,7 @@ export function EngagementSection({
     <>
       <aside
         aria-label="React or comment"
-        className="relative overflow-hidden rounded-[2rem] border border-terracotta/25 bg-gradient-to-br from-terracotta/[0.08] via-paper to-gold/[0.12] p-6 text-center sm:p-8"
+        className="relative overflow-hidden rounded-lg border border-terracotta/25 bg-gradient-to-br from-terracotta/[0.08] via-paper to-gold/[0.12] p-6 text-center sm:p-8"
       >
         <span
           aria-hidden="true"

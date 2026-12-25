@@ -340,7 +340,7 @@ export function CommentSection({
         />
         <div className="min-w-0 flex-1">
           {!isFirebaseConfigured ? (
-            <p className="rounded-2xl border border-dashed border-ink/20 p-4 text-sm text-muted-foreground">
+            <p className="rounded-lg border border-dashed border-ink/20 p-4 text-sm text-muted-foreground">
               Comments light up once the Firebase env vars from `.env.example`
               are set.
             </p>
@@ -362,7 +362,7 @@ export function CommentSection({
                 maxLength={2000}
                 placeholder="Say something"
                 onFocus={() => setExpanded(true)}
-                className="min-h-14 resize-none rounded-3xl border-ink/20 bg-cream px-4 py-3.5"
+                className="min-h-14 resize-none rounded-lg border-ink/20 bg-cream px-4 py-3.5"
               />
 
               {expanded ? (

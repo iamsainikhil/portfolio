@@ -72,7 +72,7 @@ export function OfflineOverlay() {
       aria-describedby="offline-description"
       className="fixed inset-0 z-[100] flex items-center justify-center bg-background/85 p-6 backdrop-blur-md"
     >
-      <div className="w-full max-w-sm rounded-2xl border border-ink/10 bg-paper/90 px-8 py-7 text-center shadow-xl dark:border-bone/10">
+      <div className="w-full max-w-sm rounded-lg border border-ink/10 bg-paper/90 px-8 py-7 text-center shadow-xl dark:border-bone/10">
         <div className="mx-auto size-40" aria-hidden="true">
           {LottieView ? (
             <LottieView

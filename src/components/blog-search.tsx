@@ -158,7 +158,7 @@ export function BlogSearch({ items }: { items: BlogListItem[] }) {
               ))}
             </div>
           ) : (
-            <p className="rounded-3xl border border-dashed border-ink/20 bg-paper p-8 text-sm text-muted-foreground">
+            <p className="rounded-lg border border-dashed border-ink/20 bg-paper p-8 text-sm text-muted-foreground">
               No notes match, try fewer words or a different tag.
             </p>
           )}
@@ -183,7 +183,7 @@ export function BlogSearch({ items }: { items: BlogListItem[] }) {
         </section>
       ) : (
         <section className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
-          <p className="rounded-3xl border border-dashed border-ink/20 bg-paper p-8 text-sm text-muted-foreground">
+          <p className="rounded-lg border border-dashed border-ink/20 bg-paper p-8 text-sm text-muted-foreground">
             No articles loaded yet. Check the Prismic env vars in
             `.env.local` / Vercel.
           </p>

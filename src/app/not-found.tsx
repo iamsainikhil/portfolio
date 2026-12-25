@@ -25,7 +25,7 @@ export default function NotFound() {
           so the stage fills the viewport below the sticky header
           (h-24) instead of min-h-screen. */}
       <div className="relative mx-auto flex min-h-[calc(100svh-6rem)] max-w-7xl flex-col items-center justify-end gap-4 px-6 pb-16 pt-24 lg:px-10">
-        <div className="w-full max-w-sm space-y-4 rounded-2xl border border-ink/10 bg-paper/80 px-8 py-6 text-center shadow-xl backdrop-blur-md dark:border-bone/10">
+        <div className="w-full max-w-sm space-y-4 rounded-lg border border-ink/10 bg-paper/80 px-8 py-6 text-center shadow-xl backdrop-blur-md dark:border-bone/10">
           <div className="space-y-2">
             <p className="font-mono text-xs uppercase tracking-[.18em] text-terracotta">
               Error 404

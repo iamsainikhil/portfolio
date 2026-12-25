@@ -114,7 +114,7 @@ export function ProjectSearch({ projects }: { projects: Project[] }) {
         ) : null}
 
         {projects.length === 0 ? (
-          <p className="rounded-3xl border border-dashed border-ink/20 bg-paper p-8 text-sm text-muted-foreground">
+          <p className="rounded-lg border border-dashed border-ink/20 bg-paper p-8 text-sm text-muted-foreground">
             No projects to show yet. Check the `projects` collection has
             documents with `display: true`.
           </p>
@@ -138,7 +138,7 @@ export function ProjectSearch({ projects }: { projects: Project[] }) {
             </ScrollRail>
           </MotionReveal>
         ) : (
-          <p className="rounded-3xl border border-dashed border-ink/20 bg-paper p-8 text-sm text-muted-foreground">
+          <p className="rounded-lg border border-dashed border-ink/20 bg-paper p-8 text-sm text-muted-foreground">
             No projects match, try fewer words or a different tag.
           </p>
         )}

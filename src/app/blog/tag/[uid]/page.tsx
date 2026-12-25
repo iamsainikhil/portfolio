@@ -45,7 +45,7 @@ export default async function TagPage({
           ))}
         </div>
       ) : (
-        <p className="mt-14 rounded-3xl border border-dashed border-ink/20 bg-paper p-8 text-sm text-muted-foreground">
+        <p className="mt-14 rounded-lg border border-dashed border-ink/20 bg-paper p-8 text-sm text-muted-foreground">
           No articles with this tag yet.
         </p>
       )}

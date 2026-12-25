@@ -59,7 +59,7 @@ export function ContactForm() {
 
   if (!isFirebaseConfigured) {
     return (
-      <p className="rounded-2xl border border-dashed border-ink/20 p-5 text-sm text-muted-foreground">
+      <p className="rounded-lg border border-dashed border-ink/20 p-5 text-sm text-muted-foreground">
         The contact form lights up once the Firebase env vars from
         `.env.example` are set, meanwhile, email works.
       </p>
@@ -102,7 +102,7 @@ export function ContactForm() {
           name="message"
           required
           rows={4}
-          className="rounded-3xl border-ink/20 bg-cream/70 px-4 py-3 text-ink"
+          className="rounded-lg border-ink/20 bg-cream/70 px-4 py-3 text-ink"
         />
       </div>
       <Button

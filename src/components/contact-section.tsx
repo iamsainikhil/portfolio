@@ -60,7 +60,7 @@ export function ContactSection({ id }: { id?: string }) {
         </MotionReveal>
 
         <MotionReveal delay={0.15}>
-          <div className="relative z-10 rounded-[2rem] bg-paper p-7 text-ink shadow-xl dark:shadow-[0_18px_45px_rgba(0,0,0,0.5)] lg:p-9">
+          <div className="relative z-10 rounded-lg bg-paper p-7 text-ink shadow-xl dark:shadow-[0_18px_45px_rgba(0,0,0,0.5)] lg:p-9">
             <div className="mb-6 font-mono text-xs uppercase tracking-[.18em] text-terracotta">
               Start a conversation
             </div>

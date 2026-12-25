@@ -83,7 +83,7 @@ export default async function Home() {
           </MotionReveal>
 
           {!isFirebaseConfigured ? (
-            <p className="mt-8 max-w-xl rounded-2xl border border-dashed border-ink/20 bg-paper p-4 text-sm text-muted-foreground">
+            <p className="mt-8 max-w-xl rounded-lg border border-dashed border-ink/20 bg-paper p-4 text-sm text-muted-foreground">
               Live data is not wired up in this environment (missing:{" "}
               {missingFirebaseEnv.join(", ")}). Copy `.env.example` to
               `.env.local` and fill in the Firebase values.
@@ -153,7 +153,7 @@ export default async function Home() {
             </ScrollRail>
           </MotionReveal>
         ) : (
-          <p className="rounded-3xl border border-dashed border-ink/20 bg-paper p-8 text-sm text-muted-foreground">
+          <p className="rounded-lg border border-dashed border-ink/20 bg-paper p-8 text-sm text-muted-foreground">
             No projects to show yet, no projects with `display: true` were
             returned from Firestore.
           </p>
@@ -200,7 +200,7 @@ export default async function Home() {
               </ScrollRail>
             </MotionReveal>
           ) : (
-            <p className="rounded-3xl border border-dashed border-ink/20 bg-cream p-8 text-sm text-muted-foreground">
+            <p className="rounded-lg border border-dashed border-ink/20 bg-cream p-8 text-sm text-muted-foreground">
               Notes will appear here once articles are fetched from Prismic.
             </p>
           )}

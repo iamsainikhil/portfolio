@@ -26,8 +26,8 @@ export function ProjectDetailSkeleton() {
           </div>
 
           <div className="mt-6 space-y-3">
-            <div className="h-12 w-4/5 animate-pulse rounded-2xl bg-ink/10 sm:h-16 lg:h-20" />
-            <div className="h-12 w-3/5 animate-pulse rounded-2xl bg-ink/10 sm:h-16 lg:h-20" />
+            <div className="h-12 w-4/5 animate-pulse rounded-md bg-ink/10 sm:h-16 lg:h-20" />
+            <div className="h-12 w-3/5 animate-pulse rounded-md bg-ink/10 sm:h-16 lg:h-20" />
           </div>
 
           <div className="mt-6 space-y-2.5">
@@ -43,10 +43,10 @@ export function ProjectDetailSkeleton() {
           </div>
         </div>
 
-        <div className="mx-auto mt-12 aspect-[1916/1102] w-full max-w-4xl animate-pulse rounded-[1.5rem] bg-ink/10" />
+        <div className="mx-auto mt-12 aspect-[1916/1102] w-full max-w-4xl animate-pulse rounded-lg bg-ink/10" />
 
         <div className="mt-16">
-          <div className="h-9 w-60 animate-pulse rounded-xl bg-ink/10" />
+          <div className="h-9 w-60 animate-pulse rounded-md bg-ink/10" />
           <div className="mt-6 space-y-2.5">
             <div className="h-5 w-full animate-pulse rounded-full bg-ink/10" />
             <div className="h-5 w-full animate-pulse rounded-full bg-ink/10" />
@@ -73,13 +73,13 @@ export function NoteDetailSkeleton() {
         <div className="mx-auto max-w-3xl text-center">
           <div className="mx-auto mt-10 h-6 w-44 animate-pulse rounded-full bg-ink/10" />
           <div className="mt-8 space-y-3">
-            <div className="mx-auto h-12 w-4/5 animate-pulse rounded-2xl bg-ink/10 sm:h-14" />
-            <div className="mx-auto h-12 w-3/5 animate-pulse rounded-2xl bg-ink/10 sm:h-14" />
+            <div className="mx-auto h-12 w-4/5 animate-pulse rounded-md bg-ink/10 sm:h-14" />
+            <div className="mx-auto h-12 w-3/5 animate-pulse rounded-md bg-ink/10 sm:h-14" />
           </div>
           <div className="mx-auto mt-8 h-5 w-72 animate-pulse rounded-full bg-ink/10" />
         </div>
 
-        <div className="mx-auto mt-12 aspect-[1200/630] w-full max-w-5xl animate-pulse rounded-[2rem] bg-ink/10" />
+        <div className="mx-auto mt-12 aspect-[1200/630] w-full max-w-5xl animate-pulse rounded-lg bg-ink/10" />
 
         <div className="mx-auto mt-12 max-w-2xl space-y-2.5">
           <div className="h-5 w-full animate-pulse rounded-full bg-ink/10" />
@@ -89,7 +89,7 @@ export function NoteDetailSkeleton() {
           <div className="h-5 w-3/4 animate-pulse rounded-full bg-ink/10" />
         </div>
 
-        <div className="mx-auto mt-16 max-w-2xl rounded-[2rem] border border-ink/10 bg-paper p-8">
+        <div className="mx-auto mt-16 max-w-2xl rounded-lg border border-ink/10 bg-paper p-8">
           <div className="h-4 w-28 animate-pulse rounded-full bg-ink/10" />
           <div className="mt-5 flex items-center gap-4">
             <div className="h-14 w-14 shrink-0 animate-pulse rounded-full bg-ink/10" />
@@ -114,8 +114,8 @@ export function ProjectsListSkeleton() {
             <div>
               <div className="h-6 w-36 animate-pulse rounded-full bg-ink/10" />
               <div className="mt-6 space-y-3">
-                <div className="h-16 w-full animate-pulse rounded-2xl bg-ink/10 sm:h-20 lg:h-24" />
-                <div className="h-16 w-2/3 animate-pulse rounded-2xl bg-ink/10 sm:h-20 lg:h-24" />
+                <div className="h-16 w-full animate-pulse rounded-md bg-ink/10 sm:h-20 lg:h-24" />
+                <div className="h-16 w-2/3 animate-pulse rounded-md bg-ink/10 sm:h-20 lg:h-24" />
               </div>
               <div className="mt-9 space-y-2.5">
                 <div className="h-5 w-full max-w-xl animate-pulse rounded-full bg-ink/10" />
@@ -126,7 +126,7 @@ export function ProjectsListSkeleton() {
                 <div className="h-12 w-52 animate-pulse rounded-full bg-ink/10" />
               </div>
             </div>
-            <div className="aspect-[4/3] w-full animate-pulse rounded-[2rem] bg-ink/10" />
+            <div className="aspect-[4/3] w-full animate-pulse rounded-lg bg-ink/10" />
           </div>
         </section>
 
@@ -146,12 +146,12 @@ export function ProjectsListSkeleton() {
             {Array.from({ length: 4 }).map((_, index) => (
               <div
                 key={index}
-                className="rounded-[2rem] border border-ink/10 bg-paper p-7 lg:p-9"
+                className="rounded-lg border border-ink/10 bg-paper p-7 lg:p-9"
               >
-                <div className="aspect-[1916/1102] w-full animate-pulse rounded-[1.5rem] bg-ink/10" />
+                <div className="aspect-[1916/1102] w-full animate-pulse rounded-lg bg-ink/10" />
                 <div className="mt-8 space-y-3">
-                  <div className="h-9 w-3/4 animate-pulse rounded-xl bg-ink/10" />
-                  <div className="h-9 w-1/2 animate-pulse rounded-xl bg-ink/10" />
+                  <div className="h-9 w-3/4 animate-pulse rounded-md bg-ink/10" />
+                  <div className="h-9 w-1/2 animate-pulse rounded-md bg-ink/10" />
                 </div>
                 <div className="mt-3 space-y-2.5">
                   <div className="h-4 w-full animate-pulse rounded-full bg-ink/10" />
@@ -177,8 +177,8 @@ export function BlogListSkeleton() {
             <div>
               <div className="h-6 w-36 animate-pulse rounded-full bg-ink/10" />
               <div className="mt-6 space-y-3">
-                <div className="h-16 w-full animate-pulse rounded-2xl bg-ink/10 sm:h-20 lg:h-24" />
-                <div className="h-16 w-2/3 animate-pulse rounded-2xl bg-ink/10 sm:h-20 lg:h-24" />
+                <div className="h-16 w-full animate-pulse rounded-md bg-ink/10 sm:h-20 lg:h-24" />
+                <div className="h-16 w-2/3 animate-pulse rounded-md bg-ink/10 sm:h-20 lg:h-24" />
               </div>
               <div className="mt-9 space-y-2.5">
                 <div className="h-5 w-full max-w-xl animate-pulse rounded-full bg-ink/10" />
@@ -189,7 +189,7 @@ export function BlogListSkeleton() {
                 <div className="h-12 w-40 animate-pulse rounded-full bg-ink/10" />
               </div>
             </div>
-            <div className="aspect-[4/3] w-full animate-pulse rounded-[2rem] bg-ink/10" />
+            <div className="aspect-[4/3] w-full animate-pulse rounded-lg bg-ink/10" />
           </div>
         </section>
 
@@ -205,14 +205,14 @@ export function BlogListSkeleton() {
         </section>
 
         <section className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
-          <div className="h-11 w-72 animate-pulse rounded-2xl bg-ink/10 sm:h-12" />
-          <div className="mt-10 rounded-[2rem] border border-ink/10 bg-paper p-7 lg:p-10">
+          <div className="h-11 w-72 animate-pulse rounded-md bg-ink/10 sm:h-12" />
+          <div className="mt-10 rounded-lg border border-ink/10 bg-paper p-7 lg:p-10">
             <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_.95fr]">
               <div>
                 <div className="h-5 w-48 animate-pulse rounded-full bg-ink/10" />
                 <div className="mt-6 space-y-3">
-                  <div className="h-11 w-full animate-pulse rounded-xl bg-ink/10 sm:h-12" />
-                  <div className="h-11 w-3/4 animate-pulse rounded-xl bg-ink/10 sm:h-12" />
+                  <div className="h-11 w-full animate-pulse rounded-md bg-ink/10 sm:h-12" />
+                  <div className="h-11 w-3/4 animate-pulse rounded-md bg-ink/10 sm:h-12" />
                 </div>
                 <div className="mt-5 space-y-2.5">
                   <div className="h-5 w-full max-w-xl animate-pulse rounded-full bg-ink/10" />
@@ -220,25 +220,25 @@ export function BlogListSkeleton() {
                 </div>
                 <div className="mt-8 h-6 w-40 animate-pulse rounded-full bg-ink/10" />
               </div>
-              <div className="aspect-[1200/630] w-full animate-pulse rounded-[1.5rem] bg-ink/10" />
+              <div className="aspect-[1200/630] w-full animate-pulse rounded-lg bg-ink/10" />
             </div>
           </div>
         </section>
 
         <section className="border-y border-ink/10 bg-gold/10">
           <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
-            <div className="h-11 w-80 animate-pulse rounded-2xl bg-ink/10 sm:h-12" />
+            <div className="h-11 w-80 animate-pulse rounded-md bg-ink/10 sm:h-12" />
             <div className="mt-14 grid gap-6 md:grid-cols-2">
               {Array.from({ length: 4 }).map((_, index) => (
                 <div
                   key={index}
-                  className="rounded-[2rem] border border-ink/10 bg-paper p-7"
+                  className="rounded-lg border border-ink/10 bg-paper p-7"
                 >
                   <div className="h-5 w-36 animate-pulse rounded-full bg-ink/10" />
-                  <div className="my-8 aspect-[1200/630] w-full animate-pulse rounded-[1.5rem] bg-ink/10" />
+                  <div className="my-8 aspect-[1200/630] w-full animate-pulse rounded-lg bg-ink/10" />
                   <div className="space-y-3">
-                    <div className="h-8 w-3/4 animate-pulse rounded-xl bg-ink/10" />
-                    <div className="h-8 w-1/2 animate-pulse rounded-xl bg-ink/10" />
+                    <div className="h-8 w-3/4 animate-pulse rounded-md bg-ink/10" />
+                    <div className="h-8 w-1/2 animate-pulse rounded-md bg-ink/10" />
                   </div>
                   <div className="mt-4 space-y-2.5">
                     <div className="h-4 w-full animate-pulse rounded-full bg-ink/10" />
